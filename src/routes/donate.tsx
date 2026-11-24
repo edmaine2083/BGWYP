@@ -43,8 +43,8 @@ function Donate() {
               <div className="mt-5"><NotifyForm /></div>
             </GoldNotice>
             <p className="mt-4">
-              <Link to="/partner" hash="sponsorship" className="font-semibold text-gold-deep underline">
-                Interested in sponsoring? See partnership levels →
+              <Link to="/partner" className="font-semibold text-gold-deep underline">
+                Interested in sponsoring? Talk with us on the Partner page →
               </Link>
             </p>
           </div>

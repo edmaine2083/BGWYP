@@ -197,15 +197,14 @@ const GROUPS: Group[] = [
       },
       {
         q: "How can my business or organization help?",
-        text: "Visit our Partner page to see our partnership levels and to talk with us about sector shadows, guest sessions, and meeting space.",
+        text: "Visit our Partner page to talk with us about sector shadows, guest sessions, and meeting space.",
         answer: (
           <>
             Visit our{" "}
             <Link to="/partner" className={linkCls}>
               Partner
             </Link>{" "}
-            page to see our partnership levels and to talk with us about sector shadows, guest
-            sessions, and meeting space.
+            page to talk with us about sector shadows, guest sessions, and meeting space.
           </>
         ),
       },
@@ -224,10 +223,10 @@ const GROUPS: Group[] = [
       {
         q: "What does a sponsorship fund?",
         text: DONATIONS_ENABLED
-          ? "$6,630 funds a young person's full year. $3,600 funds a summer facilitator. Partnership levels are listed on Get Involved."
+          ? "$6,630 funds a young person's full year. $3,600 funds a summer facilitator."
           : "$6,630 funds a young person's full year. $3,600 funds a summer facilitator. Giving is not open yet.",
         answer: DONATIONS_ENABLED
-          ? "$6,630 funds a young person's full year. $3,600 funds a summer facilitator. Partnership levels are listed on Get Involved."
+          ? "$6,630 funds a young person's full year. $3,600 funds a summer facilitator."
           : "$6,630 funds a young person's full year. $3,600 funds a summer facilitator. Giving is not open yet.",
       },
       {
@@ -257,15 +256,13 @@ const GROUPS: Group[] = [
       {
         q: "Can we talk about a funding partnership?",
         text: DONATIONS_ENABLED
-          ? `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}. Partnership levels are listed on Get Involved.`
-          : `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}. Giving to the public is not open yet, and partnership levels will be posted when it is.`,
+          ? `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}.`
+          : `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}. Giving to the public is not open yet.`,
         answer: (
           <>
             If your organization wants to explore a funding partnership, email{" "}
-            <Contactish value={CONTACT_EMAIL} kind="mail" />.{" "}
-            {DONATIONS_ENABLED
-              ? "Partnership levels are listed on Get Involved."
-              : "Giving to the public is not open yet, and partnership levels will be posted when it is."}
+            <Contactish value={CONTACT_EMAIL} kind="mail" />
+            {DONATIONS_ENABLED ? "." : ". Giving to the public is not open yet."}
           </>
         ),
       },

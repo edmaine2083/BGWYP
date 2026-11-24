@@ -14,8 +14,6 @@ import {
   useForm,
   zip,
 } from "./forms";
-import { SPONSORSHIP_LEVEL_OPTIONS } from "./PartnershipLevels";
-
 const HELP = ["Mentor", "Guest speaker", "Shadow host", "Event volunteer", "Other"];
 export function VolunteerForm() {
   const schema = z.object({
@@ -180,7 +178,6 @@ export function PartnerForm() {
     offers: z.array(z.string()),
     message: optional,
     wants_template: z.boolean(),
-    sponsorship_level: optional,
   });
   const f = useForm(schema, {
     organization: "",
@@ -192,7 +189,6 @@ export function PartnerForm() {
     offers: [],
     message: "",
     wants_template: false,
-    sponsorship_level: "",
   });
   return (
     <FormShell
@@ -234,12 +230,6 @@ export function PartnerForm() {
           options={["School", "Employer", "Bank", "College", "Community group", "Other"]}
         />
       </div>
-      <SelectField
-        form={f}
-        name="sponsorship_level"
-        label="Sponsorship level of interest (for planning only; sponsorships are not open yet)"
-        options={SPONSORSHIP_LEVEL_OPTIONS}
-      />
       <CheckGroup form={f} name="offers" legend="What could you offer?" options={OFFERS} />
       <Area form={f} name="message" label="Message" />
     </FormShell>

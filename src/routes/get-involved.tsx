@@ -8,10 +8,8 @@ import {
   Handshake,
   type LucideIcon,
 } from "lucide-react";
-import { CONTACT_EMAIL, DONATIONS_ENABLED } from "@/config";
-import { sponsorshipFunds, sponsorshipIntro, sponsorshipLevels } from "@/content/sponsorshipLevels";
 import { seo } from "@/lib/seo";
-import { Card, GoldNotice, H2, PageHero, Photo, Section } from "@/components/site/ui";
+import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { AudienceChoice } from "@/components/site/AudienceChoice";
 import { InterestForm, InvolvementForm, VolunteerForm } from "@/components/site/site-forms";
 import { PHOTOS } from "@/content/photos";
@@ -45,7 +43,7 @@ function GetInvolved() {
     label: string;
     interest?: string;
     to?: "/donate" | "/partner";
-    hash?: "notify" | "sponsorship";
+    hash?: "notify";
   }[] = [
     {
       i: Gift,
@@ -59,9 +57,8 @@ function GetInvolved() {
       i: Armchair,
       t: "Sponsor a seat or a facilitator",
       d: "$6,630 funds a young person's full year; $3,600 funds a summer facilitator. Sponsorships open soon.",
-      to: "/partner",
-      hash: "sponsorship",
-      label: "See partnership levels →",
+      interest: "Sponsor a seat or a facilitator",
+      label: "Ask about sponsoring",
     },
     {
       i: Briefcase,
@@ -87,9 +84,7 @@ function GetInvolved() {
     {
       i: Handshake,
       t: "Join as a partner",
-      d: DONATIONS_ENABLED
-        ? "See the partnership levels below, or start with schools, employers, banks, colleges, and community groups."
-        : "Schools, employers, banks, colleges, and community groups. See the Partner page.",
+      d: "Schools, employers, banks, colleges, and community groups. See the Partner page.",
       interest: "Join as a partner",
       label: "Partner with us",
     },
@@ -130,7 +125,6 @@ function GetInvolved() {
           ))}
         </ul>
       </Section>
-      {DONATIONS_ENABLED && <SponsorshipLevels />}
       <Section tone="paper" id="volunteer" labelledBy="vol-h">
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <Photo
@@ -188,68 +182,5 @@ function InquireButton({ interest, label }: { interest: string; label: string })
         <InvolvementForm interest={interest} />
       </DialogContent>
     </Dialog>
-  );
-}
-
-function SponsorshipLevels() {
-  return (
-    <Section id="sponsorship" labelledBy="sponsor-h" tone="paper">
-      <H2 id="sponsor-h">Partnership levels</H2>
-      <p className="mt-4 max-w-3xl text-lg">{sponsorshipIntro}</p>
-      <p className="mt-4 max-w-3xl">Your partnership funds:</p>
-      <ul className="mt-3 max-w-3xl space-y-2">
-        {sponsorshipFunds.map((item) => (
-          <li key={item} className="flex gap-3">
-            <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-gold" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-        {sponsorshipLevels.map((level) => (
-          <li
-            key={level.name}
-            className={
-              level.name === "Small Business / Community Vendor" ? "lg:col-span-2" : undefined
-            }
-          >
-            <Card className="h-full">
-              <p className="font-display text-3xl text-gold-deep">{level.amount}</p>
-              <h3 className="mt-2 text-xl normal-case tracking-normal text-gold-deep">
-                {level.name}
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {level.benefits.map((benefit) => (
-                  <li key={benefit} className="flex gap-3">
-                    <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-gold" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-              <InquireButton
-                interest={`Partnership level: ${level.name}`}
-                label="Inquire about this level"
-              />
-            </Card>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-8 max-w-3xl">
-        Custom and multi-year partnerships are welcome. Write to{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-deep underline">
-          {CONTACT_EMAIL}
-        </a>{" "}
-        or start on the{" "}
-        <Link to="/partner" className="font-semibold text-gold-deep underline">
-          Partner page.
-        </Link>
-      </p>
-      <GoldNotice className="mt-6 max-w-3xl text-sm">
-        Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its
-        application for federal 501(c)(3) tax-exempt status is pending. Deductibility of gifts
-        depends on IRS approval; please consult your tax advisor. Sponsorship benefits with a fair
-        market value may reduce the deductible portion of a contribution.
-      </GoldNotice>
-    </Section>
   );
 }

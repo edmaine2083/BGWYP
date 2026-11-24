@@ -14,7 +14,6 @@ import {
 import { CONTACT_EMAIL, MATERIALS } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
-import { PartnershipLevels } from "@/components/site/PartnershipLevels";
 import { PartnerForm } from "@/components/site/site-forms";
 import { PHOTOS } from "@/content/photos";
 
@@ -97,7 +96,6 @@ function Partner() {
           ))}
         </ul>
       </section>
-      <PartnershipLevels />
       <Section labelledBy="materials">
         <H2 id="materials">Download our materials</H2>
         <ul className="mt-6 space-y-3">

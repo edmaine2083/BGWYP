@@ -16,7 +16,6 @@ export const SUPPORT_HREF = DONATIONS_ENABLED ? "/donate" : "/donate#notify";
 export const MATERIALS = [
   { href: "/files/BGWYP-Fact-Sheet.pdf", label: "Fact sheet" },
   { href: "/files/BGWYP-Case-for-Support.pdf", label: "Case for support" },
-  { href: "/files/BGWYP-Partnership-Pamphlet.pdf", label: "Partnership pamphlet" },
 ] as const;
 
 export function telHref(p: string) {
