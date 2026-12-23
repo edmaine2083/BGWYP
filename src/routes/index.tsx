@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { BookOpen, Hammer, Users } from "lucide-react";
 import { SUPPORT_HREF } from "@/config";
 import { seo } from "@/lib/seo";
@@ -44,10 +45,43 @@ const WAITING_STATS: [string, string, string, string?][] = [
     "Ownership gap",
   ],
   [
-    "27 points",
-    "the credit score gain young adults saw when Georgia required personal finance education in high school.",
+    "15 to 19 points",
+    "higher credit scores for young adults in states that required a personal finance course in high school, compared with peers in nearby states.",
     "4",
   ],
+];
+const APPROACH_CARDS: { title: string; body: ReactNode }[] = [
+  {
+    title: "Education changes behavior.",
+    body: (
+      <>
+        Across 76 randomized experiments with more than 160,000 people, financial education improved both financial knowledge and financial behavior.
+        <sup>7</sup>
+      </>
+    ),
+  },
+  {
+    title: "Credit is built early.",
+    body: (
+      <>
+        Young adults in states that required a personal finance course had higher credit scores than peers in nearby states.
+        <sup>4</sup> Credit history starts in the late teens and early twenties, years before a first mortgage, so we start early.
+      </>
+    ),
+  },
+  {
+    title: "Accounts make saving automatic.",
+    body: (
+      <>
+        In the SEED for Oklahoma Kids experiment, college savings accounts opened at birth with an automatic $1,000 deposit let children build real savings even when their families added nothing.
+        <sup>8</sup> That is why BGWYP is building a path to real savings accounts with credit union partners.
+      </>
+    ),
+  },
+  {
+    title: "Education alone isn’t enough.",
+    body: "Access and rules matter too. That is why we pair learning with real accounts, mentors, and partners who open doors.",
+  },
 ];
 function Home() {
   return (
@@ -121,21 +155,60 @@ function Home() {
             </p>
             <p className="mt-4 text-lg">
               <span className="font-semibold text-gold-deep">It doesn’t have to be this way.</span>{" "}
-              When young people are taught how money works, the results follow. BGWYP helps young
+              When young people are taught how money works, it shows: in randomized studies, financial education improves both what people know and what they do.
+              <sup>7</sup> BGWYP helps young
               people compare college, apprenticeships, and entrepreneurship by real cost and real
               return. Then we help them take the next step with a financial aid application, a trade
-              pathway, or a business plan, alongside mentors who stay with them for years. Our
-              participants don’t just get by. They build plans, build wealth, and build legacies on
-              purpose.
+              pathway, or a business plan, alongside mentors who stay with them for years. BGWYP is built so young people leave with more than good intentions: a plan, a savings habit, and the skills to build wealth and legacies on purpose.
             </p>
             <p className="mt-6 text-[10px] leading-snug text-muted-foreground">
               Sources: <sup>1</sup> Baltimore Education Research Consortium, 2023. <sup>2</sup>{" "}
               Abell Foundation, 2024. <sup>3</sup> U.S. Census Bureau, Annual Business Survey (2023 data) and Population Estimates (Vintage 2025), via{" "}
               <a href="https://www.census.gov/quickfacts/fact/table/baltimorecitycountymaryland/HSG445223" className="underline">QuickFacts.</a>{" "}
-              <sup>4</sup> Urban et
-              al., Economics of Education Review (2018).
+              <sup>4</sup>{" "}
+              <a href="https://www.ssc.wisc.edu/~jmcollin/wp/wp-content/uploads/2015/05/FinEdState_Collins.pdf" className="underline" target="_blank" rel="noopener noreferrer">Urban, Schmeiser, Collins and Brown, Economics of Education Review (2020).</a>{" "}
+              <sup>5</sup>{" "}
+              <a href="https://www.federalreserve.gov/econres/notes/feds-notes/greater-wealth-greater-uncertainty-changes-in-racial-inequality-in-the-survey-of-consumer-finances-20231018.html" className="underline" target="_blank" rel="noopener noreferrer">Aladangady, Chang and Krimmel, Federal Reserve FEDS Notes (2023).</a>{" "}
+              <sup>6</sup>{" "}
+              <a href="https://baltimorecity.gov/vacants" className="underline" target="_blank" rel="noopener noreferrer">City of Baltimore, vacant properties plan.</a>{" "}
+              <sup>7</sup>{" "}
+              <a href="https://www.nber.org/papers/w27057" className="underline" target="_blank" rel="noopener noreferrer">Kaiser, Lusardi, Menkhoff and Urban, Journal of Financial Economics (2022).</a>{" "}
+              <sup>8</sup>{" "}
+              <a href="https://csd.wustl.edu/?p=7250" className="underline" target="_blank" rel="noopener noreferrer">Beverly, Clancy, Huang and Sherraden, Center for Social Development, Washington University (2015).</a>
             </p>
           </div>
+        </Reveal>
+      </Section>
+
+      <Section labelledBy="ownership">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <H2 id="ownership">Ownership starts at home.</H2>
+          <div className="gold-rule mx-auto my-6 w-32" />
+          <p className="text-lg">
+            For most families, a home is where wealth is built and passed down. In 2022, the typical Black family held about $16 in wealth for every $100 held by the typical white family, and only about 46 percent of Black families owned their homes.
+            <sup>5</sup>
+          </p>
+          <p className="mt-4 text-lg">
+            Baltimore is now committing $3 billion over 15 years to bring vacant rowhouses back to life.
+            <sup>6</sup> A rehabbed rowhouse bought by a longtime family can become the down payment or inheritance of a young person who is 15 today. We want Baltimore’s young people ready to buy on the blocks where they grew up, with savings, strong credit, and a plan.
+          </p>
+        </Reveal>
+      </Section>
+
+      <Section tone="paper" labelledBy="approach">
+        <Reveal className="mx-auto max-w-5xl text-center">
+          <H2 id="approach">Why this approach works.</H2>
+          <div className="gold-rule mx-auto my-6 w-32" />
+          <ul className="grid gap-6 text-left md:grid-cols-2">
+            {APPROACH_CARDS.map(({ title, body }) => (
+              <li key={title}>
+                <Card className="h-full">
+                  <h3 className="text-xl font-semibold text-gold-deep">{title}</h3>
+                  <p className="mt-3">{body}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Section>
 

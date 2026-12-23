@@ -227,7 +227,7 @@ export function PartnerForm() {
           name="partner_type"
           label="Partner type"
           required
-          options={["School", "Employer", "Bank", "College", "Community group", "Other"]}
+          options={["School", "Employer", "Bank", "College", "Community group", "Credit union", "Housing organization", "Other"]}
         />
       </div>
       <CheckGroup form={f} name="offers" legend="What could you offer?" options={OFFERS} />

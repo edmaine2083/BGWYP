@@ -84,7 +84,7 @@ function GetInvolved() {
     {
       i: Handshake,
       t: "Join as a partner",
-      d: "Schools, employers, banks, colleges, and community groups. See the Partner page.",
+      d: "Schools, employers, banks, credit unions, colleges, housing organizations, and community groups. See the Partner page.",
       interest: "Join as a partner",
       label: "Partner with us",
     },

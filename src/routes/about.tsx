@@ -111,7 +111,8 @@ function About() {
             <H2>Our story</H2>
             <div className="mt-6 space-y-4">
               <p>Baltimore’s young people have never lacked talent, drive or people in their corner. Parents and grandparents, teachers, coaches, pastors, block captains and community organizations have been investing in this city’s youth for generations, often with too few resources and too little recognition. Building Generational Wealth Youth Program joins that work. We are not the answer; we are one more asset for a generation that has been disinvested for far too long.</p>
-              <p>The need is real. In Baltimore, nearly 3 in 10 children grow up in poverty, almost three times the rate across Maryland. One in six young adults is out of school, out of work, and without education beyond high school. And nationwide, Gen Z answers only 38% of basic personal finance questions correctly, lower than any other generation.</p>
+              <p>The need is real. In Baltimore, about 1 in 4 children grow up in poverty, more than twice the rate across Maryland.<sup>1</sup> One in six young adults is out of school, out of work, and without education beyond high school.<sup>2</sup> And nationwide, Gen Z answers only 38% of basic personal finance questions correctly, lower than any other generation.<sup>3</sup></p>
+              <p>Ownership is uneven too. In 2022, the typical Black family nationwide held about $16 in wealth for every $100 held by the typical white family.<sup>4</sup> Here in Baltimore, the city is committing $3 billion over 15 years to bring vacant rowhouses back into use.<sup>5</sup> Our young people should be ready to own a share of that future.</p>
               <p>We tell young people to save, to stay out of debt, and to plan for the future. But Maryland does not require a standalone personal finance course to graduate high school, and a 2026 effort to change that stalled in committee. When we expect young people to manage money they were never taught to manage, the gap isn’t theirs. It’s ours to help close.</p>
               <p>Edward J. Shepard, MBA, founded BGWYP in 2026 on that belief. Over 20 years in government, entertainment and corporate business, he learned that success is built on three things: knowledge, discipline, and the right people around you. BGWYP exists to add to what Baltimore’s families and communities already give their young people, not to replace it.</p>
               <p>BGWYP teaches young people ages 11 to 24 how money, work and ownership really function. They build real budgets, resumes and plans for their future, guided by mentors who stay with them every step of the way. We work alongside schools, families and community partners, because no single program can do this alone.</p>
@@ -121,6 +122,18 @@ function About() {
                 <span className="block sm:inline">Build Legacies.</span>
               </p>
             </div>
+            <p className="mt-6 text-[10px] leading-snug text-muted-foreground">
+              Sources: <sup>1</sup>{" "}
+              <a href="https://fred.stlouisfed.org/data/PPU18MD24510A156NCEN" className="underline" target="_blank" rel="noopener noreferrer">U.S. Census Bureau, Small Area Income and Poverty Estimates (2024), and Annie E. Casey Foundation, KIDS COUNT Data Book (2026).</a>{" "}
+              <sup>2</sup>{" "}
+              <a href="https://aecf.org/blog/a-profile-of-youth-and-young-adults-in-baltimore" className="underline" target="_blank" rel="noopener noreferrer">Annie E. Casey Foundation, A Profile of Youth and Young Adults in Baltimore (2024).</a>{" "}
+              <sup>3</sup>{" "}
+              <a href="https://gflec.org/initiatives/personal-finance-index/" className="underline" target="_blank" rel="noopener noreferrer">TIAA Institute and Global Financial Literacy Excellence Center, Personal Finance Index (2026).</a>{" "}
+              <sup>4</sup>{" "}
+              <a href="https://www.federalreserve.gov/econres/notes/feds-notes/greater-wealth-greater-uncertainty-changes-in-racial-inequality-in-the-survey-of-consumer-finances-20231018.html" className="underline" target="_blank" rel="noopener noreferrer">Aladangady, Chang and Krimmel, Federal Reserve FEDS Notes (2023).</a>{" "}
+              <sup>5</sup>{" "}
+              <a href="https://baltimorecity.gov/vacants" className="underline" target="_blank" rel="noopener noreferrer">City of Baltimore, vacant properties plan.</a>
+            </p>
           </div>
           <Photo src={PHOTOS.conversation.src} alt={PHOTOS.conversation.alt} width={PHOTOS.conversation.width} height={PHOTOS.conversation.height} className="rounded-xl" />
         </div>

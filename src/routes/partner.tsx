@@ -8,7 +8,9 @@ import {
   School,
   Building2,
   Landmark,
+  PiggyBank,
   GraduationCap,
+  Home,
   Users,
 } from "lucide-react";
 import { CONTACT_EMAIL, MATERIALS } from "@/config";
@@ -37,7 +39,9 @@ const TYPES = [
   { i: School, t: "Schools" },
   { i: Building2, t: "Employers" },
   { i: Landmark, t: "Banks" },
+  { i: PiggyBank, t: "Credit Unions", d: "Youth savings accounts and financial coaching give young people real accounts, not just lessons." },
   { i: GraduationCap, t: "Colleges" },
+  { i: Home, t: "Housing Organizations", d: "Community development corporations, land trusts, and housing counselors can help families and young adults get ready to buy, keep, and pass on a home." },
   { i: Users, t: "Community Groups" },
 ];
 
@@ -46,7 +50,7 @@ function Partner() {
     <>
       <PageHero
         title="Partner With Us"
-        intro="We build with schools, employers, banks, colleges, and community groups."
+        intro="We build with schools, employers, banks, credit unions, colleges, housing organizations, and community groups."
       />
       <AudienceChoice />
       <Section>
@@ -86,12 +90,13 @@ function Partner() {
       </Section>
       <section className="band-dark px-5 py-12" aria-label="Partner types">
         <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8">
-          {TYPES.map(({ i: I, t }) => (
+          {TYPES.map(({ i: I, t, d }) => (
             <li key={t} className="flex flex-col items-center gap-2">
               <span className="icon-ring text-gold">
                 <I aria-hidden />
               </span>
               <span>{t}</span>
+              {d ? <p className="max-w-xs text-center text-sm text-ink-muted">{d}</p> : null}
             </li>
           ))}
         </ul>

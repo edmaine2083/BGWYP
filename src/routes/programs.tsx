@@ -21,6 +21,7 @@ const STAGES: {
   who: string;
   question: string;
   summary: string;
+  also?: string;
   learn: string[];
   build: string[];
   readyLabel: string;
@@ -79,6 +80,7 @@ const STAGES: {
     question: "What’s my plan after high school, and is it worth the cost?",
     summary:
       "Juniors and seniors turn exploration into a real plan and compare college, careers, and training by what each will truly cost and return.",
+    also: "Also covered: how credit works and what it takes to buy a first home.",
     learn: [
       "Comparing college, trade, and career options by cost and long-term return",
       "Scholarships, financial aid, and avoiding unnecessary debt",
@@ -102,6 +104,7 @@ const STAGES: {
     question: "How do I stand on my own and help others rise?",
     summary:
       "Young adults put their plans into action as they move toward independence, with support that doesn’t end at graduation.",
+    also: "Also covered: building credit, saving for a down payment, and getting ready to buy a home.",
     learn: [
       "Living independently: rent, bills, and emergency savings",
       "Building and repairing credit",
@@ -294,6 +297,7 @@ function Programs() {
                   “{stage.question}”
                 </p>
                 <p className="mt-3">{stage.summary}</p>
+                {stage.also ? <p className="mt-2 text-muted-foreground">{stage.also}</p> : null}
                 <Link
                   to="/programs"
                   search={{ age: stage.ageRange }}
