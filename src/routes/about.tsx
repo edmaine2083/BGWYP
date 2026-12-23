@@ -30,12 +30,22 @@ const PEOPLE: { name: string; role: string; bio: string | string[]; photo?: stri
     ],
   },
   {
+    name: "Ja-Mel Johnson",
+    role: "Chair of the Board and Chair, Governance Committee",
+    photo: "/ja-mel-johnson.jpg",
+    bio: [
+      "Ja-Mel Johnson is an operations and human resources leader who has built his career on strong systems and strong teams. He is Chief Operating Officer of Create Baltimore (formerly the Baltimore Office of Promotion & The Arts), the city’s arts council and events agency, where he has also served as Human Resources Director since 2021. In that work he helps one of Baltimore’s best-known cultural institutions run smoothly behind the scenes, from staffing and workforce strategy to day-to-day operations.",
+      "Before coming to Baltimore, Ja-Mel spent nearly a decade with human services organizations in New York. He rose from senior recruiter to recruiting supervisor, senior talent acquisition specialist and human resources manager, and built deep expertise in hiring, retention and creating workplaces where people can do their best work. He also holds a certification in Diversity, Equity, and Inclusion.",
+      "As Chair of the Board, he leads the Board of Directors and its governance work. As Chair of BGWYP’s Governance Committee, Ja-Mel makes sure the organization’s policies, Board practices and operations meet the standards that families, partners and funders expect. He brings both structure and care to the Board’s work, so BGWYP grows on a foundation built to last.",
+    ],
+  },
+  {
     name: "Tamara Robinson",
-    role: "Treasurer, Chair of the Finance Committee, and Interim Chair of the Board",
+    role: "Treasurer and Chair of the Finance Committee",
     photo: "/tamara-robinson.jpg",
     bio: [
       "Tamara Robinson is Director of Financial Operations at Create Baltimore (formerly the Baltimore Office of Promotion & The Arts), the city’s arts council and events agency. She is a nonprofit finance leader with hands-on experience in financial oversight, governance, compliance and administration.",
-      "At BGWYP, Tamara holds three roles. As Treasurer, she co-signs the organization’s financial transactions with the Executive Director. As Chair of the Finance Committee, she oversees the budget, cash, financial controls, insurance and monthly reporting, so the Board has accurate numbers before every decision. As Interim Chair of the Board, she leads the Board through BGWYP’s founding stage.",
+      "At BGWYP, Tamara holds two roles. As Treasurer, she co-signs the organization’s financial transactions with the Executive Director. As Chair of the Finance Committee, she oversees the budget, cash, financial controls, insurance and monthly reporting, so the Board has accurate numbers before every decision.",
       "Her priority is putting strong systems in place before BGWYP welcomes its first cohort: sound financial controls, clear policies and careful stewardship of every dollar. She believes the habits BGWYP teaches young people, such as budgeting with intention, planning ahead and making informed financial decisions, should also guide how the organization itself is run.",
     ],
   },
@@ -72,16 +82,6 @@ const PEOPLE: { name: string; role: string; bio: string | string[]; photo?: stri
       "Gerald Green is a contracts and procurement leader with a career built on making sure organizations get full value from every dollar they spend. He is Deputy Director of Contracts and Procurement at Events DC, the official convention and sports authority for the District of Columbia, where he has worked since 2022. He joined Events DC as a Senior Contracts and Procurement Analyst, was promoted to Manager of Contracts and Procurement, and then stepped into his current leadership role.",
       "Earlier in his career, Gerald worked at Doctors Community Hospital and Prince George's Community College. There he built deep expertise in purchasing, supply chain and materials management, budgets and contract negotiation, the everyday disciplines that keep hospitals, colleges and public agencies running. He holds a Bachelor of Business Administration from Strayer University and a certificate in Government Contracting from Prince George's Community College.",
       "As Chair of BGWYP's Procurement & Grants Committee, Gerald guides the organization's grant strategy and oversees how it buys goods and services. He makes sure every dollar is spent responsibly and transparently, so funders, partners and families can trust that their investment goes straight to Baltimore's young people.",
-    ],
-  },
-  {
-    name: "Ja-Mel Johnson",
-    role: "Chair, Governance Committee",
-    photo: "/ja-mel-johnson.jpg",
-    bio: [
-      "Ja-Mel Johnson is an operations and human resources leader who has built his career on strong systems and strong teams. He is Chief Operating Officer of Create Baltimore (formerly the Baltimore Office of Promotion & The Arts), the city’s arts council and events agency, where he has also served as Human Resources Director since 2021. In that work he helps one of Baltimore’s best-known cultural institutions run smoothly behind the scenes, from staffing and workforce strategy to day-to-day operations.",
-      "Before coming to Baltimore, Ja-Mel spent nearly a decade with human services organizations in New York. He rose from senior recruiter to recruiting supervisor, senior talent acquisition specialist and human resources manager, and built deep expertise in hiring, retention and creating workplaces where people can do their best work. He also holds a certification in Diversity, Equity, and Inclusion.",
-      "As Chair of BGWYP’s Governance Committee, Ja-Mel makes sure the organization’s policies, Board practices and operations meet the standards that families, partners and funders expect. He brings both structure and care to the Board’s work, so BGWYP grows on a foundation built to last.",
     ],
   },
   {
