@@ -14,13 +14,11 @@ export const Route = createFileRoute("/donate")({
 const GIFTS = [
   ["$165", "A participant's workbook and materials"],
   ["$242", "A participant's meals and transportation"],
-  ["$6,480", "A seasonal facilitator for a cohort"],
-  ["$6,970", "A young person's full year"],
   ["Other", "Any amount helps"],
 ] as [string, string, ...string[]][];
 
 function Donate() {
-  const [pick, setPick] = useState("$6,970");
+  const [pick, setPick] = useState("$165");
   return (
     <>
       <PageHero
@@ -55,7 +53,7 @@ function Donate() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {GIFTS.map(([amt, what]) => (
                   <label key={amt} className={cn("cursor-pointer rounded-xl border-2 bg-card p-5 shadow-card",
-                    pick === amt ? "border-gold" : "border-border", amt === "$6,970" && "band-paper")}>
+                    pick === amt ? "border-gold" : "border-border", amt === "$165" && "band-paper")}>
                     <input type="radio" name="gift" className="sr-only" checked={pick === amt} onChange={() => setPick(amt)} />
                     <span className="block font-display text-2xl text-gold-deep">{amt}</span>
                     <span className="mt-1 block text-sm">{what}</span>

@@ -223,11 +223,11 @@ const GROUPS: Group[] = [
       {
         q: "What does a sponsorship fund?",
         text: DONATIONS_ENABLED
-          ? "$6,970 funds a young person's full year. $6,480 funds a summer facilitator."
-          : "$6,970 funds a young person's full year. $6,480 funds a summer facilitator. Giving is not open yet.",
+          ? "A sponsorship can fund a young person's full year or a summer facilitator."
+          : "A sponsorship can fund a young person's full year or a summer facilitator. Giving is not open yet.",
         answer: DONATIONS_ENABLED
-          ? "$6,970 funds a young person's full year. $6,480 funds a summer facilitator."
-          : "$6,970 funds a young person's full year. $6,480 funds a summer facilitator. Giving is not open yet.",
+          ? "A sponsorship can fund a young person's full year or a summer facilitator."
+          : "A sponsorship can fund a young person's full year or a summer facilitator. Giving is not open yet.",
       },
       {
         q: "Is there a written commitment?",

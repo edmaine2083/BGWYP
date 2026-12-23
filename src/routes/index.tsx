@@ -132,7 +132,7 @@ function Home() {
                 </li>
               ))}
             </ul>
-            <Link to="/programs" hash="workshops" className="btn btn-gold mt-6">Sign up for a workshop</Link>
+            <Link to="/workshops" className="btn btn-gold mt-6">Sign up for a workshop</Link>
           </div>
         </div>
       </Section>

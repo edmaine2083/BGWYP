@@ -56,7 +56,7 @@ function GetInvolved() {
     {
       i: Armchair,
       t: "Sponsor a seat or a facilitator",
-      d: "$6,970 funds a young person's full year; $6,480 funds a summer facilitator. Sponsorships open soon.",
+      d: "Sponsor a young person's full year or a summer facilitator. Sponsorships open soon.",
       interest: "Sponsor a seat or a facilitator",
       label: "Ask about sponsoring",
     },

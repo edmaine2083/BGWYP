@@ -23,6 +23,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SurveysRouteImport } from './routes/surveys'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as WorkshopsRouteImport } from './routes/workshops'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiFormsRouteImport } from './routes/api/forms'
 
@@ -96,6 +97,11 @@ const ThankYouRoute = ThankYouRouteImport.update({
   path: '/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkshopsRoute = WorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/surveys': typeof SurveysRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
 }
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/surveys': typeof SurveysRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
 }
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/surveys': typeof SurveysRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
 }
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/terms'
     | '/thank-you'
+    | '/workshops'
     | '/api/chat'
     | '/api/forms'
   fileRoutesByTo: FileRoutesByTo
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/terms'
     | '/thank-you'
+    | '/workshops'
     | '/api/chat'
     | '/api/forms'
   id:
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/terms'
     | '/thank-you'
+    | '/workshops'
     | '/api/chat'
     | '/api/forms'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   SurveysRoute: typeof SurveysRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
+  WorkshopsRoute: typeof WorkshopsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiFormsRoute: typeof ApiFormsRoute
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workshops': {
+      id: '/workshops'
+      path: '/workshops'
+      fullPath: '/workshops'
+      preLoaderRoute: typeof WorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -370,6 +390,7 @@ const rootRouteChildren: RootRouteChildren = {
   SurveysRoute: SurveysRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
+  WorkshopsRoute: WorkshopsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiFormsRoute: ApiFormsRoute,
 }

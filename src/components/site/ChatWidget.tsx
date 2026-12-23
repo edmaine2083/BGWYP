@@ -12,6 +12,7 @@ const INTERNAL = [
   "/",
   "/about",
   "/programs",
+  "/workshops",
   "/safety",
   "/get-involved",
   "/partner",
