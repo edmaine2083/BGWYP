@@ -1,0 +1,43 @@
+import { Card, H2, Photo, Section } from "@/components/site/ui";
+import { WorkshopForm } from "@/components/site/site-forms";
+import {
+  WORKSHOPS,
+  WORKSHOP_AGES,
+  WORKSHOP_LOCATION,
+  WORKSHOP_SNOW_DATE,
+  WORKSHOP_TIME,
+} from "@/content/workshops";
+
+export function Workshops() {
+  return (
+    <Section id="workshops" tone="paper" labelledBy="workshops-h">
+      <H2 id="workshops-h">Money &amp; Careers Workshops</H2>
+      <p className="mt-4 max-w-3xl text-lg">
+        Three free Saturday workshops for Baltimore teens ages {WORKSHOP_AGES}. Come to one or all
+        three. They are separate from the Summer Accelerator and School-Year Program.
+      </p>
+      <ul className="mt-8 grid gap-6 md:grid-cols-3">
+        {WORKSHOPS.map((w) => (
+          <li key={w.title}>
+            <Card className="h-full overflow-hidden p-0">
+              <Photo src={w.image} alt={w.alt} width={1200} height={600} />
+              <div className="p-6">
+                <h3 className="text-xl text-gold-deep">{w.title}</h3>
+                <p className="mt-2 font-semibold">{w.date}</p>
+                <p>{WORKSHOP_TIME}</p>
+                <p>Location: {WORKSHOP_LOCATION}</p>
+                <p className="mt-3">{w.text}</p>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6">
+        <span className="font-semibold">Snow date:</span> {WORKSHOP_SNOW_DATE}.
+      </p>
+      <Card className="mx-auto mt-10 max-w-3xl">
+        <WorkshopForm />
+      </Card>
+    </Section>
+  );
+}

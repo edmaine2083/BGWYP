@@ -7,6 +7,7 @@ import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
 import { Skyline } from "@/components/site/Skyline";
+import { WORKSHOPS, WORKSHOP_AGES, WORKSHOP_LOCATION, WORKSHOP_TIME } from "@/content/workshops";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -109,6 +110,32 @@ function Home() {
         </div>
         <Skyline className="relative mx-auto mt-12 block w-full max-w-6xl text-gold/50" />
       </section>
+
+      <Section labelledBy="workshops-home" tone="paper">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <Photo
+            src="/workshops/banner.jpg"
+            alt="Money and Careers: free Saturday workshops for Baltimore teens."
+            width={1200}
+            height={600}
+            className="rounded-xl"
+          />
+          <div>
+            <H2 id="workshops-home">Free Money &amp; Careers Workshops</H2>
+            <p className="mt-4 text-lg">
+              For Baltimore teens ages {WORKSHOP_AGES}. {WORKSHOP_TIME}. Location: {WORKSHOP_LOCATION}.
+            </p>
+            <ul className="mt-4 space-y-2">
+              {WORKSHOPS.map((w) => (
+                <li key={w.title}>
+                  <span className="font-semibold">{w.date}:</span> {w.title}
+                </li>
+              ))}
+            </ul>
+            <Link to="/programs" hash="workshops" className="btn btn-gold mt-6">Sign up for a workshop</Link>
+          </div>
+        </div>
+      </Section>
 
       <Section labelledBy="pillars">
         <h2 id="pillars" className="sr-only">What young people do</h2>

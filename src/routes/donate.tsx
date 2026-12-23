@@ -14,26 +14,26 @@ export const Route = createFileRoute("/donate")({
 const GIFTS = [
   ["$165", "A participant's workbook and materials"],
   ["$242", "A participant's meals and transportation"],
-  ["$3,600", "A seasonal facilitator for a cohort"],
-  ["$6,630", "A young person's full year"],
+  ["$6,480", "A seasonal facilitator for a cohort"],
+  ["$6,970", "A young person's full year"],
   ["Other", "Any amount helps"],
 ] as [string, string, ...string[]][];
 
 function Donate() {
-  const [pick, setPick] = useState("$6,630");
+  const [pick, setPick] = useState("$6,970");
   return (
     <>
       <PageHero
         title="Help us launch."
         intro={
           DONATIONS_ENABLED
-            ? "Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%)."
+            ? "Our Year 1 goal of $460,097 covers a $418,197 operating budget for 60 young people plus a $41,900 operating reserve (10%)."
             : "Giving is not open yet. No payment is collected on this page."
         }
       />
       <Section>
         <p className="mx-auto max-w-xl text-lg">
-          Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%).
+          Our Year 1 goal of $460,097 covers a $418,197 operating budget for 60 young people plus a $41,900 operating reserve (10%).
         </p>
         {!DONATIONS_ENABLED ? (
           <div id="notify" className="mx-auto mt-8 max-w-xl scroll-mt-32">
@@ -55,7 +55,7 @@ function Donate() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {GIFTS.map(([amt, what]) => (
                   <label key={amt} className={cn("cursor-pointer rounded-xl border-2 bg-card p-5 shadow-card",
-                    pick === amt ? "border-gold" : "border-border", amt === "$6,630" && "band-paper")}>
+                    pick === amt ? "border-gold" : "border-border", amt === "$6,970" && "band-paper")}>
                     <input type="radio" name="gift" className="sr-only" checked={pick === amt} onChange={() => setPick(amt)} />
                     <span className="block font-display text-2xl text-gold-deep">{amt}</span>
                     <span className="mt-1 block text-sm">{what}</span>

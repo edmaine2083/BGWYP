@@ -98,7 +98,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/how much|cost|tuition|fee|free|price|meals|transport/.test(q)) {
-    return `${summerAccelerator.included.text} The program is free for families. Sponsoring a young person's full year is $6,630, and a summer facilitator is $3,600. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
+    return `${summerAccelerator.included.text} The program is free for families. Sponsoring a young person's full year is $6,970, and a summer facilitator is $6,480. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
   }
 
   if (/enroll|sign ?up|register|\bapply\b|interest list|how do i (get in|start|join)|join the|cohort|\b60\b/.test(q)) {
@@ -112,7 +112,7 @@ export function answerChat(raw: string): string {
     const giving = DONATIONS_ENABLED
       ? `You can give on the ${DONATE} page.`
       : `Online giving is not open yet. Join the notification list on the ${DONATE} page.`;
-    return `${giving} The Year 1 goal is $437,608, a $397,808 operating budget for 60 young people plus a $39,800 operating reserve. Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
+    return `${giving} The Year 1 goal is $460,097, a $418,197 operating budget for 60 young people plus a $41,900 operating reserve. Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
   }
 
   if (/partner|business|employer|shadow|school|host/.test(q)) {

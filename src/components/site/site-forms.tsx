@@ -14,6 +14,7 @@ import {
   useForm,
   zip,
 } from "./forms";
+import { WORKSHOP_OPTIONS, WORKSHOP_TOPIC } from "@/content/workshops";
 const HELP = ["Mentor", "Guest speaker", "Shadow host", "Event volunteer", "Other"];
 export function VolunteerForm() {
   const schema = z.object({
@@ -154,6 +155,85 @@ export function InterestForm({
         let us know.
       </p>
       <Field form={f} name="heard_from" label="How did you hear about us?" />
+    </FormShell>
+  );
+}
+
+const ATTENDEES = ["I'm a parent or guardian", "I'm 18 and signing up for myself"];
+
+/** Saved with contact messages under the topic "Workshop sign-up", so no new table is needed. */
+export function WorkshopForm() {
+  const schema = z.object({
+    name: req("Your name"),
+    email,
+    phone: phoneReq,
+    signer: req("Who is signing up"),
+    teens: req("Number of teens"),
+    workshops: z.array(z.string()).min(1, "Choose at least one workshop."),
+    notes: z.string().trim().max(500, "Please keep this under 500 characters."),
+  });
+  const f = useForm(schema, {
+    name: "",
+    email: "",
+    phone: "",
+    signer: "",
+    teens: "1",
+    workshops: [],
+    notes: "",
+  });
+  return (
+    <FormShell
+      table="contact_messages"
+      title="Workshop sign-up"
+      onValid={() => {
+        const data = f.validate();
+        if (!data) return null;
+        return {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          topic: WORKSHOP_TOPIC,
+          message: [
+            `Workshops: ${data.workshops.join("; ")}`,
+            `Signing up as: ${data.signer}`,
+            `Number of teens: ${data.teens}`,
+            ...(data.notes ? [`Notes: ${data.notes}`] : []),
+          ].join("\n"),
+        };
+      }}
+      submitLabel="Sign up"
+      doneTitle="Thanks for signing up."
+      success="We'll email you the location and what to expect once the site is confirmed."
+    >
+      <p className="text-sm text-muted-foreground">
+        If the teen is under 18, a parent or guardian needs to sign up. Please do not include a young
+        person's name or personal details.
+      </p>
+      <CheckGroup
+        form={f}
+        name="workshops"
+        legend="Which workshops? *"
+        options={WORKSHOP_OPTIONS}
+      />
+      {f.errors["workshops"] ? (
+        <p role="alert" className="text-sm text-destructive">
+          {f.errors["workshops"]}
+        </p>
+      ) : null}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <SelectField form={f} name="signer" label="Who is signing up?" required options={ATTENDEES} />
+        <SelectField
+          form={f}
+          name="teens"
+          label="How many teens, ages 14 to 18?"
+          required
+          options={["1", "2", "3", "4 or more"]}
+        />
+        <Field form={f} name="name" label="Your name" required autoComplete="name" />
+        <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
+        <Field form={f} name="phone" label="Phone" type="tel" required autoComplete="tel" />
+      </div>
+      <Area form={f} name="notes" label="Questions or anything we should know?" />
     </FormShell>
   );
 }

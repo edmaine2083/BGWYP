@@ -14,6 +14,7 @@ import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { InterestForm } from "@/components/site/site-forms";
 import { SummerAccelerator } from "@/components/programs/SummerAccelerator";
+import { Workshops } from "@/components/programs/Workshops";
 import { PHOTOS } from "@/content/photos";
 
 const STAGES: {
@@ -204,6 +205,7 @@ function Programs() {
   return (
     <>
       <PageHero title="Programs" intro="What young people do and when." />
+      <Workshops />
       <Section labelledBy="glance">
         <H2 id="glance">At a glance</H2>
         <dl className="mt-8 grid gap-4 sm:grid-cols-2">
