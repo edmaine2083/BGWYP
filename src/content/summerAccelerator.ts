@@ -22,13 +22,13 @@ export type Week = {
 
 export const summerAccelerator = {
   heading: "Summer Accelerator",
-  tagline: "Phase 1 · Six weeks. Four stages. One plan for life.",
+  tagline: "Phase 1 · Eight weeks. Four stages. One plan for life.",
   intro:
-    "The Summer Accelerator launches every young person's journey. For six immersive weeks, each participant works through their own stage's curriculum, at the right depth for their grade or age, then all four stages come together to present at the Showcase. Choose a stage to see exactly what young people learn and build each week.",
+    "The Summer Accelerator launches every young person's journey. For eight immersive weeks, each participant works through their own stage's curriculum, at the right depth for their grade or age, then all four stages come together to present at the Showcase. Choose a stage to see exactly what young people learn and build each week.",
   stats: [
-    { value: "6", label: "Weeks" },
-    { value: "24", label: "Days" },
-    { value: "96", label: "Hours" },
+    { value: "8", label: "Weeks" },
+    { value: "32", label: "Days" },
+    { value: "192", label: "Hours" },
   ],
   dates: "", // fill in when confirmed; hidden while empty
   location: "", // fill in once the site agreement is signed; hidden while empty
@@ -147,6 +147,55 @@ export const summerAccelerator = {
     },
     {
       number: 3,
+      title: "Banking, Credit & Real Accounts",
+      theme:
+        "Young people learn how banks, credit unions, interest, and credit work, and how to use real accounts with care.",
+      byStage: {
+        foundations: {
+          learn: [
+            "Banks vs. credit unions",
+            "How interest pays you",
+            "Keeping a savings goal tracker",
+          ],
+          activity: {
+            name: "Savings Goal Tracker",
+            description:
+              "A first youth savings account is opened or planned with a parent or guardian.",
+          },
+          leaveWith:
+            "A savings goal tracker and a youth savings account opened or planned with a parent or guardian.",
+        },
+        exploration: {
+          learn: [
+            "Checking, debit and digital payments",
+            "How credit and credit scores work",
+            "Spotting predatory lending",
+          ],
+          leaveWith:
+            "A clearer picture of checking, debit, digital payments, credit scores, and predatory lending.",
+        },
+        mastery: {
+          learn: [
+            "Credit reports and scores",
+            "Building credit early",
+            "Student loans vs. grants",
+            "The true cost of borrowing",
+          ],
+          leaveWith:
+            "A plan for reading credit reports and scores, building credit early, and weighing student loans against grants.",
+        },
+        transition: {
+          learn: [
+            "Reading your own credit report",
+            "A credit-building plan",
+            "A debt payoff plan",
+          ],
+          leaveWith: "A credit-building plan and a debt payoff plan based on their own credit report.",
+        },
+      },
+    },
+    {
+      number: 4,
       title: "Creative Entrepreneurship",
       theme:
         "Turning skills and ideas into income, from a first business idea to a real application.",
@@ -208,7 +257,7 @@ export const summerAccelerator = {
       },
     },
     {
-      number: 4,
+      number: 5,
       title: "Social Capital & Power",
       theme:
         "Who you know matters. Participants build the relationships and networks that open doors.",
@@ -261,7 +310,60 @@ export const summerAccelerator = {
       },
     },
     {
-      number: 5,
+      number: 6,
+      title: "Homes, Work & Ownership",
+      theme:
+        "Young people look at who owns the block, how work starts, and what it takes to rent, buy, and keep a home.",
+      byStage: {
+        foundations: {
+          learn: [
+            "Who owns the block?",
+            "Renting vs. owning",
+            "A family housing budget",
+          ],
+          activity: {
+            name: "Who Owns the Block?",
+            description:
+              "A neighborhood walk, then a family housing budget game.",
+          },
+          leaveWith: "Notes from the neighborhood walk and a family housing budget.",
+        },
+        exploration: {
+          learn: [
+            "First-job paperwork: I-9, W-4, and direct deposit",
+            "Workplace expectations",
+            "A job shadow or worksite visit",
+          ],
+          activity: {
+            name: "Job Shadow or Worksite Visit",
+            description: "Participants complete a job shadow or worksite visit.",
+          },
+          leaveWith: "Completed first-job paperwork practice and notes from a job shadow or worksite visit.",
+        },
+        mastery: {
+          learn: [
+            "Rent vs. buy math",
+            "How a mortgage works",
+            "A job shadow or worksite visit",
+          ],
+          activity: {
+            name: "Job Shadow or Worksite Visit",
+            description: "Participants complete a job shadow or worksite visit.",
+          },
+          leaveWith: "A rent vs. buy comparison, a first look at how a mortgage works, and notes from a job shadow or worksite visit.",
+        },
+        transition: {
+          learn: [
+            "Homebuyer readiness",
+            "Down payment help",
+            "Keeping a home in the family: clear title, wills, and property taxes",
+          ],
+          leaveWith: "A homebuyer readiness check covering down payment help, clear title, wills, and property taxes.",
+        },
+      },
+    },
+    {
+      number: 7,
       title: "The Generational Plan",
       theme: "Everything comes together into a real plan for the future, and for the family.",
       byStage: {
@@ -320,7 +422,7 @@ export const summerAccelerator = {
       },
     },
     {
-      number: 6,
+      number: 8,
       title: "Showcase and Next Steps",
       theme:
         "Participants present their work to families, mentors, and partners, and lock in their next steps.",

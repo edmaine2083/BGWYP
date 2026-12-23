@@ -24,7 +24,7 @@ function stageId(q: string): StageId | null {
 }
 
 function weekAnswer(q: string): string | null {
-  const numbered = q.match(/week\s*([1-6])\b/);
+  const numbered = q.match(/week\s*([1-8])\b/);
   const week =
     (numbered && summerAccelerator.weeks.find((w) => w.number === Number(numbered[1]))) ||
     summerAccelerator.weeks.find((w) => q.includes(w.title.toLowerCase()));
@@ -43,7 +43,7 @@ function weekAnswer(q: string): string | null {
 
 function programOverview(): string {
   const stages = summerStages.map((s) => `${s.name} (${s.audience})`).join(", ");
-  return `BGWYP teaches Baltimore young people ages 11 to 24 how money, work, and ownership work. Everyone enters the stage that fits their grade or age: ${stages}. The year starts with a six-week Summer Accelerator, then monthly school-year sessions from September to May. Start on ${PROGRAMS}.`;
+  return `BGWYP teaches Baltimore young people ages 11 to 24 how money, work, and ownership work. Everyone enters the stage that fits their grade or age: ${stages}. The year starts with an eight-week Summer Accelerator, then monthly school-year sessions from September to May. Start on ${PROGRAMS}.`;
 }
 
 function stageAnswer(id: StageId): string {
@@ -135,7 +135,7 @@ export function answerChat(raw: string): string {
     return `Edward J. Shepard, MBA, founded Building Generational Wealth Youth Program in 2026. The mission is to equip Baltimore youth and young adults ages 11 through 24 with financial knowledge, career strategy, mentorship, and asset-building discipline. Leadership and values are on ${ABOUT}.`;
   }
 
-  if (/summer|accelerator|six[- ]week|6[- ]week|showcase|96 hours|24 days/.test(q)) {
+  if (/summer|accelerator|eight[- ]week|8[- ]week|showcase|192 hours|32 days/.test(q)) {
     const weeks = summerAccelerator.weeks.map((w) => `${w.number}. ${w.title}`).join("; ");
     const when = summerAccelerator.dates
       ? `Dates: ${summerAccelerator.dates}.`

@@ -138,9 +138,9 @@ const COMPARE = [
     "Launch: the immersive start of the journey",
     "Continue: the year-long momentum that follows",
   ],
-  ["When", "Phase 1 · 6 weeks in the summer", "Phase 2 · September through May"],
+  ["When", "Phase 1 · 8 weeks in the summer", "Phase 2 · September through May"],
   ["Pace", "Intensive and immersive", "Steady and ongoing"],
-  ["Time", "24 days · 96 hours", "3 touchpoints a month"],
+  ["Time", "32 days · 192 hours", "3 touchpoints a month"],
   [
     "What happens",
     "Each participant's stage curriculum, week by week, ending in a Showcase",
@@ -193,7 +193,7 @@ export const Route = createFileRoute("/programs")({
     seo(
       "/programs",
       "Programs",
-      "One connected pathway for Baltimore youth ages 11 to 24: a six-week Summer Accelerator launch, followed by year-long School-Year Program sessions, across four age-matched stages.",
+      "One connected pathway for Baltimore youth ages 11 to 24: an eight-week Summer Accelerator launch, followed by year-long School-Year Program sessions, across four age-matched stages.",
     ),
   component: Programs,
 });
@@ -217,7 +217,7 @@ function Programs() {
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Phase 1: Summer Accelerator</dt>
-            <dd className="mt-2">6 weeks — dates to be announced</dd>
+            <dd className="mt-2">8 weeks — dates to be announced</dd>
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Phase 2: School-Year Program</dt>
@@ -359,7 +359,7 @@ function Programs() {
       <Section tone="paper" labelledBy="two-ways">
         <H2 id="two-ways">One connected path. Two phases.</H2>
         <p className="mt-4 max-w-3xl text-lg">
-          Every young person’s journey includes both phases. It begins with the six-week Summer
+          Every young person’s journey includes both phases. It begins with the eight-week Summer
           Accelerator, an immersive launchpad where they build skills fast and set a plan. It
           continues through the School-Year Program, with three touchpoints a month from September
           through May, so their growth doesn’t stop when summer ends.
@@ -373,7 +373,7 @@ function Programs() {
               1
             </span>
             <p>
-              <span className="font-semibold">Launch</span> · Summer Accelerator · 6 weeks
+              <span className="font-semibold">Launch</span> · Summer Accelerator · 8 weeks
             </p>
           </div>
           <span className="sr-only">then</span>
