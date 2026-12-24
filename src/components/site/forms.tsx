@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CONTACT_EMAIL } from "@/config";
 
 type Table =
   | "volunteer_applications"
@@ -86,6 +87,24 @@ function HCaptchaField({ onToken }: { onToken: (token: string) => void }) {
   return <div ref={box} />;
 }
 
+/** Prefilled email with the form answers, offered when the site cannot save a form. */
+export function emailLink(title: string, row: Record<string, unknown>) {
+  const lines: string[] = [];
+  for (const [key, value] of Object.entries(row)) {
+    const text = Array.isArray(value)
+      ? value.join(", ")
+      : typeof value === "boolean"
+        ? value
+          ? "Yes"
+          : "No"
+        : String(value ?? "");
+    if (!text) continue;
+    const label = key.replaceAll("_", " ");
+    lines.push(`${label.charAt(0).toUpperCase()}${label.slice(1)}: ${text}`);
+  }
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(lines.join("\r\n").replace(/\r?\n/g, "\r\n"))}`;
+}
+
 export function FormShell({
   table,
   title,
@@ -111,6 +130,7 @@ export function FormShell({
   const [errorMessage, setErrorMessage] = useState(
     "Something went wrong. Please try again in a moment.",
   );
+  const [mailHref, setMailHref] = useState("");
   const [hp, setHp] = useState("");
   const [captchaToken, setCaptchaToken] = useState("");
   const hpId = useId();
@@ -129,13 +149,15 @@ export function FormShell({
       return;
     }
     setStatus("sending");
+    setMailHref("");
+    const formTitle = title ?? table.replaceAll("_", " ");
     try {
       const res = await fetch("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           table,
-          title: title ?? table.replaceAll("_", " "),
+          title: formTitle,
           row,
           honeypot: hp,
           captchaToken,
@@ -143,11 +165,13 @@ export function FormShell({
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
+        if (res.status >= 500) setMailHref(emailLink(formTitle, row));
         setErrorMessage(data.error || "Something went wrong. Please try again in a moment.");
         setStatus("error");
         return;
       }
     } catch {
+      setMailHref(emailLink(formTitle, row));
       setErrorMessage("Something went wrong. Please try again in a moment.");
       setStatus("error");
       return;
@@ -186,11 +210,25 @@ export function FormShell({
           </div>
           <HCaptchaField onToken={setCaptchaToken} />
           {extraAboveSubmit}
-          {status === "error" && (
+          {status === "error" && mailHref ? (
+            <div role="alert" className="rounded-xl border-2 border-gold bg-paper p-5">
+              <p className="font-medium">
+                We could not send this from the website. Please email it to us instead.
+              </p>
+              <p className="mt-2">
+                The button opens an email with your answers filled in. Press send to finish. You can
+                also write to {CONTACT_EMAIL}.
+              </p>
+              <a href={mailHref} className="btn btn-gold mt-4">
+                Email your answers
+              </a>
+            </div>
+          ) : null}
+          {status === "error" && !mailHref ? (
             <p role="alert" aria-live="assertive" className="text-destructive">
               {errorMessage}
             </p>
-          )}
+          ) : null}
           <button
             type="submit"
             className="btn btn-gold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold-deep"
