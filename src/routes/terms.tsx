@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL, CONTACT_PHONE, telHref } from "@/config";
+import { CONTACT_EMAIL } from "@/config";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 
@@ -132,10 +132,6 @@ function Terms() {
             Email:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
-            </a>{" "}
-            · Phone:{" "}
-            <a href={telHref(CONTACT_PHONE)} className={link}>
-              {CONTACT_PHONE}
             </a>
           </p>
         </div>

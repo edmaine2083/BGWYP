@@ -27,6 +27,10 @@ export const phoneReq = z
   .string()
   .trim()
   .regex(/^[\d\s()+.-]{7,20}$/, "Enter a valid phone number.");
+export const phoneOpt = z
+  .string()
+  .trim()
+  .regex(/^$|^[\d\s()+.-]{7,20}$/, "Enter a valid phone number.");
 
 export function useForm<S extends z.ZodTypeAny>(schema: S, initial: Values) {
   const [values, setValues] = useState<Values>(initial);

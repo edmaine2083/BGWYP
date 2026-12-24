@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL, CONTACT_PHONE, telHref } from "@/config";
+import { CONTACT_EMAIL } from "@/config";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 
@@ -50,12 +50,14 @@ function Privacy() {
               to 24 may sign up for themselves.
             </li>
             <li>
-              <span className="font-semibold">Volunteer application:</span> name, email, phone, ZIP
-              code, how you would like to help, availability, and why you want to volunteer.
+              <span className="font-semibold">Volunteer application:</span> name, email, optional
+              phone, ZIP code, how you would like to help, availability, and why you want to
+              volunteer.
             </li>
             <li>
               <span className="font-semibold">Partner inquiry:</span> organization, contact name,
-              title, email, phone, partner type, what you could offer, and your message.
+              title, email, optional phone, partner type, what you could offer, partnership level,
+              and your message.
             </li>
           </ul>
           <p>
@@ -218,12 +220,8 @@ function Privacy() {
             To make a request, email{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
-            </a>{" "}
-            or call{" "}
-            <a href={telHref(CONTACT_PHONE)} className={link}>
-              {CONTACT_PHONE}.
-            </a>{" "}
-            We will respond within 30 days.
+            </a>
+            . We will respond within 30 days.
           </p>
 
           <h2 className={heading}>Links to other websites</h2>
@@ -248,10 +246,6 @@ function Privacy() {
             Email:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
-            </a>{" "}
-            · Phone:{" "}
-            <a href={telHref(CONTACT_PHONE)} className={link}>
-              {CONTACT_PHONE}
             </a>
           </p>
         </div>

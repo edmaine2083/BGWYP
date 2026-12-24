@@ -17,6 +17,7 @@ import { CONTACT_EMAIL, MATERIALS } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { PartnerForm } from "@/components/site/site-forms";
+import { Partnerships } from "@/components/programs/Partnerships";
 import { PHOTOS } from "@/content/photos";
 
 export const Route = createFileRoute("/partner")({
@@ -118,6 +119,7 @@ function Partner() {
           ))}
         </ul>
       </Section>
+      <Partnerships />
       <Section tone="paper" labelledBy="pi">
         <div className="mx-auto max-w-3xl">
           <H2 id="pi">Partner inquiry</H2>

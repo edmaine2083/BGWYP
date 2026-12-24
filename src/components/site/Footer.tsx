@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL, CONTACT_PHONE, LOGO_SRC, MATERIALS, telHref } from "@/config";
+import { CONTACT_EMAIL, LOGO_SRC, MATERIALS } from "@/config";
 import { MORE_LINKS, NAV } from "./Header";
 export function Footer() {
   return (
@@ -39,8 +39,7 @@ export function Footer() {
         </nav>
         <address className="not-italic text-ink-muted">
           <h2 className="text-base text-gold">Contact</h2>
-          <p className="mt-4"><a href={telHref(CONTACT_PHONE)} className="hover:text-gold-light">{CONTACT_PHONE}</a></p>
-          <p><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold-light">{CONTACT_EMAIL}</a></p>
+          <p className="mt-4"><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold-light">{CONTACT_EMAIL}</a></p>
           <p>Baltimore, Maryland</p>
           {/* TODO(BGWYP): mailing address */}
         </address>

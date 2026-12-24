@@ -1,13 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE,
-  DONATIONS_ENABLED,
-  ENROLLMENT_OPEN,
-  telHref,
-} from "@/config";
+import { CONTACT_EMAIL, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 import { Contactish } from "@/components/site/Contactish";
@@ -125,20 +119,14 @@ const GROUPS: Group[] = [
       },
       {
         q: "How do I report a concern?",
-        text: 'If a young person is in immediate danger, call 911. To report suspected child abuse or neglect in Maryland, call 1-800-91-PREVENT (1-800-917-7383). To raise any concern with BGWYP, call (443) 592-0494 or use the Contact form and choose "Safety concern."',
+        text: `If a young person is in immediate danger, call 911. To report suspected child abuse or neglect in Maryland, call 1-800-91-PREVENT (1-800-917-7383). To raise any concern with BGWYP, email ${CONTACT_EMAIL} or use the Contact form and choose "Safety concern."`,
         answer: (
           <>
-            If a young person is in immediate danger, call{" "}
-            <a href="tel:911" className={linkCls}>
-              911
-            </a>
-            . To report suspected child abuse or neglect in Maryland, call{" "}
-            <a href="tel:+18009177383" className={linkCls}>
-              1-800-91-PREVENT (1-800-917-7383)
-            </a>
-            . To raise any concern with BGWYP, call{" "}
-            <a href={telHref(CONTACT_PHONE)} className={linkCls}>
-              {CONTACT_PHONE}
+            If a young person is in immediate danger, call 911. To report suspected child abuse or
+            neglect in Maryland, call 1-800-91-PREVENT (1-800-917-7383). To raise any concern with
+            BGWYP, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={linkCls}>
+              {CONTACT_EMAIL}
             </a>{" "}
             or use the{" "}
             <Link to="/contact" search={{ topic: "safety" }} className={linkCls}>

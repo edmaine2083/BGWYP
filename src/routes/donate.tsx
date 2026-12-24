@@ -25,13 +25,13 @@ function Donate() {
         title="Help us launch."
         intro={
           DONATIONS_ENABLED
-            ? "Our Year 1 goal of $460,097 covers a $418,197 operating budget for 60 young people plus a $41,900 operating reserve (10%)."
+            ? "Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%)."
             : "Giving is not open yet. No payment is collected on this page."
         }
       />
       <Section>
         <p className="mx-auto max-w-xl text-lg">
-          Our Year 1 goal of $460,097 covers a $418,197 operating budget for 60 young people plus a $41,900 operating reserve (10%).
+          Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%). About $6,630 per young person.
         </p>
         {!DONATIONS_ENABLED ? (
           <div id="notify" className="mx-auto mt-8 max-w-xl scroll-mt-32">

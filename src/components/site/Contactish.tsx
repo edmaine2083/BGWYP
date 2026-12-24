@@ -1,7 +1,11 @@
-import { isPlaceholder, telHref } from "@/config";
+import { isPlaceholder } from "@/config";
 import { T } from "./ui";
 
-export function Contactish({ value, kind }: { value: string; kind: "tel" | "mail" }) {
+export function Contactish({ value }: { value: string; kind?: "mail" }) {
   if (isPlaceholder(value)) return <T>{value}</T>;
-  return <a className="font-semibold text-gold-deep underline" href={kind === "tel" ? telHref(value) : `mailto:${value}`}>{value}</a>;
+  return (
+    <a className="font-semibold text-gold-deep underline" href={`mailto:${value}`}>
+      {value}
+    </a>
+  );
 }

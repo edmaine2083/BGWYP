@@ -175,7 +175,7 @@ function InquireButton({ interest, label }: { interest: string; label: string })
             {interest}
           </DialogTitle>
           <DialogDescription className="text-left">
-            Share your name, email, phone, and organization. The type of interest is filled in from
+            Share your name, email, and organization. The type of interest is filled in from
             the option you chose.
           </DialogDescription>
         </DialogHeader>

@@ -9,7 +9,7 @@ import {
   SelectField,
   email,
   optional,
-  phoneReq,
+  phoneOpt,
   req,
   useForm,
   zip,
@@ -20,7 +20,7 @@ export function VolunteerForm() {
   const schema = z.object({
     full_name: req("Full name"),
     email,
-    phone: phoneReq,
+    phone: phoneOpt,
     zip,
     help_type: req("How you'd like to help"),
     availability: req("Availability"),
@@ -48,7 +48,7 @@ export function VolunteerForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <Field form={f} name="full_name" label="Full name" required autoComplete="name" />
         <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
-        <Field form={f} name="phone" label="Phone" type="tel" required autoComplete="tel" />
+        <Field form={f} name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
         <Field form={f} name="zip" label="ZIP" required autoComplete="postal-code" />
       </div>
       <SelectField
@@ -132,7 +132,7 @@ export function InterestForm({
           autoComplete="name"
         />
         <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
-        <Field form={f} name="phone" label="Phone" type="tel" autoComplete="tel" />
+        <Field form={f} name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
         <Field form={f} name="zip" label="ZIP" required autoComplete="postal-code" />
       </div>
       <SelectField
@@ -166,7 +166,7 @@ export function WorkshopForm() {
   const schema = z.object({
     name: req("Your name"),
     email,
-    phone: phoneReq,
+    phone: phoneOpt,
     signer: req("Who is signing up"),
     teens: req("Number of teens"),
     workshops: z.array(z.string()).min(1, "Choose at least one workshop."),
@@ -191,7 +191,7 @@ export function WorkshopForm() {
         return {
           name: data.name,
           email: data.email,
-          phone: data.phone,
+          phone: data.phone || "",
           topic: WORKSHOP_TOPIC,
           message: [
             `Workshops: ${data.workshops.join("; ")}`,
@@ -231,7 +231,7 @@ export function WorkshopForm() {
         />
         <Field form={f} name="name" label="Your name" required autoComplete="name" />
         <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
-        <Field form={f} name="phone" label="Phone" type="tel" required autoComplete="tel" />
+        <Field form={f} name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
       </div>
       <Area form={f} name="notes" label="Questions or anything we should know?" />
     </FormShell>
@@ -242,10 +242,19 @@ const OFFERS = [
   "Sector shadow",
   "Meeting room or space",
   "Guest session",
-  "Sponsor a seat",
-  "Sponsor a facilitator",
+  "Sponsor a Student ($6,630)",
+  "Year-round partnership (any level)",
   "In-kind goods or services",
   "Other",
+];
+const LEVELS = [
+  "Not sure yet",
+  "Presenting Partner ($25,000)",
+  "Pillar Partner ($15,000)",
+  "Stage Partner ($7,500)",
+  "Mentor Circle Partner ($5,000)",
+  "Program Supporter ($2,500)",
+  "Neighborhood Partner ($1,000)",
 ];
 export function PartnerForm() {
   const schema = z.object({
@@ -256,6 +265,7 @@ export function PartnerForm() {
     phone: optional,
     partner_type: req("Partner type"),
     offers: z.array(z.string()),
+    sponsorship_level: optional,
     message: optional,
     wants_template: z.boolean(),
   });
@@ -267,6 +277,7 @@ export function PartnerForm() {
     phone: "",
     partner_type: "",
     offers: [],
+    sponsorship_level: "",
     message: "",
     wants_template: false,
   });
@@ -278,16 +289,22 @@ export function PartnerForm() {
       submitLabel="Send inquiry"
       success="Thanks. We'll be in touch soon."
       extraAboveSubmit={
-        <button
-          type="button"
-          className="btn btn-outline-deep mr-3"
-          aria-pressed={!!f.values["wants_template"]}
-          onClick={() => f.set("wants_template", !f.values["wants_template"])}
-        >
-          {f.values["wants_template"]
-            ? "✓ Letter of commitment template requested"
-            : "Request a letter of commitment template"}
-        </button>
+        <div className="space-y-3">
+          <button
+            type="button"
+            className="btn btn-outline-deep mr-3"
+            aria-pressed={!!f.values["wants_template"]}
+            onClick={() => f.set("wants_template", !f.values["wants_template"])}
+          >
+            {f.values["wants_template"]
+              ? "✓ Letter of commitment template requested"
+              : "Request a letter of commitment template"}
+          </button>
+          <p className="text-sm text-muted-foreground">
+            Submitting this form is not a commitment, and we won&apos;t ask for payment until
+            partnerships open.
+          </p>
+        </div>
       }
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -301,7 +318,7 @@ export function PartnerForm() {
         <Field form={f} name="contact_name" label="Contact name" required autoComplete="name" />
         <Field form={f} name="title" label="Title" autoComplete="organization-title" />
         <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
-        <Field form={f} name="phone" label="Phone" type="tel" autoComplete="tel" />
+        <Field form={f} name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
         <SelectField
           form={f}
           name="partner_type"
@@ -311,6 +328,12 @@ export function PartnerForm() {
         />
       </div>
       <CheckGroup form={f} name="offers" legend="What could you offer?" options={OFFERS} />
+      <SelectField
+        form={f}
+        name="sponsorship_level"
+        label="Level you're interested in"
+        options={LEVELS}
+      />
       <Area form={f} name="message" label="Message" />
     </FormShell>
   );
@@ -416,7 +439,7 @@ export function InvolvementForm({ interest }: { interest: string }) {
     .object({
       full_name: req("Full name"),
       email,
-      phone: phoneReq,
+      phone: phoneOpt,
       organization: optional,
       acknowledged: z.boolean(),
     })
@@ -448,7 +471,7 @@ export function InvolvementForm({ interest }: { interest: string }) {
         return {
           name: data.full_name,
           email: data.email,
-          phone: data.phone,
+          phone: data.phone || "",
           topic: interest,
           message: organization
             ? `Organization / affiliation: ${organization}`
@@ -476,7 +499,7 @@ export function InvolvementForm({ interest }: { interest: string }) {
           required
           autoComplete="email"
         />
-        <Field form={f} name="phone" label="Phone number" type="tel" required autoComplete="tel" />
+        <Field form={f} name="phone" label="Phone number (optional)" type="tel" autoComplete="tel" />
         <Field
           form={f}
           name="organization"

@@ -1,9 +1,4 @@
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE,
-  DONATIONS_ENABLED,
-  ENROLLMENT_OPEN,
-} from "@/config";
+import { CONTACT_EMAIL, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
 const PROGRAMS = "[Programs](/programs)";
@@ -72,11 +67,11 @@ export function answerChat(raw: string): string {
     return "Hi there. I can help with BGWYP programs, the Summer Accelerator, safety, and ways to get involved. What would you like to know?";
   }
   if (/^(thanks|thank you|thx)\b/.test(q)) {
-    return `You're welcome. If you still need a person, reach us at ${CONTACT_PHONE} or ${CONTACT_EMAIL}.`;
+    return `You're welcome. If you still need a person, email ${CONTACT_EMAIL}.`;
   }
 
   if (/911|in danger|emergency|report a concern|report a problem|abuse/.test(q)) {
-    return `If a young person is in danger, call 911. For other concerns, contact us at ${CONTACT_PHONE} or ${CONTACT_EMAIL}. How we protect young people is on ${SAFETY}.`;
+    return `If a young person is in danger, call 911. For other concerns, email ${CONTACT_EMAIL}. How we protect young people is on ${SAFETY}.`;
   }
 
   const week = weekAnswer(q);
@@ -98,7 +93,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/how much|cost|tuition|fee|free|price|meals|transport/.test(q)) {
-    return `${summerAccelerator.included.text} The program is free for families. Sponsorship amounts are not posted. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
+    return `${summerAccelerator.included.text} The program is free for families. Sponsoring a student is $6,630 for the full program year. Year-round partnership levels are on ${PARTNER}. Partnerships are not open yet. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
   }
 
   if (/enroll|sign ?up|register|\bapply\b|interest list|how do i (get in|start|join)|join the|cohort|\b60\b/.test(q)) {
@@ -112,11 +107,11 @@ export function answerChat(raw: string): string {
     const giving = DONATIONS_ENABLED
       ? `You can give on the ${DONATE} page.`
       : `Online giving is not open yet. Join the notification list on the ${DONATE} page.`;
-    return `${giving} The Year 1 goal is $460,097, a $418,197 operating budget for 60 young people plus a $41,900 operating reserve. Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
+    return `${giving} The Year 1 goal is $437,608, a $397,808 operating budget for 60 young people plus a $39,800 operating reserve. That is about $6,630 per young person. Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
   }
 
   if (/partner|business|employer|shadow|school|host/.test(q)) {
-    return `Businesses can host a sector shadow, offer a guest session, sponsor a seat, or become a founding partner. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
+    return `Year-round program partnerships and student sponsorships are listed on ${PARTNER}. Partnerships open once Maryland charitable registration is complete. Businesses can also host a sector shadow, offer a guest session, or sponsor a student for $6,630. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
   }
 
   if (/volunteer|mentor|background check/.test(q)) {
@@ -128,7 +123,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/contact|phone|email|call|where are you|address|baltimore/.test(q) && !/summer|program|week/.test(q)) {
-    return `Building Generational Wealth Youth Program is in Baltimore, Maryland. Call ${CONTACT_PHONE} or email ${CONTACT_EMAIL}. The form is on ${CONTACT}.`;
+    return `Building Generational Wealth Youth Program is in Baltimore, Maryland. Email ${CONTACT_EMAIL}. The form is on ${CONTACT}.`;
   }
 
   if (/founder|edward|shepard|mission|who (are|is|runs|founded)|about|leadership|board/.test(q)) {
@@ -152,5 +147,5 @@ export function answerChat(raw: string): string {
 
   if (stage) return stageAnswer(stage);
 
-  return `I don't have that on the site yet. The ${FAQ} covers who can join, the schedule, safety, and nonprofit status. You can also call ${CONTACT_PHONE} or email ${CONTACT_EMAIL}.`;
+  return `I don't have that on the site yet. The ${FAQ} covers who can join, the schedule, safety, and nonprofit status. You can also email ${CONTACT_EMAIL}.`;
 }

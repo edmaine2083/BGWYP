@@ -32,7 +32,7 @@ const schemas: Record<FormTable, z.ZodTypeAny> = {
   volunteer_applications: z.object({
     full_name: req("Full name"),
     email,
-    phone: phoneReq,
+    phone: phoneOpt.optional().or(z.literal("")),
     zip,
     help_type: req("How you'd like to help"),
     availability: req("Availability"),

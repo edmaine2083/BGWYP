@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
-import { CONTACT_EMAIL, CONTACT_PHONE, telHref } from "@/config";
+import { CONTACT_EMAIL } from "@/config";
 import { Contactish } from "@/components/site/Contactish";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Reveal, Section } from "@/components/site/ui";
@@ -40,18 +40,11 @@ function Safety() {
           <H2 id="report">Report a concern</H2>
           <ul className="mt-4 space-y-3 text-lg">
             <li>
-              Immediate danger: call{" "}
-              <a href="tel:911" className="font-semibold text-gold-deep underline">
-                911
-              </a>
-              .
+              Immediate danger: call 911.
             </li>
             <li>
-              Suspected child abuse or neglect in Maryland:{" "}
-              <a href="tel:+18009177383" className="font-semibold text-gold-deep underline">
-                1-800-91-PREVENT (1-800-917-7383)
-              </a>
-              , Maryland Department of Human Services.{" "}
+              Suspected child abuse or neglect in Maryland: 1-800-91-PREVENT (1-800-917-7383),
+              Maryland Department of Human Services.{" "}
               <a
                 href="https://dhs.maryland.gov/child-protective-services/"
                 className="font-semibold text-gold-deep underline"
@@ -61,18 +54,10 @@ function Safety() {
               .
             </li>
             <li>
-              Mental health crisis: call or text{" "}
-              <a href="tel:988" className="font-semibold text-gold-deep underline">
-                988
-              </a>{" "}
-              (Suicide &amp; Crisis Lifeline).
+              Mental health crisis: call or text 988 (Suicide &amp; Crisis Lifeline).
             </li>
             <li>
               Concerns about BGWYP staff or volunteers:{" "}
-              <a href={telHref(CONTACT_PHONE)} className="font-semibold text-gold-deep underline">
-                {CONTACT_PHONE}
-              </a>
-              ,{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="font-semibold text-gold-deep underline"
@@ -108,8 +93,7 @@ function Safety() {
         <div className="rounded-xl border-2 border-gold bg-card p-8">
           <H2 id="concerns">Questions or concerns?</H2>
           <p className="mt-4 text-lg">
-            Contact us at <Contactish value={CONTACT_PHONE} kind="tel" /> or{" "}
-            <Contactish value={CONTACT_EMAIL} kind="mail" />.
+            Contact us at <Contactish value={CONTACT_EMAIL} kind="mail" />.
           </p>
           <p className="mt-2 text-lg font-semibold">If a young person is in danger, call 911.</p>
         </div>
