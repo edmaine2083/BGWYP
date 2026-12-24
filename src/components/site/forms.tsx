@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { sendNotification } from "@/lib/form-email";
 
 type Table =
   | "volunteer_applications"
@@ -147,6 +148,8 @@ export function FormShell({
         setStatus("error");
         return;
       }
+      // Saved. Email the submission to info@bgwyp.org; a failed email never blocks the visitor.
+      await sendNotification(table, title ?? table.replaceAll("_", " "), row);
     } catch {
       setErrorMessage("Something went wrong. Please try again in a moment.");
       setStatus("error");

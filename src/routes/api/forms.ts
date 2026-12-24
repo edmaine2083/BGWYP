@@ -11,16 +11,6 @@ export const Route = createFileRoute("/api/forms")({
   },
 });
 
-function emailFields(row: Record<string, unknown>) {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(row)) {
-    if (Array.isArray(value)) out[key] = value.join(", ");
-    else if (typeof value === "boolean") out[key] = value ? "Yes" : "No";
-    else if (value != null && value !== "") out[key] = String(value);
-  }
-  return out;
-}
-
 async function captchaOk(token: unknown) {
   // TODO(BGWYP): hCaptcha secret — set HCAPTCHA_SECRET and VITE_HCAPTCHA_SITE_KEY
   const secret = process.env.HCAPTCHA_SECRET?.trim();
@@ -64,56 +54,7 @@ async function submitPublicForm(request: Request) {
   if (!parsed.ok) return Response.json({ error: parsed.error }, { status: 400 });
 
   const stored = await storeRow(parsed.table, parsed.row);
-
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!accessKey) console.error("WEB3FORMS_ACCESS_KEY is not set");
-  if (accessKey) {
-    const safety = parsed.table === "safety_reports";
-    const label =
-      typeof payload.title === "string" && payload.title.trim()
-        ? payload.title.trim()
-        : parsed.table.replaceAll("_", " ");
-    const fields = emailFields(parsed.row);
-    const fromName =
-      fields.full_name ||
-      fields.guardian_name ||
-      fields.contact_name ||
-      fields.name ||
-      "BGWYP website";
-    // TODO(BGWYP): safeguarding lead email — set SAFEGUARDING_EMAIL
-    const safeguarding = process.env.SAFEGUARDING_EMAIL?.trim() ?? "";
-    const mail: Record<string, string> = {
-      access_key: accessKey,
-      subject: safety
-        ? `[SAFETY – PRIORITY] New BGWYP Form Submission! (${label})`
-        : `New BGWYP Form Submission! (${label})`,
-      from_name: fromName,
-      botcheck: "",
-      form: label,
-      ...fields,
-    };
-    if (safety && safeguarding) mail.ccemail = safeguarding;
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(mail),
-      });
-      const text = await res.text();
-      let data: { success?: boolean } = {};
-      try {
-        data = JSON.parse(text) as { success?: boolean };
-      } catch {
-        data = {};
-      }
-      if (!(res.ok && data.success === true)) {
-        console.error(`Web3Forms submission failed (${res.status})`);
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  }
+  // The browser emails the submission to info@bgwyp.org after this returns (see src/lib/form-email.ts).
 
   if (!stored) {
     return Response.json(

@@ -6,6 +6,8 @@ export const CHAT_ENABLED = true;
 export const DONATION_URL = "";
 export const LOGO_SRC = "/bgwyp-logo.jpg";
 export const CONTACT_EMAIL = "info@bgwyp.org";
+/** Web3Forms access key for info@bgwyp.org. Public by design: it only routes form emails to that inbox. */
+export const WEB3FORMS_ACCESS_KEY = "91eb5252-5ae9-41eb-98c3-d87d642c86c9";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596519171305";
 
 /** Header and hero notify button. Giving is not open, so this opens the email list. */
