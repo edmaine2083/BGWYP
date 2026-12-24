@@ -1,10 +1,10 @@
 /** Illustrative photos. These are not pictures of BGWYP participants. Each photo is used once. */
 export const PHOTOS = {
   group: {
-    src: "/photos/group-learning.jpg",
-    alt: "An adult sits with a group of young people around a classroom table.",
-    width: 260,
-    height: 280,
+    src: "/photos/1798123218847_image.png",
+    alt: "A teacher speaks to students in red shirts seated around a classroom.",
+    width: 738,
+    height: 414,
   },
   practice: {
     src: "/photos/classroom-laptops.jpg",
