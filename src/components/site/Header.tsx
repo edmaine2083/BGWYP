@@ -86,7 +86,7 @@ export function Header() {
             height={80}
             className="h-20 w-20 shrink-0"
           />
-          <span className="truncate font-display text-sm font-semibold leading-tight text-gold sm:text-base">
+          <span className="min-w-0 font-display text-sm font-semibold leading-tight text-gold sm:text-base">
             BGWYP
             <span className="hidden text-xs font-normal text-ink-muted sm:block">
               Building Generational Wealth Youth Program
