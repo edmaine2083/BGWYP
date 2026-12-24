@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { LOGO_SRC, MATERIALS, SUPPORT_HREF } from "@/config";
+import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { LOGO_SRC, SUPPORT_HREF } from "@/config";
 
 export const NAV = [
   { to: "/", label: "Home" },
@@ -17,119 +17,6 @@ export const NAV = [
 
 /** Kept in the footer. Partner is also linked from Get Involved. */
 export const MORE_LINKS = [{ to: "/partner", label: "Partner" }] as const;
-
-function MaterialsMenu({
-  layout,
-  onNavigate,
-}: {
-  layout: "bar" | "panel";
-  onNavigate?: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const menuId = useId();
-  const openedAt = useRef(0);
-  const bar = layout === "bar";
-
-  useEffect(() => {
-    if (!open) return;
-    function onPointer(event: PointerEvent) {
-      if (Date.now() - openedAt.current < 500) return;
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointer);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  function show() {
-    openedAt.current = Date.now();
-    setOpen(true);
-  }
-
-  function toggle() {
-    setOpen((value) => {
-      const next = !value;
-      if (next) openedAt.current = Date.now();
-      return next;
-    });
-  }
-
-  function pick() {
-    setOpen(false);
-    onNavigate?.();
-  }
-
-  return (
-    <div
-      ref={rootRef}
-      className={bar ? "group relative" : undefined}
-      onMouseEnter={bar ? show : undefined}
-      onMouseLeave={bar ? () => setOpen(false) : undefined}
-      onBlur={
-        bar
-          ? (event) => {
-              const next = event.relatedTarget;
-              if (!(next instanceof Node) || !rootRef.current?.contains(next)) setOpen(false);
-            }
-          : undefined
-      }
-    >
-      <button
-        type="button"
-        className={
-          bar
-            ? "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
-            : "flex w-full items-center justify-between py-3 text-left text-lg text-ink-foreground hover:text-gold-light"
-        }
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-controls={menuId}
-        onClick={bar ? show : toggle}
-      >
-        Download our materials
-        <ChevronDown aria-hidden className={open ? "size-4 rotate-180" : "size-4"} />
-      </button>
-      <div className={bar ? "absolute top-full right-0 z-50 min-w-56 pt-1" : undefined}>
-        <ul
-          id={menuId}
-          hidden={bar ? undefined : !open}
-          className={
-            bar
-              ? `rounded-md border border-gold/30 bg-ink py-2 shadow-card ${
-                  open ? "block" : "hidden group-hover:block group-focus-within:block"
-                }`
-              : "pb-2 pl-3"
-          }
-        >
-          {MATERIALS.map((file) => (
-            <li key={file.href}>
-              <a
-                href={file.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={pick}
-                className={
-                  bar
-                    ? "block px-4 py-2 text-sm text-ink-foreground hover:text-gold-light"
-                    : "block py-2 text-base text-ink-muted hover:text-gold-light"
-                }
-              >
-                {file.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -218,7 +105,6 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <MaterialsMenu layout="bar" />
           <a href={SUPPORT_HREF} className="btn btn-gold ml-2 whitespace-nowrap text-sm">
             Get Notified
           </a>
@@ -256,9 +142,6 @@ export function Header() {
               </Link>
             </li>
           ))}
-          <li>
-            <MaterialsMenu layout="panel" onNavigate={() => setOpen(false)} />
-          </li>
         </ul>
         <a href={SUPPORT_HREF} className="btn btn-gold w-full" onClick={() => setOpen(false)}>
           Get Notified
