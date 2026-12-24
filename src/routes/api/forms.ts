@@ -65,6 +65,7 @@ async function submitPublicForm(request: Request) {
 
   const stored = await storeRow(parsed.table, parsed.row);
 
+  let emailed = false;
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   if (!accessKey) console.error("WEB3FORMS_ACCESS_KEY is not set");
   if (accessKey) {
@@ -107,7 +108,8 @@ async function submitPublicForm(request: Request) {
       } catch {
         data = {};
       }
-      if (!(res.ok && data.success === true)) {
+      emailed = res.ok && data.success === true;
+      if (!emailed) {
         console.error(`Web3Forms submission failed (${res.status})`);
       }
     } catch (error) {
@@ -115,13 +117,13 @@ async function submitPublicForm(request: Request) {
     }
   }
 
-  if (!stored) {
+  if (!stored && !emailed) {
     return Response.json(
       { error: "Something went wrong. Please try again in a moment." },
       { status: 502 },
     );
   }
-  return Response.json({ ok: true, stored: true });
+  return Response.json({ ok: true, stored });
 }
 
 async function storeRow(table: FormTable, row: Record<string, unknown>) {
