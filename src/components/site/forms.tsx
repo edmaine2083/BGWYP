@@ -166,8 +166,13 @@ export function FormShell({
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
-        // The database did not save it. The emailed copy still counts as received.
-        if (res.status >= 500 && (await sendNotification(table, formTitle, row))) {
+        // The database did not save it. The emailed copy still counts as received,
+        // except for safety reports, whose email leaves out the details.
+        if (
+          res.status >= 500 &&
+          table !== "safety_reports" &&
+          (await sendNotification(table, formTitle, row))
+        ) {
           setStatus("done");
           return;
         }
