@@ -1,5 +1,7 @@
-/** Winter workshop details. Set WORKSHOP_LOCATION once the site is confirmed. */
-export const WORKSHOP_LOCATION = "TBD";
+/** Winter workshop details. */
+export const WORKSHOP_LOCATION = "5210 York Rd, Baltimore, MD";
+export const WORKSHOP_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=5210+York+Rd+Baltimore+MD";
 export const WORKSHOP_TIME = "10:00 AM to 12:30 PM";
 export const WORKSHOP_AGES = "14 to 18";
 export const WORKSHOP_SNOW_DATE = "Saturday, March 20, 2027";

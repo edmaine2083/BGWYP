@@ -4,9 +4,23 @@ import {
   WORKSHOPS,
   WORKSHOP_AGES,
   WORKSHOP_LOCATION,
+  WORKSHOP_MAPS_URL,
   WORKSHOP_SNOW_DATE,
   WORKSHOP_TIME,
 } from "@/content/workshops";
+
+export function WorkshopLocationLink({ className }: { className?: string }) {
+  return (
+    <a
+      href={WORKSHOP_MAPS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className ?? "font-semibold text-gold-deep underline"}
+    >
+      {WORKSHOP_LOCATION}
+    </a>
+  );
+}
 
 export function Workshops() {
   return (
@@ -25,7 +39,9 @@ export function Workshops() {
                 <h3 className="text-xl text-gold-deep">{w.title}</h3>
                 <p className="mt-2 font-semibold">{w.date}</p>
                 <p>{WORKSHOP_TIME}</p>
-                <p>Location: {WORKSHOP_LOCATION}</p>
+                <p>
+                  Location: <WorkshopLocationLink />
+                </p>
                 <p className="mt-3">{w.text}</p>
               </div>
             </Card>

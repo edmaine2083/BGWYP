@@ -7,7 +7,8 @@ import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
 import { Skyline } from "@/components/site/Skyline";
-import { WORKSHOPS, WORKSHOP_AGES, WORKSHOP_LOCATION, WORKSHOP_TIME } from "@/content/workshops";
+import { WORKSHOPS, WORKSHOP_AGES, WORKSHOP_TIME } from "@/content/workshops";
+import { WorkshopLocationLink } from "@/components/programs/Workshops";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -123,7 +124,8 @@ function Home() {
           <div>
             <H2 id="workshops-home">Free Money &amp; Careers Workshops</H2>
             <p className="mt-4 text-lg">
-              For Baltimore teens ages {WORKSHOP_AGES}. {WORKSHOP_TIME}. Location: {WORKSHOP_LOCATION}.
+              For Baltimore teens ages {WORKSHOP_AGES}. {WORKSHOP_TIME}. Location:{" "}
+              <WorkshopLocationLink />.
             </p>
             <ul className="mt-4 space-y-2">
               {WORKSHOPS.map((w) => (
