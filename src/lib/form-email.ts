@@ -42,11 +42,16 @@ export function buildNotification(table: string, title: string, row: Record<stri
 }
 
 /**
- * Emails a saved submission to info@bgwyp.org from the visitor's browser.
- * Web3Forms only accepts browser calls on its free plan. Never throws: the row is already saved.
+ * Emails a submission to info@bgwyp.org from the visitor's browser.
+ * Web3Forms only accepts browser calls on its free plan.
+ * Returns true when Web3Forms accepts the message. Never throws.
  */
-export async function sendNotification(table: string, title: string, row: Record<string, unknown>) {
-  if (!web3formsReady()) return;
+export async function sendNotification(
+  table: string,
+  title: string,
+  row: Record<string, unknown>,
+): Promise<boolean> {
+  if (!web3formsReady()) return false;
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -54,8 +59,11 @@ export async function sendNotification(table: string, title: string, row: Record
       body: JSON.stringify(buildNotification(table, title, row)),
     });
     const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-    if (!(res.ok && data.success === true)) console.error(`Form email failed (${res.status})`);
+    if (res.ok && data.success === true) return true;
+    console.error(`Form email failed (${res.status})`);
+    return false;
   } catch (error) {
     console.error(error);
+    return false;
   }
 }

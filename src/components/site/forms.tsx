@@ -166,6 +166,11 @@ export function FormShell({
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
+        // The database did not save it. The emailed copy still counts as received.
+        if (res.status >= 500 && (await sendNotification(table, formTitle, row))) {
+          setStatus("done");
+          return;
+        }
         if (res.status >= 500) setMailHref(emailLink(formTitle, row));
         setErrorMessage(data.error || "Something went wrong. Please try again in a moment.");
         setStatus("error");
