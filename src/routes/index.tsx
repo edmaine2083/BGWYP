@@ -99,7 +99,7 @@ function Home() {
             <p className="mt-6 max-w-xl text-lg text-ink-muted">
               Building Generational Wealth Youth Program teaches young people ages 11 to 24 how money, work, and ownership really work, and stays with them for years.
             </p>
-            <p className="mt-4 max-w-xl text-gold">Now forming our first cohort — dates and location coming soon.</p>
+            <p className="mt-4 max-w-xl text-gold">Our first cohort launches June 2027. Location coming soon.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/programs" className="btn btn-gold">See our programs</Link>
               <a href={SUPPORT_HREF} className="btn btn-outline-gold">Get Notified</a>
