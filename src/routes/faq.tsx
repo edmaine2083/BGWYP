@@ -34,10 +34,10 @@ const GROUPS: Group[] = [
       },
       {
         q: "When and where?",
-        text: "Dates and location for our first cohort are not set yet. People on the interest list will hear first.",
+        text: "Our first cohort launches June 2027. Exact dates and location are not set yet. People on the interest list will hear first.",
         answer: (
           <>
-            Dates and location for our first cohort are not set yet. People on the{" "}
+            Our first cohort launches June 2027. Exact dates and location are not set yet. People on the{" "}
             <Link to="/programs" hash="enroll" className={linkCls}>
               interest list
             </Link>{" "}
@@ -204,9 +204,9 @@ const GROUPS: Group[] = [
       },
       {
         q: "How long does a partnership last?",
-        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. Dates for the first cohort are not set.",
+        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
         answer:
-          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. Dates for the first cohort are not set.",
+          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
       },
       {
         q: "What does a sponsorship fund?",
