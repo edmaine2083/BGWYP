@@ -11,7 +11,7 @@ import {
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { AudienceChoice } from "@/components/site/AudienceChoice";
-import { InterestForm, InvolvementForm, VolunteerForm } from "@/components/site/site-forms";
+import { InterestForm, InvolvementForm, ProgramUpdatesForm, VolunteerForm } from "@/components/site/site-forms";
 import { PHOTOS } from "@/content/photos";
 import {
   Dialog,
@@ -93,6 +93,14 @@ function GetInvolved() {
     <>
       <PageHero title="Get Involved" intro="Ways to help, with safe options clearly marked." />
       <AudienceChoice />
+      <Section id="updates" tone="paper" labelledBy="updates-h" className="scroll-mt-32">
+        <div className="mx-auto max-w-3xl">
+          <H2 id="updates-h">Get program updates</H2>
+          <Card className="mt-6">
+            <ProgramUpdatesForm />
+          </Card>
+        </div>
+      </Section>
       <Section>
         <p className="mb-8 flex flex-wrap gap-x-6 gap-y-2">
           <Link to="/partner" className="font-semibold text-gold-deep underline">

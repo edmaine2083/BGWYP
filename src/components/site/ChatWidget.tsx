@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
 
 const WELCOME =
-  "Hi there! Welcome to BGWYP. How can I help you with our programs or the Summer Accelerator today?";
+  "Hi, welcome to BGWYP. Ask me about the free workshops, our programs or how to get involved.";
 
 const INTERNAL = [
   "/",
@@ -19,6 +19,8 @@ const INTERNAL = [
   "/donate",
   "/faq",
   "/contact",
+  "/news",
+  "/why-it-matters",
 ] as const;
 
 type InternalPath = (typeof INTERNAL)[number];

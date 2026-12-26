@@ -1,18 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LOGO_SRC, SUPPORT_HREF } from "@/config";
+import { LOGO_SRC } from "@/config";
 
 export const NAV = [
-  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/programs", label: "Programs" },
-  { to: "/workshops", label: "Upcoming Workshops", short: "Workshops" },
+  { to: "/workshops", label: "Workshops" },
   { to: "/get-involved", label: "Get Involved" },
   { to: "/partner", label: "Partner With Us" },
-  { to: "/surveys", label: "Surveys" },
-  { to: "/safety", label: "Safety" },
-  { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -93,12 +89,12 @@ export function Header() {
           />
           <span className="min-w-0 font-display text-sm font-semibold leading-tight text-gold sm:text-base">
             BGWYP
-            <span className="hidden text-xs font-normal text-ink-muted sm:block">
+            <span className="hidden text-xs font-normal leading-tight text-ink-muted xl:block">
               Building Generational Wealth Youth Program
             </span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -107,12 +103,16 @@ export function Header() {
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: true }}
             >
-              {"short" in n ? n.short : n.label}
+              {n.label}
             </Link>
           ))}
-          <a href={SUPPORT_HREF} className="btn btn-gold ml-2 whitespace-nowrap text-sm">
-            Get Notified
-          </a>
+          <Link
+            to="/get-involved"
+            hash="updates"
+            className="btn btn-gold ml-2 whitespace-nowrap text-sm"
+          >
+            Get updates
+          </Link>
         </nav>
         <button
           ref={toggleRef}
@@ -148,9 +148,14 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <a href={SUPPORT_HREF} className="btn btn-gold w-full" onClick={() => setOpen(false)}>
-          Get Notified
-        </a>
+        <Link
+          to="/get-involved"
+          hash="updates"
+          className="btn btn-gold w-full"
+          onClick={() => setOpen(false)}
+        >
+          Get updates
+        </Link>
       </nav>
     </header>
   );

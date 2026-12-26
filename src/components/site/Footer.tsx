@@ -2,12 +2,26 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin } from "lucide-react";
 import { CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL, LOGO_SRC, ORG_IDS } from "@/config";
 import { PhoneLink } from "./Contactish";
-import { MORE_LINKS, NAV } from "./Header";
+import { MORE_LINKS } from "./Header";
 
 const SOCIAL = [
   { href: FACEBOOK_URL, label: "BGWYP on Facebook", icon: Facebook },
   { href: LINKEDIN_URL, label: "BGWYP on LinkedIn", icon: Linkedin },
 ];
+
+const FOOTER_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/programs", label: "Programs" },
+  { to: "/workshops", label: "Workshops" },
+  { to: "/get-involved", label: "Get Involved" },
+  { to: "/partner", label: "Partner With Us" },
+  { to: "/why-it-matters", label: "Why it matters" },
+  { to: "/surveys", label: "Surveys" },
+  { to: "/safety", label: "Safety" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/contact", label: "Contact" },
+] as const;
 
 export function Footer() {
   return (
@@ -35,7 +49,12 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-base text-gold">Quick links</h2>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-ink-muted">
-            {[...NAV, ...MORE_LINKS].map((n) => (
+            {FOOTER_LINKS.map((n) => (
+              <li key={n.to}>
+                <Link to={n.to} className="hover:text-gold-light">{n.label}</Link>
+              </li>
+            ))}
+            {MORE_LINKS.map((n) => (
               <li key={n.label}>
                 <Link
                   to={n.to}

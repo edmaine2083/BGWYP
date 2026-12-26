@@ -5,6 +5,7 @@ const PATHS = [
   "/about",
   "/programs",
   "/workshops",
+  "/why-it-matters",
   "/safety",
   "/get-involved",
   "/surveys",

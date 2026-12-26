@@ -7,6 +7,7 @@ export const FORM_TABLES = [
   "partner_inquiries",
   "contact_messages",
   "donation_notify_list",
+  "program_updates",
   "safety_reports",
 ] as const;
 
@@ -74,6 +75,11 @@ const schemas: Record<FormTable, z.ZodTypeAny> = {
     message: req("Message"),
   }),
   donation_notify_list: z.object({ email, sponsor_interest: z.boolean().optional() }),
+  program_updates: z.object({
+    email,
+    audience: z.enum(["Parent or guardian", "Young adult 18 or older", "School or community group"]),
+    list_name: z.literal("program updates"),
+  }),
   safety_reports: z.object({
     name: req("Name"),
     email,
