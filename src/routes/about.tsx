@@ -44,7 +44,7 @@ const PEOPLE: { name: string; role: string; bio: string | string[]; photo?: stri
     role: "Treasurer and Chair of the Finance Committee",
     photo: "/tamara-robinson.jpg",
     bio: [
-      "Tamara Robinson is Director of Financial Operations at Create Baltimore (formerly the Baltimore Office of Promotion & The Arts), the city’s arts council and events agency. She is a nonprofit finance leader with hands-on experience in financial oversight, governance, compliance and administration.",
+      "Tamara Robinson is Chief Financial Officer of Create Baltimore (formerly the Baltimore Office of Promotion & The Arts), the city’s arts council and events agency. She is a nonprofit finance leader with hands-on experience in financial oversight, governance, compliance and administration.",
       "At BGWYP, Tamara holds two roles. As Treasurer, she co-signs the organization’s financial transactions with the Executive Director. As Chair of the Finance Committee, she oversees the budget, cash, financial controls, insurance and monthly reporting, so the Board has accurate numbers before every decision.",
       "Her priority is putting strong systems in place before BGWYP welcomes its first cohort: sound financial controls, clear policies and careful stewardship of every dollar. She believes the habits BGWYP teaches young people, such as budgeting with intention, planning ahead and making informed financial decisions, should also guide how the organization itself is run.",
     ],
