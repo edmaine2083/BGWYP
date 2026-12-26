@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import {
   Area,
@@ -14,7 +14,13 @@ import {
   useForm,
   zip,
 } from "./forms";
-import { WORKSHOP_OPTIONS, WORKSHOP_TOPIC } from "@/content/workshops";
+import {
+  WORKSHOP_DATES,
+  WORKSHOP_LOCATION,
+  WORKSHOP_OPTIONS,
+  WORKSHOP_TIME,
+  WORKSHOP_TOPIC,
+} from "@/content/workshops";
 const HELP = ["Mentor", "Guest speaker", "Shadow host", "Event volunteer", "Other"];
 export function VolunteerForm() {
   const schema = z.object({
@@ -203,8 +209,11 @@ export function WorkshopForm() {
       }}
       submitLabel="Sign up"
       doneTitle="Thanks for signing up."
-      success="We'll email you the location and what to expect once the site is confirmed."
+      success={`The workshops are at ${WORKSHOP_LOCATION}, ${WORKSHOP_TIME}. We'll email you what to expect.`}
     >
+      <p>
+        Saturday workshops, {WORKSHOP_DATES}, {WORKSHOP_TIME}, at {WORKSHOP_LOCATION}.
+      </p>
       <p className="text-sm text-muted-foreground">
         If the teen is under 18, a parent or guardian needs to sign up. Please do not include a young
         person's name or personal details.
@@ -238,13 +247,14 @@ export function WorkshopForm() {
   );
 }
 
+export const IN_KIND_OFFER = "In-kind goods or services";
 const OFFERS = [
   "Sector shadow",
   "Meeting room or space",
   "Guest session",
   "Sponsor a Student ($6,630)",
   "Year-round partnership (any level)",
-  "In-kind goods or services",
+  IN_KIND_OFFER,
   "Other",
 ];
 const LEVELS = [
@@ -256,7 +266,7 @@ const LEVELS = [
   "Program Supporter ($2,500)",
   "Neighborhood Partner ($1,000)",
 ];
-export function PartnerForm() {
+export function PartnerForm({ presetOffer = "" }: { presetOffer?: string }) {
   const schema = z.object({
     organization: req("Organization"),
     contact_name: req("Contact name"),
@@ -276,18 +286,27 @@ export function PartnerForm() {
     email: "",
     phone: "",
     partner_type: "",
-    offers: [],
+    offers: presetOffer ? [presetOffer] : [],
     sponsorship_level: "",
     message: "",
     wants_template: false,
   });
+  const offers = f.values["offers"] as string[];
+  const lastPreset = useRef(presetOffer);
+  useEffect(() => {
+    if (presetOffer && presetOffer !== lastPreset.current && !offers.includes(presetOffer)) {
+      f.set("offers", [...offers, presetOffer]);
+    }
+    lastPreset.current = presetOffer;
+  }, [presetOffer, offers, f.set]);
   return (
     <FormShell
       table="partner_inquiries"
       title="Partner Inquiry"
+      heading={false}
       onValid={f.validate}
-      submitLabel="Send inquiry"
-      success="Thanks. We'll be in touch soon."
+      submitLabel="Send introduction"
+      success="We'll follow up within two business days."
       extraAboveSubmit={
         <div className="space-y-3">
           <button
