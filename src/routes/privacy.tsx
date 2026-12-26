@@ -11,14 +11,26 @@ const list = "list-disc space-y-2 pl-6";
 // Approved by the owner on December 26, 2026. Legal review is still to come.
 const RETENTION = [
   ["Contact messages", "2 years after last contact."],
-  ["Safety and safeguarding reports", "7 years, or longer if law or the insurer requires."],
+  [
+    "Safety and safeguarding reports",
+    "Kept at least 7 years, or longer if law or our insurer requires; reviewed by hand before deletion.",
+  ],
   ["Interest and notification lists", "Until unsubscribe, or after 2 years of inactivity."],
   ["Volunteer applications", "2 years."],
   ["Partner inquiries", "3 years."],
   ["Giving-notification list", "Until giving opens plus 1 year, or until unsubscribe."],
-  ["Survey responses", "Raw responses deleted after 2 years; de-identified summaries kept."],
-  ["Chat transcripts", "Not saved in BGWYP’s database."],
-  ["Server logs", "12 months."],
+  [
+    "Survey responses (Jotform)",
+    "Raw responses deleted after 2 years; de-identified summaries kept (reviewed each July).",
+  ],
+  [
+    "Chat",
+    "Not saved in BGWYP's database. Processed by Google to generate replies (see Chat assistant).",
+  ],
+  [
+    "Server logs",
+    "Kept by our hosting provider according to its settings, generally no more than 12 months.",
+  ],
 ] as const;
 
 export const Route = createFileRoute("/privacy")({
@@ -89,15 +101,15 @@ function Privacy() {
             advertising or tracking cookies.
           </p>
 
-          {/* TODO(BGWYP): legal review */}
-          {/* TODO(BGWYP): confirm provider and retention */}
           <h2 className={heading}>Chat assistant</h2>
           <p>
             The Site includes a chat assistant that answers questions using the information
             published on bgwyp.org. A message you type is sent to our server so a reply can be
-            generated. We do not save chat transcripts in BGWYP’s database. Do not enter sensitive
-            personal information, including a young person’s name, health details, or a safety
-            report. Use the Contact form for a safety concern.
+            generated. Your messages are sent to Google's Gemini service (Google LLC) to generate
+            the reply, and Google processes them under its API terms. We do not save chat
+            transcripts in BGWYP’s database. Do not enter sensitive personal information, including
+            a young person’s name, health details, or a safety report. Use the Contact form for a
+            safety concern.
           </p>
 
           {/* TODO(BGWYP): legal review */}
@@ -131,9 +143,9 @@ function Privacy() {
             <li>
               <span className="font-semibold">With service providers</span> that help us run the
               Site and our programs, including Web3Forms (delivers form submissions to our email),
-              Supabase (stores form submissions securely), Jotform (hosts our surveys), and our
-              website hosting provider. They may use your information only to provide services to
-              us.
+              Supabase (stores form submissions securely), Jotform (hosts our surveys), Google
+              (Gemini, for the chat assistant), and our website hosting provider. They may use your
+              information only to provide services to us.
             </li>
             <li>
               <span className="font-semibold">When required by law,</span> or to protect the safety
@@ -211,6 +223,13 @@ function Privacy() {
               </tbody>
             </table>
           </div>
+          <p>
+            To be removed from any list sooner, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
           <p className="text-sm text-muted-foreground">
             These periods will be reviewed with legal counsel.{" "}
             <T>{`Retention periods last reviewed ${RETENTION_REVIEWED}.`}</T>

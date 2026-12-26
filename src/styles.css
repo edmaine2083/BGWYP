@@ -303,6 +303,15 @@
   background: #ffffff;
 }
 
+.chat-note {
+  margin: 0;
+  padding: 0 12px 10px;
+  background: #ffffff;
+  color: #4a4a4a;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
 #chat-user-input {
   flex: 1;
   padding: 10px 12px;
