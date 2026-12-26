@@ -25,7 +25,7 @@ const RETENTION = [
   ],
   [
     "Chat",
-    "Not saved in BGWYP's database. Processed by Google to generate replies (see Chat assistant).",
+    "Not saved in BGWYP's database. Processed by Anthropic to generate replies (see Chat assistant).",
   ],
   [
     "Server logs",
@@ -105,11 +105,10 @@ function Privacy() {
           <p>
             The Site includes a chat assistant that answers questions using the information
             published on bgwyp.org. A message you type is sent to our server so a reply can be
-            generated. Your messages are sent to Google's Gemini service (Google LLC) to generate
-            the reply, and Google processes them under its API terms. We do not save chat
-            transcripts in BGWYP’s database. Do not enter sensitive personal information, including
-            a young person’s name, health details, or a safety report. Use the Contact form for a
-            safety concern.
+            generated. Your messages are sent to Anthropic, PBC, which provides the AI model, to
+            generate the reply. BGWYP does not save chat transcripts in its database. Do not enter
+            sensitive personal information, including a young person’s name, health details, or a
+            safety report. Use the Contact form for a safety concern.
           </p>
 
           {/* TODO(BGWYP): legal review */}
@@ -143,8 +142,8 @@ function Privacy() {
             <li>
               <span className="font-semibold">With service providers</span> that help us run the
               Site and our programs, including Web3Forms (delivers form submissions to our email),
-              Supabase (stores form submissions securely), Jotform (hosts our surveys), Google
-              (Gemini, for the chat assistant), and our website hosting provider. They may use your
+              Supabase (stores form submissions securely), Jotform (hosts our surveys), Anthropic
+              (Claude, for the chat assistant), and our website hosting provider. They may use your
               information only to provide services to us.
             </li>
             <li>
@@ -162,6 +161,15 @@ function Privacy() {
 
           <h2 className={heading}>Children and young people</h2>
           <p>BGWYP serves young people ages 11 to 24, and protecting them is our first priority.</p>
+          <p>
+            BGWYP serves young people ages 11–24. We don't knowingly collect personal information
+            from children under 13 online without a parent's or guardian's consent, and we follow
+            the Children's Online Privacy Protection Act (COPPA). Parents and guardians can contact{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
+              {CONTACT_EMAIL}
+            </a>{" "}
+            to review or delete information about their child.
+          </p>
           <ul className={list}>
             <li>
               We do not knowingly collect personal information online from children under 13. Our

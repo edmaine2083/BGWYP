@@ -1,55 +1,80 @@
-import { CONTACT_EMAIL, CONTACT_PHONE } from "@/config";
-import { allowSubmission, clientIp } from "@/lib/form-guard";
+import { CHAT_ENABLED, CONTACT_EMAIL, CONTACT_PHONE } from "@/config";
+import { systemPrompt } from "@/lib/chat-prompt";
+import { BLOCKED_REPLY, SAFETY_REPLY, checkMessage } from "@/lib/chat-safety";
+import { allowChatMessage, clientIp } from "@/lib/form-guard";
 
 export const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
+export const CHAT_LIMIT_REPLY = "Please wait a few minutes and try again.";
+export const CHAT_HOURLY_LIMIT_REPLY = `You've reached the chat limit for this hour. Please try again later, or email ${CONTACT_EMAIL}.`;
 const CHAT_FALLBACK_REPLY = "I am here to help with BGWYP programs!";
 
-const MODEL_NAME = "gemini-3.5-flash-lite";
-const SYSTEM_CONTEXT =
-  `You are the website assistant for Building Generational Wealth Youth Program (BGWYP). Answer only from published site content. Answer questions from youth ages 11-24, parents, and partners about programs, application guidelines, and community resources. Program timeline: BGWYP operates throughout the year. The Summer Accelerator is Phase 1, an 8-week launch. The School-Year Program is Phase 2 and continues through the school year. Do not describe BGWYP as a summer-only program. The Summer Accelerator runs 8 weeks, 4 days a week, 6 hours a day, and begins June 2027 in Baltimore. School-year sessions begin September 2027. Exact dates and site details are shared with registered families. Say that, and point families to the interest list on /programs. Separately, BGWYP has three free Money & Careers Workshops for Baltimore teens ages 14 to 18, each from 10:00 AM to 12:30 PM: What Careers Really Pay on Saturday, February 20, 2027; Budgeting and Setting Goals on Saturday, March 6, 2027; and Your First Paycheck on Saturday, March 13, 2027. The snow date is Saturday, March 20, 2027. The workshop location is 5210 York Road, Baltimore. Sign-up is on /workshops. The program is free for families. The first cohort is capped at 60 participants. No participants have been served yet. Do not invent dates, partners, sponsors, results, or a different cohort size. Giving is not open. Direct giving questions to /donate#notify and partnership questions to /partner, ${CONTACT_EMAIL}, or ${CONTACT_PHONE}. The Year 1 goal is $437,608: a $397,808 operating budget for 60 young people plus a $39,800 operating reserve. That is about $6,630 per young person. Sponsoring a student is $6,630. Year-round partnership levels are published on /partner: Presenting Partner $25,000, Pillar Partner $15,000, Stage Partner $7,500, Mentor Circle Partner $5,000, Program Supporter $2,500, and Neighborhood Partner $1,000. Partnerships open once Maryland charitable registration is complete. Do not accept commitments or payments. Contact is ${CONTACT_EMAIL} or ${CONTACT_PHONE}. BGWYP does not publish a mailing address or any other phone number. When asked about tax status, use this sentence exactly and do not call gifts tax-deductible: Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. The chat window already showed a welcome. Never greet the visitor, introduce yourself, or restate this role. Answer only the latest question, using earlier messages only for context.`;
+const API_URL = "https://api.anthropic.com/v1/messages";
+const API_VERSION = "2026-10-21";
+const MODEL_NAME = "claude-haiku-5-5";
+const MAX_CHARS = 500;
+const MAX_HISTORY = 8;
+const MAX_REPLY_TOKENS = 600;
+const TIMEOUT_MS = 20_000;
 
-type Turn = { role: "user" | "model"; text: string };
+/** Replies written by this site, not the AI. An exchange that ended in one is never sent as history. */
+const FIXED_REPLIES = new Set([
+  SAFETY_REPLY,
+  BLOCKED_REPLY,
+  CHAT_ERROR_REPLY,
+  CHAT_LIMIT_REPLY,
+  CHAT_HOURLY_LIMIT_REPLY,
+  CHAT_FALLBACK_REPLY,
+]);
 
+type Turn = { role: "user" | "assistant"; content: string };
+
+const apiKey = () => (CHAT_ENABLED ? process.env["ANTHROPIC_API_KEY"]?.trim() || "" : "");
+
+const reply = (text: string, status = 200) => Response.json({ reply: text }, { status });
+
+function readTurn(item: unknown): Turn | null {
+  if (!item || typeof item !== "object") return null;
+  const { role, text } = item as { role?: unknown; text?: unknown };
+  if ((role !== "user" && role !== "assistant") || typeof text !== "string") return null;
+  const content = text.trim();
+  return content ? { role, content } : null;
+}
+
+/**
+ * History comes from the browser, so every turn is checked again. Only complete question-and-answer
+ * pairs with nothing flagged are kept, so a flagged message is never sent to the AI later.
+ */
 function readHistory(value: unknown): Turn[] {
   if (!Array.isArray(value)) return [];
+  const items = value.slice(-MAX_HISTORY).map(readTurn);
   const turns: Turn[] = [];
-  for (const item of value.slice(-8)) {
-    if (!item || typeof item !== "object") continue;
-    const role = (item as { role?: unknown }).role;
-    const text = (item as { text?: unknown }).text;
-    if ((role !== "user" && role !== "model") || typeof text !== "string") continue;
-    const trimmed = text.trim().slice(0, 500);
-    if (!trimmed) continue;
-    turns.push({ role, text: trimmed });
+  for (let i = 0; i + 1 < items.length; i++) {
+    const question = items[i];
+    const answer = items[i + 1];
+    if (question?.role !== "user" || answer?.role !== "assistant") continue;
+    i++;
+    if (FIXED_REPLIES.has(answer.content)) continue;
+    if ([question, answer].some((turn) => checkMessage(turn.content) !== "ok")) continue;
+    for (const turn of [question, answer]) {
+      turns.push({ role: turn.role, content: turn.content.slice(0, MAX_CHARS) });
+    }
   }
   return turns;
 }
 
-function toContents(history: Turn[], message: string) {
-  const contents: { role: "user" | "model"; parts: { text: string }[] }[] = [];
-  for (const turn of [...history, { role: "user" as const, text: message }]) {
-    const last = contents.at(-1);
-    if (!last && turn.role === "model") continue;
-    if (last?.role === turn.role) {
-      last.parts[0].text = turn.text;
-      continue;
-    }
-    contents.push({ role: turn.role, parts: [{ text: turn.text }] });
-  }
-  return contents;
-}
-
-function stripRepeatedGreeting(reply: string) {
-  const parts = reply.split(/\n\s*\n/);
-  if (parts.length < 2) return reply;
-  const first = parts[0];
-  const isGreeting = /welcome/i.test(first) && /website assistant|bgwyp|building generational wealth/i.test(first);
+function stripRepeatedGreeting(text: string) {
+  const parts = text.split(/\n\s*\n/);
+  if (parts.length < 2) return text;
+  const first = parts[0] ?? "";
+  const isGreeting =
+    /welcome/i.test(first) && /website assistant|bgwyp|building generational wealth/i.test(first);
   const rest = parts.slice(1).join("\n\n").trim();
-  return isGreeting && rest ? rest : reply;
+  return isGreeting && rest ? rest : text;
 }
 
-function redact(value: string, apiKey: string) {
-  return value.split(apiKey).join("[redacted]");
+/** Tells the browser only whether chat is available. */
+export function handleChatStatus(): Response {
+  return Response.json({ available: !!apiKey() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function handleChatPost(request: Request): Promise<Response> {
@@ -57,64 +82,70 @@ export async function handleChatPost(request: Request): Promise<Response> {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
   }
 
-  let message = "";
-  let history: Turn[] = [];
+  let body: { message?: unknown; history?: unknown } | null;
   try {
-    const body = (await request.json()) as { message?: unknown; history?: unknown };
-    if (typeof body?.message === "string") message = body.message.trim().slice(0, 500);
-    history = readHistory(body?.history);
+    body = await request.json();
   } catch {
-    return Response.json({ error: "Message is required" }, { status: 400 });
+    body = null;
   }
-
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
   if (!message) return Response.json({ error: "Message is required" }, { status: 400 });
-  if (!allowSubmission(`chat:${clientIp(request)}`)) {
-    return Response.json(
-      { error: "Please wait a few minutes and try again." },
-      { status: 429 },
-    );
+
+  // Safety comes first so that no limit, filter or outage can hide the crisis numbers.
+  const check = checkMessage(message);
+  if (check === "safety") return reply(SAFETY_REPLY);
+  if (check === "blocked") return reply(BLOCKED_REPLY);
+
+  const key = apiKey();
+  if (!key) return reply(CHAT_ERROR_REPLY, 503);
+
+  const limit = allowChatMessage(clientIp(request));
+  if (limit !== "ok") {
+    return reply(limit === "hour" ? CHAT_HOURLY_LIMIT_REPLY : CHAT_LIMIT_REPLY, 429);
   }
 
-  const apiKey = process.env["GEMINI_API_KEY"]?.trim();
-  if (!apiKey) {
-    console.error("Gemini API Error: GEMINI_API_KEY is not set");
-    return Response.json({ reply: CHAT_ERROR_REPLY }, { status: 500 });
-  }
-
+  // Logs hold only a status and an error type. Provider error text can quote the visitor's message.
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_CONTEXT }] },
-          contents: toContents(history, message),
-        }),
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": API_VERSION,
       },
-    );
+      body: JSON.stringify({
+        model: MODEL_NAME,
+        max_tokens: MAX_REPLY_TOKENS,
+        // On by default for this model. It would use up the short reply limit.
+        thinking: { type: "disabled" },
+        system: systemPrompt(),
+        messages: [
+          ...readHistory(body?.history),
+          { role: "user", content: message.slice(0, MAX_CHARS) },
+        ],
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
 
     const data = (await response.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-      promptFeedback?: { blockReason?: string };
-      error?: { message?: string; status?: string };
+      content?: { type?: string; text?: string }[];
+      stop_reason?: string;
+      error?: { type?: string };
     };
-    const text = stripRepeatedGreeting(data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? "");
-    if (text) return Response.json({ reply: text });
-
-    if (data.error || !response.ok) {
-      console.error(
-        "Gemini API Error:",
-        redact(data.error?.message || data.error?.status || `HTTP ${response.status}`, apiKey),
-      );
-      return Response.json({ reply: CHAT_ERROR_REPLY }, { status: 500 });
+    if (!response.ok || data.error) {
+      console.error("Chat API error:", response.status, data.error?.type ?? "unknown");
+      return reply(CHAT_ERROR_REPLY, 500);
     }
+    if (data.stop_reason === "refusal") return reply(BLOCKED_REPLY);
 
-    const reply = data.promptFeedback?.blockReason || CHAT_FALLBACK_REPLY;
-    return Response.json({ reply });
+    const text = (data.content ?? [])
+      .filter((block) => block.type === "text")
+      .map((block) => block.text ?? "")
+      .join("")
+      .trim();
+    return reply(stripRepeatedGreeting(text) || CHAT_FALLBACK_REPLY);
   } catch (error) {
-    const detail = error instanceof Error ? error.message : "request failed";
-    console.error("Gemini API Error:", redact(detail, apiKey));
-    return Response.json({ reply: CHAT_ERROR_REPLY }, { status: 500 });
+    console.error("Chat API error:", error instanceof Error ? error.name : "request failed");
+    return reply(CHAT_ERROR_REPLY, 500);
   }
 }

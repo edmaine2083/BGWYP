@@ -38,6 +38,22 @@ export function allowSubmission(ip: string, now = Date.now()) {
   return true;
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+const CHAT_HOURLY_LIMIT = 20;
+const chatHits = new Map<string, number[]>();
+
+/** Chat allows 5 messages in 10 minutes and 20 in an hour. Counts live in this server's memory only. */
+export function allowChatMessage(ip: string, now = Date.now()): "ok" | "wait" | "hour" {
+  for (const [key, times] of chatHits) {
+    if (now - (times.at(-1) ?? 0) >= HOUR_MS) chatHits.delete(key);
+  }
+  const recent = (chatHits.get(ip) ?? []).filter((time) => now - time < HOUR_MS);
+  if (recent.length >= CHAT_HOURLY_LIMIT) return "hour";
+  if (recent.filter((time) => now - time < WINDOW_MS).length >= LIMIT) return "wait";
+  chatHits.set(ip, [...recent, now]);
+  return "ok";
+}
+
 export function clientIp(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return forwarded || request.headers.get("cf-connecting-ip") || "unknown";
