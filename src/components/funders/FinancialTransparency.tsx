@@ -74,9 +74,6 @@ export function FinancialTransparency() {
             : `Fiscal sponsor: ${ORG.fiscalSponsor}.`}
         </p>
         <p>
-          <T>{`We filed our Form 1023 application with the IRS in ${ORG.form1023Filed}. The IRS typically decides full applications within about six months.`}</T>
-        </p>
-        <p>
           Our first annual report will be published after our first full program year (2027–2028).
         </p>
         <p>

@@ -27,8 +27,6 @@ export const ORG = {
   fiscalYear: "July 1–June 30",
   /** Fill this in only if BGWYP signs with a fiscal sponsor. The Financials section then names it. */
   fiscalSponsor: "[FISCAL SPONSOR NAME]",
-  /** Month and year the Form 1023 went to the IRS, for example "October 2026". */
-  form1023Filed: "[MONTH YEAR]",
   ages: "11–24",
   cohortSize: 60,
   cohortLaunch: "June 2027",

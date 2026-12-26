@@ -229,7 +229,7 @@ function About() {
             ["Board of Directors seated", "Done", "[DATE BOARD SEATED]"],
             ["Website and bgwyp.org email live", "Done", "[DATE WEBSITE LIVE]"],
             ["Community surveys open", "Done", "[DATE SURVEYS OPENED]"],
-            ["Federal 501(c)(3) application", "Pending", `Filed ${ORG.form1023Filed}`],
+            ["Federal 501(c)(3) application", "Pending", ""],
             [
               "Maryland charitable solicitation registration",
               "In progress",
