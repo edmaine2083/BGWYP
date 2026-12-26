@@ -27,6 +27,11 @@ const ROWS: Record<string, Record<string, unknown>> = {
     message: "",
     wants_template: false,
   },
+  program_updates: {
+    email: person.email,
+    audience: "Parent or guardian",
+    list_name: "program updates",
+  },
   interest_list: {
     ...person,
     guardian_name: "Test",

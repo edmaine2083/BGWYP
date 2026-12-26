@@ -16,6 +16,10 @@ const RETENTION = [
     "Interest list",
     "Deleted automatically 2 years after sign-up, or sooner if you ask to be removed.",
   ],
+  [
+    "Get updates sign-ups",
+    "Deleted automatically 2 years after sign-up, or sooner if you ask to be removed.",
+  ],
   ["Volunteer applications", "Deleted automatically after 2 years."],
   ["Partner inquiries", "Deleted automatically after 3 years."],
   [
