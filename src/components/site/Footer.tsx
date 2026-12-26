@@ -1,10 +1,24 @@
 import { Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL, LOGO_SRC, MATERIALS } from "@/config";
-import { MORE_LINKS, NAV } from "./Header";
+import { CONTACT_EMAIL, LOGO_SRC } from "@/config";
+
+const FOOTER_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/programs", label: "Programs" },
+  { to: "/workshops", label: "Workshops" },
+  { to: "/get-involved", label: "Get Involved" },
+  { to: "/why-it-matters", label: "Why it matters" },
+  { to: "/surveys", label: "Surveys" },
+  { to: "/safety", label: "Safety" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/partner", label: "Partner" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="band-dark border-t border-gold/30 px-5 pt-14 pb-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 xl:grid-cols-3">
         <div>
           <img src={LOGO_SRC} alt="BGWYP logo" width={160} height={160} loading="lazy" className="h-40 w-40" />
           <p className="mt-4 font-display text-gold">Educate. Empower. Elevate. Build Legacies.</p>
@@ -13,26 +27,9 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-base text-gold">Quick links</h2>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-ink-muted">
-            {[...NAV, ...MORE_LINKS].map((n) => (
+            {FOOTER_LINKS.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="hover:text-gold-light">{n.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Download our materials">
-          <h2 className="text-base text-gold">Download our materials</h2>
-          <ul className="mt-4 space-y-2 text-ink-muted">
-            {MATERIALS.map((file) => (
-              <li key={file.href}>
-                <a
-                  href={file.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold-light"
-                >
-                  {file.label}
-                </a>
               </li>
             ))}
           </ul>

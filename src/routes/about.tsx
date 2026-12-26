@@ -189,7 +189,7 @@ function About() {
         {/* TODO(BGWYP): confirm date July 9, 2026 */}
         <ol className="mx-auto mt-8 max-w-2xl border-l-2 border-gold">
           {[
-            ["Incorporated as a Maryland nonprofit", "Done", "Date to be announced."],
+            ["Incorporated as a Maryland nonprofit", "Done", ""],
             ["Board of Directors seated", "Done", ""],
             ["Website and bgwyp.org email live", "Done", ""],
             ["Community surveys open", "Done", ""],

@@ -65,6 +65,30 @@ export type Database = {
         }
         Relationships: []
       }
+      program_updates: {
+        Row: {
+          audience: string
+          created_at: string
+          email: string
+          id: string
+          list_name: string
+        }
+        Insert: {
+          audience: string
+          created_at?: string
+          email: string
+          id?: string
+          list_name?: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          email?: string
+          id?: string
+          list_name?: string
+        }
+        Relationships: []
+      }
       interest_list: {
         Row: {
           age_range: string

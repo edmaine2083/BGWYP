@@ -11,6 +11,7 @@ type Table =
   | "partner_inquiries"
   | "contact_messages"
   | "donation_notify_list"
+  | "program_updates"
   | "safety_reports";
 
 type Values = Record<string, string | boolean | string[]>;

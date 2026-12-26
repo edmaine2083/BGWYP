@@ -403,6 +403,47 @@ export function ContactForm({ presetTopic = "" }: { presetTopic?: string }) {
   );
 }
 
+const PROGRAM_UPDATE_AUDIENCES = [
+  "Parent or guardian",
+  "Young adult 18 or older",
+  "School or community group",
+];
+
+export function ProgramUpdatesForm() {
+  const f = useForm(
+    z.object({
+      email,
+      audience: req("I am a..."),
+    }),
+    { email: "", audience: "" },
+  );
+  return (
+    <FormShell
+      table="program_updates"
+      title="Get program updates"
+      heading={false}
+      onValid={() => {
+        const data = f.validate();
+        if (!data) return null;
+        return { ...data, list_name: "program updates" };
+      }}
+      submitLabel="Keep me posted"
+      success=""
+      doneTitle="You're on the list. We'll email you when program dates are set."
+    >
+      <Field form={f} name="email" label="Email" type="email" required autoComplete="email" />
+      <SelectField
+        form={f}
+        name="audience"
+        label="I am a..."
+        required
+        options={PROGRAM_UPDATE_AUDIENCES}
+      />
+      <p className="text-sm text-muted-foreground">Under 18? Please ask a parent or guardian to sign up.</p>
+    </FormShell>
+  );
+}
+
 export function NotifyForm() {
   const f = useForm(z.object({ email, sponsor_interest: z.boolean() }), {
     email: "",

@@ -13,7 +13,7 @@ import {
   Home,
   Users,
 } from "lucide-react";
-import { CONTACT_EMAIL, MATERIALS } from "@/config";
+import { CONTACT_EMAIL } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { PartnerForm } from "@/components/site/site-forms";
@@ -102,23 +102,6 @@ function Partner() {
           ))}
         </ul>
       </section>
-      <Section labelledBy="materials">
-        <H2 id="materials">Download our materials</H2>
-        <ul className="mt-6 space-y-3">
-          {MATERIALS.map((file) => (
-            <li key={file.href}>
-              <a
-                href={file.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-gold-deep underline"
-              >
-                {file.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
       <Partnerships />
       <Section tone="paper" labelledBy="pi">
         <div className="mx-auto max-w-3xl">
