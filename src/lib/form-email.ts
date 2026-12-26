@@ -18,15 +18,23 @@ export function web3formsReady(key: string = WEB3FORMS_ACCESS_KEY) {
 
 /** Builds the Web3Forms message for one submission. Mail goes to the inbox the access key belongs to. */
 export function buildNotification(table: string, title: string, row: Record<string, unknown>) {
+  // Safety reports stay in our own database. The email only says that one came in.
+  if (table === "safety_reports") {
+    return {
+      access_key: WEB3FORMS_ACCESS_KEY.trim(),
+      subject: "[SAFETY – PRIORITY] New BGWYP safety report",
+      from_name: "BGWYP website",
+      message:
+        "A safety report was sent through the website. Read it in Supabase: BGWYP Website project, Table Editor, safety_reports. Review it within 24 hours.",
+      botcheck: "",
+    };
+  }
   const fields = emailFields(row);
   const label = title.trim() || table.replaceAll("_", " ");
-  const safety = table === "safety_reports";
   const mail: Record<string, string> = {
     ...fields,
     access_key: WEB3FORMS_ACCESS_KEY.trim(),
-    subject: safety
-      ? `[SAFETY – PRIORITY] New BGWYP report: ${label}`
-      : `New BGWYP sign-up: ${label}`,
+    subject: `New BGWYP sign-up: ${label}`,
     from_name:
       fields["full_name"] ||
       fields["guardian_name"] ||

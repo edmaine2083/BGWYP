@@ -30,8 +30,9 @@ export const summerAccelerator = {
     { value: "32", label: "Days" },
     { value: "192", label: "Hours" },
   ],
-  dates: "", // fill in when confirmed; hidden while empty
-  location: "", // fill in once the site agreement is signed; hidden while empty
+  schedule: "8 weeks · 4 days a week · 6 hours a day",
+  dates: "Summer Accelerator begins June 2027; exact dates are shared with registered families",
+  location: "Baltimore. Site details are shared with registered families",
   selectorLabel: "Choose a stage",
   weeks: [
     {

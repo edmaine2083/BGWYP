@@ -8,7 +8,15 @@ export const NAV = [
   { to: "/programs", label: "Programs" },
   { to: "/workshops", label: "Workshops" },
   { to: "/get-involved", label: "Get Involved" },
+  { to: "/partner", label: "Partner With Us" },
   { to: "/contact", label: "Contact" },
+] as const;
+
+/** Kept in the footer. */
+export const MORE_LINKS = [
+  { to: "/partner", hash: "funders", label: "For Funders" },
+  { to: "/about", hash: "financials", label: "Financials" },
+  { to: "/news", label: "News" },
 ] as const;
 
 export function Header() {
@@ -79,19 +87,19 @@ export function Header() {
             height={80}
             className="h-20 w-20 shrink-0"
           />
-          <span className="truncate font-display text-sm font-semibold leading-tight text-gold sm:text-base">
+          <span className="min-w-0 font-display text-sm font-semibold leading-tight text-gold sm:text-base">
             BGWYP
-            <span className="hidden text-xs font-normal text-ink-muted sm:block">
+            <span className="hidden text-xs font-normal leading-tight text-ink-muted xl:block">
               Building Generational Wealth Youth Program
             </span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
+              className="whitespace-nowrap rounded-md px-1.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: true }}
             >

@@ -1,9 +1,14 @@
 /** Winter workshop details. */
-export const WORKSHOP_LOCATION = "5210 York Rd, Baltimore, MD";
+export const WORKSHOP_HOST = "Govans-Boundary United Methodist Church";
+export const WORKSHOP_ADDRESS = "5210 York Road, Baltimore";
+/** Names the host only as the place the workshops are held. */
+export const WORKSHOP_LOCATION = `${WORKSHOP_HOST}, ${WORKSHOP_ADDRESS}`;
 export const WORKSHOP_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=5210+York+Rd+Baltimore+MD";
 export const WORKSHOP_TIME = "10:00 AM to 12:30 PM";
 export const WORKSHOP_AGES = "14 to 18";
+export const WORKSHOP_SEATS = 25;
+export const WORKSHOP_DATES = "February 20, March 6 and March 13, 2027";
 export const WORKSHOP_SNOW_DATE = "Saturday, March 20, 2027";
 export const WORKSHOP_TOPIC = "Workshop sign-up";
 

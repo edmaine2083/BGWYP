@@ -4,6 +4,7 @@ import { seo } from "@/lib/seo";
 import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
+import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { Skyline } from "@/components/site/Skyline";
 import { WorkshopLocationLink } from "@/components/programs/Workshops";
 
@@ -133,7 +134,7 @@ function Home() {
             <Card className="flex h-full flex-col">
               <h2 className="text-2xl text-gold-deep">For teens and families</h2>
               <p className="mt-3">
-                Start with a free workshop. Our year-round program is forming its first group of 60, and we'll email you when dates are set.
+                Start with a free workshop. Our first cohort of 60 launches June 2027 in Baltimore. Site details are shared with registered families.
               </p>
               <div className="mt-auto pt-6">
                 <Link to="/get-involved" hash="updates" className="btn btn-gold">
@@ -261,6 +262,9 @@ function Home() {
               Questions? Email info@bgwyp.org
             </a>
           </p>
+          <div className="mx-auto mt-10 max-w-2xl">
+            <InKindThermometer variant="compact" />
+          </div>
         </div>
       </Section>
     </>

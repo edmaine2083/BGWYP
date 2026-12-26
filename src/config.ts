@@ -6,9 +6,104 @@ export const CHAT_ENABLED = true;
 export const DONATION_URL = "";
 export const LOGO_SRC = "/bgwyp-logo.jpg";
 export const CONTACT_EMAIL = "info@bgwyp.org";
+/** The one public phone number. Links and structured data are built from it. */
+export const CONTACT_PHONE = "240-248-7658";
+export const CONTACT_PHONE_HREF = `tel:+1${CONTACT_PHONE.replace(/\D/g, "")}`;
 /** Web3Forms access key for info@bgwyp.org. Public by design: it only routes form emails to that inbox. */
 export const WEB3FORMS_ACCESS_KEY = "91eb5252-5ae9-41eb-98c3-d87d642c86c9";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596519171305";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/bgwyp/";
+export const SITE_URL = "https://www.bgwyp.org";
+
+/** Organization facts shown to funders. Values in [BRACKETS] show as placeholders until replaced. */
+export const ORG = {
+  legalName: "Building Generational Wealth Youth Program, Inc.",
+  status: "Maryland nonprofit corporation; 501(c)(3) application pending",
+  incorporated: "July 9, 2026",
+  incorporatedISO: "2026-07-09",
+  ein: "42-3832933",
+  uei: "LQS7B5Y1JDU6",
+  ueiNote: "UEI assigned; full SAM entity registration in progress",
+  fiscalYear: "July 1–June 30",
+  /** Fill this in only if BGWYP signs with a fiscal sponsor. The Financials section then names it. */
+  fiscalSponsor: "[FISCAL SPONSOR NAME]",
+  ages: "11–24",
+  cohortSize: 60,
+  cohortLaunch: "June 2027",
+  grantsContact: "Edward J. Shepard, Founder & Executive Director",
+} as const;
+
+export const ORG_IDS = `EIN: ${ORG.ein} · SAM.gov UEI: ${ORG.uei}`;
+
+const PARTNERSHIPS_TARGET = 87522;
+
+/** Year 1 money, in dollars. Totals and percentages are worked out from these lines. */
+export const FUNDING = {
+  goal: 437608,
+  operating: 397808,
+  reserve: 39800,
+  perYouth: 6630,
+  budget: [
+    { name: "Staff and seasonal facilitators", amount: 344068 },
+    {
+      name: "Participant support, materials and mentor support (meals, transportation, workbooks)",
+      amount: 35430,
+    },
+    { name: "Data, technology and administration", amount: 13110 },
+    { name: "Legal, compliance and insurance", amount: 5200 },
+  ],
+  /** Targets, not commitments. */
+  plan: [
+    { name: "Foundation and corporate grants", target: 175043 },
+    { name: "Program partnerships", target: PARTNERSHIPS_TARGET },
+    { name: "Individual and board gifts", target: 65641 },
+    { name: "Events", target: 65641 },
+    { name: "Government", target: 43761 },
+  ],
+  partnershipsGoal: PARTNERSHIPS_TARGET,
+} as const;
+
+/** In-kind support. Update from the In-Kind Support Tracker (Summary tab) at least monthly. Values are estimates. */
+export const IN_KIND = {
+  asOf: "2026-12-26",
+  goal: 100000, // 2027 in-kind goal ($)
+  pledged: 40417, // confirmed or pledged, not declined ($)
+  received: 0, // delivered so far ($)
+  pledgeCount: 16,
+  categories: [
+    { name: "Professional services and volunteer time", pledged: 39469, goal: 70000 },
+    { name: "Space and venues", pledged: 948, goal: 26000 },
+    { name: "Technology and supplies", pledged: 0, goal: 2500 },
+    { name: "Food and transportation", pledged: 0, goal: 1500 },
+  ],
+  needs: [
+    "A Summer Accelerator site for summer 2027 (rec center, school or campus space)",
+    "Meeting rooms for September–May sessions",
+    "Refurbished laptops for budgeting and job-search lessons",
+    "Snacks, lunches and bus passes for Saturday workshops",
+    "Pro bono legal review and volunteer CPA/bookkeeping support",
+    "Speakers and screened mentors from Baltimore employers",
+  ],
+} as const;
+
+/** Minutes each survey takes, shown as "About 5 minutes". */
+export const SURVEY_MINUTES = { student: 5, parent: 5, business: 5, community: 5 } as const;
+
+/** When the owner last reviewed the retention periods on the privacy page. */
+export const RETENTION_REVIEWED = "December 26, 2026";
+
+/** PDFs in public/docs/. A link appears on the site only once the file with this exact name is there. */
+export const DOWNLOADS = [
+  { label: "Partnership levels (PDF)", file: "BGWYP_Partnership_Levels.pdf" },
+  { label: "Capability statement (PDF)", file: "BGWYP_Capability_Statement.pdf" },
+  { label: "Year 1 budget summary (PDF)", file: "BGWYP_Year_1_Budget_Summary.pdf" },
+] as const;
+export const POLICY_DOCS = [
+  { label: "Bylaws", file: "BGWYP_Bylaws.pdf" },
+  { label: "Conflict-of-interest policy", file: "BGWYP_Conflict_of_Interest_Policy.pdf" },
+  { label: "Related-party policy", file: "BGWYP_Related_Party_Policy.pdf" },
+  { label: "Safeguarding policy", file: "BGWYP_Safeguarding_Policy.pdf" },
+] as const;
 
 /** Header and hero notify button. Giving is not open, so this opens the email list. */
 export const SUPPORT_HREF = DONATIONS_ENABLED ? "/donate" : "/donate#notify";

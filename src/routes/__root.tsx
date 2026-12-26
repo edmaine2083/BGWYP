@@ -12,9 +12,31 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  FACEBOOK_URL,
+  LINKEDIN_URL,
+  LOGO_SRC,
+  ORG,
+  SITE_URL,
+} from "@/config";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Building Generational Wealth Youth Program",
+  legalName: ORG.legalName,
+  url: SITE_URL,
+  logo: `${SITE_URL}${LOGO_SRC}`,
+  email: CONTACT_EMAIL,
+  telephone: `+1-${CONTACT_PHONE}`,
+  foundingDate: ORG.incorporatedISO,
+  sameAs: [FACEBOOK_URL, LINKEDIN_URL],
+};
 
 function NotFoundComponent() {
   return (
@@ -81,6 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(organizationJsonLd) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

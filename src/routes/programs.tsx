@@ -11,10 +11,12 @@ import {
 } from "lucide-react";
 import { ENROLLMENT_OPEN } from "@/config";
 import { seo } from "@/lib/seo";
-import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
+import { Card, H2, PageHero, Photo, Section, T } from "@/components/site/ui";
 import { InterestForm } from "@/components/site/site-forms";
+import { CohortTargets, HowWeMeasure } from "@/components/funders/Results";
 import { SummerAccelerator } from "@/components/programs/SummerAccelerator";
 import { PHOTOS } from "@/content/photos";
+import { summerAccelerator } from "@/content/summerAccelerator";
 
 const STAGES: {
   name: string;
@@ -138,9 +140,13 @@ const COMPARE = [
     "Launch: the immersive start of the journey",
     "Continue: the year-long momentum that follows",
   ],
-  ["When", "Phase 1 · 8 weeks in the summer", "Phase 2 · September through May"],
+  [
+    "When",
+    "Phase 1 · Begins June 2027",
+    "Phase 2 · September through May, beginning September 2027",
+  ],
   ["Pace", "Intensive and immersive", "Steady and ongoing"],
-  ["Time", "32 days · 192 hours", "3 touchpoints a month"],
+  ["Time", `${summerAccelerator.schedule} (32 days, 192 hours)`, "3 touchpoints a month"],
   [
     "What happens",
     "Each participant's stage curriculum, week by week, ending in a Showcase",
@@ -217,17 +223,22 @@ function Programs() {
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Phase 1: Summer Accelerator</dt>
-            <dd className="mt-2">8 weeks — dates to be announced</dd>
+            <dd className="mt-2">
+              {summerAccelerator.schedule}. {summerAccelerator.dates}.
+            </dd>
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Phase 2: School-Year Program</dt>
             <dd className="mt-2">
-              3 touchpoints a month, September–May. Start year to be announced.
+              3 touchpoints a month, September–May. School-year sessions begin September 2027.
             </dd>
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Location</dt>
-            <dd className="mt-2">To be announced</dd>
+            <dd className="mt-2">
+              Our first cohort launches June 2027 in Baltimore. Site details are shared with
+              registered families.
+            </dd>
           </div>
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Cost to families</dt>
@@ -236,8 +247,7 @@ function Programs() {
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">How spots are filled</dt>
             <dd className="mt-2">
-              To be announced
-              {/* TODO(BGWYP): selection process */}
+              <T>Space is limited to 60 and based on funded capacity. [SELECTION PROCESS]</T>
             </dd>
           </div>
         </dl>
@@ -246,7 +256,7 @@ function Programs() {
           <a href="#enroll" className="font-semibold text-gold-deep underline">
             interest list
           </a>{" "}
-          and we'll contact you when dates and location are set.
+          and we&apos;ll email you when enrollment details are announced.
         </p>
       </Section>
       <Section labelledBy="stages">
@@ -373,7 +383,8 @@ function Programs() {
               1
             </span>
             <p>
-              <span className="font-semibold">Launch</span> · Summer Accelerator · 8 weeks
+              <span className="font-semibold">Launch</span> · Summer Accelerator · 8 weeks, 4 days a
+              week, 6 hours a day
             </p>
           </div>
           <span className="sr-only">then</span>
@@ -513,7 +524,7 @@ function Programs() {
           ))}
         </ul>
         <p className="mt-8 rounded-lg bg-gold/15 px-4 py-3">
-          <span className="font-semibold">Start year:</span> to be announced.{" "}
+          School-year sessions begin September 2027.{" "}
           <Link
             to="/programs"
             search={{ program: "pathway" }}
@@ -522,7 +533,7 @@ function Programs() {
           >
             Join the interest list for the full pathway
           </Link>{" "}
-          and we’ll share dates as soon as they’re set.
+          and we’ll email you when enrollment details are announced.
         </p>
         <Link
           to="/programs"
@@ -554,6 +565,13 @@ function Programs() {
             </p>
           </div>
         </Card>
+      </Section>
+      <Section labelledBy="targets-h">
+        <H2 id="targets-h">What we&apos;re aiming for</H2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <CohortTargets />
+          <HowWeMeasure />
+        </div>
       </Section>
       <Section id="interest" labelledBy="enroll">
         <div className="grid gap-10 rounded-xl border-2 border-gold p-6 md:grid-cols-2 md:p-10">

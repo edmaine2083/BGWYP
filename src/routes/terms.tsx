@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/config";
+import { PhoneLink } from "@/components/site/Contactish";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 
@@ -133,6 +134,8 @@ function Terms() {
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
             </a>
+            <br />
+            Phone: <PhoneLink className={link} />
           </p>
         </div>
       </Section>

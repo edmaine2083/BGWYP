@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
 const PROGRAMS = "[Programs](/programs)";
@@ -67,7 +67,7 @@ export function answerChat(raw: string): string {
     return "Hi there. I can help with BGWYP programs, the Summer Accelerator, safety, and ways to get involved. What would you like to know?";
   }
   if (/^(thanks|thank you|thx)\b/.test(q)) {
-    return `You're welcome. If you still need a person, email ${CONTACT_EMAIL}.`;
+    return `You're welcome. If you still need a person, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
   }
 
   if (/911|in danger|emergency|report a concern|report a problem|abuse/.test(q)) {
@@ -123,7 +123,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/contact|phone|email|call|where are you|address|baltimore/.test(q) && !/summer|program|week/.test(q)) {
-    return `Building Generational Wealth Youth Program is in Baltimore, Maryland. Email ${CONTACT_EMAIL}. The form is on ${CONTACT}.`;
+    return `Building Generational Wealth Youth Program is in Baltimore, Maryland. Email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}. The form is on ${CONTACT}.`;
   }
 
   if (/founder|edward|shepard|mission|who (are|is|runs|founded)|about|leadership|board/.test(q)) {
@@ -132,12 +132,8 @@ export function answerChat(raw: string): string {
 
   if (/summer|accelerator|eight[- ]week|8[- ]week|showcase|192 hours|32 days/.test(q)) {
     const weeks = summerAccelerator.weeks.map((w) => `${w.number}. ${w.title}`).join("; ");
-    const when = summerAccelerator.dates
-      ? `Dates: ${summerAccelerator.dates}.`
-      : "Dates will be posted when they are confirmed.";
-    const where = summerAccelerator.location
-      ? `Location: ${summerAccelerator.location}.`
-      : "The location will be posted once the site agreement is signed.";
+    const when = `${summerAccelerator.schedule}. ${summerAccelerator.dates}.`;
+    const where = `Location: ${summerAccelerator.location}.`;
     return `${summerAccelerator.tagline} ${summerAccelerator.intro} The weeks are: ${weeks}. ${when} ${where} ${summerAccelerator.included.text} ${summerAccelerator.showcase.text} Open ${PROGRAMS} and choose a stage to see each week.`;
   }
 
@@ -147,5 +143,5 @@ export function answerChat(raw: string): string {
 
   if (stage) return stageAnswer(stage);
 
-  return `I don't have that on the site yet. The ${FAQ} covers who can join, the schedule, safety, and nonprofit status. You can also email ${CONTACT_EMAIL}.`;
+  return `I don't have that on the site yet. The ${FAQ} covers who can join, the schedule, safety, and nonprofit status. You can also email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
 }

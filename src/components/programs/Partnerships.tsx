@@ -1,5 +1,8 @@
 import { Check } from "lucide-react";
+import { DOWNLOADS, FUNDING, ORG_IDS } from "@/config";
 import { Card, H2, Section } from "@/components/site/ui";
+import { money } from "@/lib/format";
+import { docHref } from "@/lib/public-docs";
 
 const LEVELS = [
   {
@@ -36,7 +39,7 @@ const LEVELS = [
     choose: [
       "Financial Literacy: budgeting, credit, saving, investing",
       "Career and Mentorship: college, skilled trades, careers, mentors",
-      "Summer Accelerator: six-week summer launch",
+      "Summer Accelerator: eight-week summer launch",
     ],
     brand: [
       "Your name on your pillar for the year: “Financial Literacy, supported by [Your Company]”",
@@ -150,6 +153,14 @@ const INFO = [
   },
 ] as const;
 
+const OUTCOMES = [
+  `${money(FUNDING.perYouth)} covers one young person for the full program year.`,
+  "$2,500 helps cover workbooks and materials for about 15 students.",
+  "$1,000 helps cover meals and transportation for about 4 students.",
+];
+
+const levelsPdf = docHref(DOWNLOADS[0].file);
+
 function BenefitList({ items, dark }: { items: readonly string[]; dark?: boolean }) {
   return (
     <ul className="mt-3 space-y-2">
@@ -175,7 +186,9 @@ function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
             {level.amount} {level.name}
           </p>
         </div>
-        <span className="rounded-full border border-gold px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold">
+        <span
+          className={`rounded-full border border-gold px-3 py-1 text-xs font-semibold uppercase tracking-wide ${dark ? "text-gold" : "text-gold-deep"}`}
+        >
           {level.badge}
         </span>
       </div>
@@ -215,22 +228,7 @@ function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
 export function Partnerships() {
   return (
     <Section labelledBy="partnerships">
-      <div
-        role="note"
-        className="rounded-xl border-2 border-gold bg-paper p-5 text-foreground"
-      >
-        <p>
-          Partnerships open once BGWYP&apos;s Maryland charitable registration is complete. We&apos;re
-          not accepting commitments or payments yet. Want to be first in line?{" "}
-          <a href="/donate#notify" className="font-semibold text-gold-deep underline">
-            Join the notify list
-          </a>
-          .
-        </p>
-      </div>
-      <div className="mt-10">
-        <H2 id="partnerships">Year-Round Program Partnerships</H2>
-      </div>
+      <H2 id="partnerships">Year-Round Program Partnerships</H2>
       <p className="mt-4 max-w-4xl text-lg">
         A BGWYP partnership is year-round operating support for the whole program, not sponsorship of
         a single event. It keeps the program running from summer through spring: staff and mentors,
@@ -248,6 +246,17 @@ export function Partnerships() {
           gifts, and our future endowment together fund the full cohort.
         </p>
       </Card>
+
+      <div className="mt-10">
+        <p className="text-lg font-semibold">
+          Founding campaign goal for partnerships: {money(FUNDING.partnershipsGoal)}.
+        </p>
+        <ul className="mt-3 list-disc space-y-1 pl-5">
+          {OUTCOMES.map((outcome) => (
+            <li key={outcome}>{outcome}</li>
+          ))}
+        </ul>
+      </div>
 
       <div className="mt-8 space-y-6">
         {LEVELS.map((level) => (
@@ -280,16 +289,18 @@ export function Partnerships() {
         <p className="mt-4">
           Edward J. Shepard, Founder &amp; Executive Director · ejshepard@bgwyp.org
         </p>
-        <p className="mt-4">
-          <a
-            href="/docs/BGWYP_Partnership_Levels.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline"
-          >
-            Download the partnership sheet (PDF)
-          </a>
-        </p>
+        {levelsPdf ? (
+          <p className="mt-4">
+            <a
+              href={levelsPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline"
+            >
+              Download the partnership sheet (PDF)
+            </a>
+          </p>
+        ) : null}
       </div>
 
       <div className="mt-6 space-y-3 text-sm text-muted-foreground">
@@ -304,7 +315,7 @@ export function Partnerships() {
           Program, Inc. is a Maryland nonprofit corporation; its federal 501(c)(3) application is
           pending, and deductibility depends on IRS approval. For any payment over $75 that includes
           benefits, we&apos;ll send a written statement of their value, which may reduce the
-          deductible amount. Please consult your tax advisor.
+          deductible amount. Please consult your tax advisor. {ORG_IDS}.
         </p>
       </div>
     </Section>

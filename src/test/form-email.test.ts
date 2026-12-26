@@ -28,10 +28,15 @@ describe("form email", () => {
     expect(mail["botcheck"]).toBe("");
   });
 
-  it("marks safety reports as priority", () => {
-    expect(buildNotification("safety_reports", "Safety report", {})["subject"]).toContain(
-      "[SAFETY – PRIORITY]",
-    );
+  it("marks safety reports as priority and leaves out the details", () => {
+    const mail = buildNotification("safety_reports", "Send us a message", {
+      name: "Test Parent",
+      email: "parent@example.com",
+      phone: "240-248-7658",
+      message: "Private details",
+    });
+    expect(mail["subject"]).toContain("[SAFETY – PRIORITY]");
+    expect(JSON.stringify(mail)).not.toMatch(/Test Parent|parent@example|248-7658|Private details/);
   });
 
   it("skips sending until a real key is set", () => {

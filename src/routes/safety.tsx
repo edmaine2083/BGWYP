@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 import { CONTACT_EMAIL } from "@/config";
-import { Contactish } from "@/components/site/Contactish";
+import { Contactish, PhoneLink } from "@/components/site/Contactish";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Reveal, Section } from "@/components/site/ui";
 
@@ -93,7 +93,7 @@ function Safety() {
         <div className="rounded-xl border-2 border-gold bg-card p-8">
           <H2 id="concerns">Questions or concerns?</H2>
           <p className="mt-4 text-lg">
-            Contact us at <Contactish value={CONTACT_EMAIL} kind="mail" />.
+            Contact us at <Contactish value={CONTACT_EMAIL} kind="mail" /> or <PhoneLink />.
           </p>
           <p className="mt-2 text-lg font-semibold">If a young person is in danger, call 911.</p>
         </div>

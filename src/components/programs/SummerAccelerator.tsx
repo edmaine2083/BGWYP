@@ -86,11 +86,12 @@ export function SummerAccelerator() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-center text-gold">{summerAccelerator.schedule}</p>
         {summerAccelerator.dates ? (
-          <p className="mt-4 text-center text-sm text-ink-muted">{summerAccelerator.dates}</p>
+          <p className="mt-2 text-center text-sm text-ink-muted">{summerAccelerator.dates}.</p>
         ) : null}
         {summerAccelerator.location ? (
-          <p className="mt-1 text-center text-sm text-ink-muted">{summerAccelerator.location}</p>
+          <p className="mt-1 text-center text-sm text-ink-muted">{summerAccelerator.location}.</p>
         ) : null}
         <div className="mt-10 rounded-xl bg-card p-6 text-card-foreground">
           <div className="max-w-md">

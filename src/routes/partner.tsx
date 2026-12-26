@@ -14,18 +14,26 @@ import {
   Users,
 } from "lucide-react";
 import { CONTACT_EMAIL } from "@/config";
+import { FunderSnapshot } from "@/components/funders/FunderSnapshot";
+import { FundingPlan } from "@/components/funders/FundingPlan";
+import { HowToStart } from "@/components/funders/HowToStart";
+import { HowWeMeasure, Milestones, WorkshopTargets } from "@/components/funders/Results";
+import { PhoneLink } from "@/components/site/Contactish";
+import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { seo } from "@/lib/seo";
-import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
-import { PartnerForm } from "@/components/site/site-forms";
+import { Card, GoldNotice, H2, PageHero, Photo, Section } from "@/components/site/ui";
+import { IN_KIND_OFFER, PartnerForm } from "@/components/site/site-forms";
 import { Partnerships } from "@/components/programs/Partnerships";
 import { PHOTOS } from "@/content/photos";
 
 export const Route = createFileRoute("/partner")({
+  validateSearch: (search: Record<string, unknown>): { offer?: "in-kind" } =>
+    search["offer"] === "in-kind" ? { offer: "in-kind" } : {},
   head: () =>
     seo(
       "/partner",
-      "Partner With Us",
-      "Schools, employers, banks, colleges, and community groups: host a sector shadow, share space, or lead a guest session with BGWYP.",
+      "Partner With a Baltimore Youth Financial Literacy Nonprofit",
+      "Fund or partner with BGWYP, a Baltimore youth financial literacy nonprofit: funder snapshot, Year 1 goal, partnership levels, and in-kind needs.",
     ),
   component: Partner,
 });
@@ -47,12 +55,36 @@ const TYPES = [
 ];
 
 function Partner() {
+  const { offer } = Route.useSearch();
   return (
     <>
       <PageHero
         title="Partner With Us"
         intro="We build with schools, employers, banks, credit unions, colleges, housing organizations, and community groups."
       />
+      <Section className="py-10 md:py-12">
+        <GoldNotice>
+          <p className="text-lg">
+            Partnerships and sponsorships open once our Maryland charitable-solicitation
+            registration is complete. Until then, we welcome conversations with funders and partners
+            planning ahead. Introduce yourself below and we&apos;ll follow up within two business
+            days.
+          </p>
+        </GoldNotice>
+      </Section>
+      <Section tone="dark" id="in-kind" labelledBy="in-kind-h" className="scroll-mt-26">
+        <InKindThermometer />
+      </Section>
+      <FunderSnapshot />
+      <HowToStart />
+      <Section labelledBy="where-h">
+        <H2 id="where-h">Where we are</H2>
+        <Milestones />
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <WorkshopTargets />
+          <HowWeMeasure />
+        </div>
+      </Section>
       <AudienceChoice />
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -61,8 +93,8 @@ function Partner() {
             helps most. If you can offer one, write to{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-deep underline">
               {CONTACT_EMAIL}
-            </a>
-            . We can send a template letter of commitment.
+            </a>{" "}
+            or call <PhoneLink />. We can send a template letter of commitment.
           </p>
           <Photo
             src={PHOTOS.planning.src}
@@ -102,12 +134,13 @@ function Partner() {
           ))}
         </ul>
       </section>
+      <FundingPlan />
       <Partnerships />
-      <Section tone="paper" labelledBy="pi">
+      <Section tone="paper" id="inquiry" labelledBy="inquiry-h" className="scroll-mt-26">
         <div className="mx-auto max-w-3xl">
-          <H2 id="pi">Partner inquiry</H2>
+          <H2 id="inquiry-h">Introduce yourself</H2>
           <Card className="mt-6">
-            <PartnerForm />
+            <PartnerForm presetOffer={offer === "in-kind" ? IN_KIND_OFFER : ""} />
           </Card>
         </div>
       </Section>

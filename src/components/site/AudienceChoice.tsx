@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { PLEDGE_COUNT_TEXT } from "./InKindThermometer";
 
 const CHOICES = [
   {
@@ -10,6 +11,7 @@ const CHOICES = [
     to: "/partner",
     title: "Partner",
     body: "For organizations: schools, employers, banks, colleges, community groups, funders, and sponsors.",
+    note: `${PLEDGE_COUNT_TEXT} so far.`,
   },
 ] as const;
 
@@ -28,6 +30,9 @@ export function AudienceChoice() {
           >
             <p className="font-display text-lg text-gold-deep">{choice.title}</p>
             <p className="mt-2">{choice.body}</p>
+            {"note" in choice ? (
+              <p className="mt-2 text-sm text-muted-foreground">{choice.note}</p>
+            ) : null}
           </Link>
         ))}
       </div>
