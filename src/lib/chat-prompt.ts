@@ -16,7 +16,7 @@ import {
   WORKSHOP_TIME,
   WORKSHOPS,
 } from "@/content/workshops";
-import { SAFETY_REPLY } from "@/lib/chat-safety";
+import { SAFETY_REPLY } from "@/lib/chat-copy";
 
 const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 

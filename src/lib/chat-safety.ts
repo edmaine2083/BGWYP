@@ -1,5 +1,3 @@
-export const SAFETY_REPLY =
-  "If you're in danger, call 911. You can call or text 988 any time to talk to someone. To report abuse in Maryland, call 1-800-91-PREVENT (1-800-917-7383). You can also use our Contact form to reach a BGWYP adult.";
 export const BLOCKED_REPLY = "I can't help with that. I can answer questions about BGWYP.";
 
 export type MessageCheck = "safety" | "blocked" | "ok";

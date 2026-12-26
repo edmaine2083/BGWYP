@@ -6,8 +6,9 @@ import {
   handleChatPost,
   handleChatStatus,
 } from "@/lib/chat-api";
+import { SAFETY_REPLY } from "@/lib/chat-copy";
 import { systemPrompt } from "@/lib/chat-prompt";
-import { BLOCKED_REPLY, SAFETY_REPLY } from "@/lib/chat-safety";
+import { BLOCKED_REPLY } from "@/lib/chat-safety";
 import { allowChatMessage } from "@/lib/form-guard";
 
 type Payload = {

@@ -1,6 +1,8 @@
 import { CHAT_ENABLED, CONTACT_EMAIL, CONTACT_PHONE } from "@/config";
+import { SAFETY_REPLY } from "@/lib/chat-copy";
+import { type ChatFlag, countChatFlag } from "@/lib/chat-count";
 import { systemPrompt } from "@/lib/chat-prompt";
-import { BLOCKED_REPLY, SAFETY_REPLY, checkMessage } from "@/lib/chat-safety";
+import { BLOCKED_REPLY, checkMessage } from "@/lib/chat-safety";
 import { allowChatMessage, clientIp } from "@/lib/form-guard";
 
 export const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
@@ -31,6 +33,12 @@ type Turn = { role: "user" | "assistant"; content: string };
 const apiKey = () => (CHAT_ENABLED ? process.env["ANTHROPIC_API_KEY"]?.trim() || "" : "");
 
 const reply = (text: string, status = 200) => Response.json({ reply: text }, { status });
+
+/** A fixed reply, counted in the daily totals by category only. */
+async function flaggedReply(flag: ChatFlag) {
+  await countChatFlag(flag);
+  return reply(flag === "safety" ? SAFETY_REPLY : BLOCKED_REPLY);
+}
 
 function readTurn(item: unknown): Turn | null {
   if (!item || typeof item !== "object") return null;
@@ -93,8 +101,7 @@ export async function handleChatPost(request: Request): Promise<Response> {
 
   // Safety comes first so that no limit, filter or outage can hide the crisis numbers.
   const check = checkMessage(message);
-  if (check === "safety") return reply(SAFETY_REPLY);
-  if (check === "blocked") return reply(BLOCKED_REPLY);
+  if (check !== "ok") return flaggedReply(check);
 
   const key = apiKey();
   if (!key) return reply(CHAT_ERROR_REPLY, 503);
@@ -136,13 +143,14 @@ export async function handleChatPost(request: Request): Promise<Response> {
       console.error("Chat API error:", response.status, data.error?.type ?? "unknown");
       return reply(CHAT_ERROR_REPLY, 500);
     }
-    if (data.stop_reason === "refusal") return reply(BLOCKED_REPLY);
+    if (data.stop_reason === "refusal") return flaggedReply("blocked");
 
     const text = (data.content ?? [])
       .filter((block) => block.type === "text")
       .map((block) => block.text ?? "")
       .join("")
       .trim();
+    if (text === SAFETY_REPLY) return flaggedReply("safety");
     return reply(stripRepeatedGreeting(text) || CHAT_FALLBACK_REPLY);
   } catch (error) {
     console.error("Chat API error:", error instanceof Error ? error.name : "request failed");

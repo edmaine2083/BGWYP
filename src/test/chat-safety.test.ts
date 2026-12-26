@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SAFETY_REPLY, checkMessage } from "@/lib/chat-safety";
+import { SAFETY_REPLY } from "@/lib/chat-copy";
+import { checkMessage } from "@/lib/chat-safety";
 
 const SAFETY = [
   // Self-harm
