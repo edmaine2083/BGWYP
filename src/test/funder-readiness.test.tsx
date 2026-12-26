@@ -3,6 +3,8 @@ import path from "node:path";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { Downloads } from "@/components/funders/DocLinks";
+import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { IN_KIND_OFFER, PartnerForm } from "@/components/site/site-forms";
 import { CONTACT_PHONE_HREF, FUNDING, IN_KIND } from "@/config";
@@ -128,6 +130,23 @@ describe("partner form", () => {
       title: "Partner Inquiry",
       row: { organization: "Test Org", offers: [IN_KIND_OFFER] },
     });
+  });
+});
+
+describe("downloads", () => {
+  const hrefs = () => screen.queryAllByRole("link").map((link) => link.getAttribute("href"));
+
+  it("links only the PDFs that have been added", () => {
+    render(<Downloads />);
+    expect(hrefs()).toEqual([
+      "/docs/BGWYP_Partnership_Levels.pdf",
+      "/docs/BGWYP_Year1_Budget_Summary.pdf",
+    ]);
+  });
+
+  it("links the budget summary under the budget table", () => {
+    render(<FinancialTransparency />);
+    expect(hrefs()).toContain("/docs/BGWYP_Year1_Budget_Summary.pdf");
   });
 });
 

@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { FUNDING, ORG, isPlaceholder } from "@/config";
+import { DOWNLOADS, FUNDING, ORG, isPlaceholder } from "@/config";
 import { money, share } from "@/lib/format";
+import { docHref } from "@/lib/public-docs";
 import { H2, Section, T } from "@/components/site/ui";
 
 const cell = "py-3 text-right align-top";
+const budgetSummary = DOWNLOADS[2];
+const budgetHref = docHref(budgetSummary.file);
 
 export function FinancialTransparency() {
   return (
@@ -60,6 +63,18 @@ export function FinancialTransparency() {
         <p className="mt-4 text-sm text-muted-foreground">
           The reserve is held and not spent unless the Board votes to use it.
         </p>
+        {budgetHref ? (
+          <p className="mt-4">
+            <a
+              href={budgetHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline"
+            >
+              {budgetSummary.label}
+            </a>
+          </p>
+        ) : null}
       </div>
       <div className="mt-8 max-w-3xl space-y-4">
         <p className="font-semibold">

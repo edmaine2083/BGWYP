@@ -96,7 +96,7 @@ export const RETENTION_REVIEWED = "December 26, 2026";
 export const DOWNLOADS = [
   { label: "Partnership levels (PDF)", file: "BGWYP_Partnership_Levels.pdf" },
   { label: "Capability statement (PDF)", file: "BGWYP_Capability_Statement.pdf" },
-  { label: "Year 1 budget summary (PDF)", file: "BGWYP_Year_1_Budget_Summary.pdf" },
+  { label: "Year 1 budget summary (PDF)", file: "BGWYP_Year1_Budget_Summary.pdf" },
 ] as const;
 export const POLICY_DOCS = [
   { label: "Bylaws", file: "BGWYP_Bylaws.pdf" },
