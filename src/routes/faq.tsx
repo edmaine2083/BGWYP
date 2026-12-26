@@ -1,16 +1,25 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { CONTACT_EMAIL, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  DONATIONS_ENABLED,
+  ENROLLMENT_OPEN,
+  ORG,
+  ORG_IDS,
+} from "@/config";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
-import { Contactish } from "@/components/site/Contactish";
+import { Contactish, PhoneLink } from "@/components/site/Contactish";
 
 type Item = { q: string; text: string; answer: ReactNode };
 type Group = { id: string; title: string; intro: string; items: Item[] };
 
 const linkCls =
   "font-semibold text-gold-deep underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold";
+
+const STATUS_ANSWER = `BGWYP is a Maryland nonprofit corporation (EIN: ${ORG.ein}). Our 501(c)(3) application is pending; we are not yet tax-exempt, and contributions are not currently tax-deductible.`;
 
 const GROUPS: Group[] = [
   {
@@ -34,14 +43,15 @@ const GROUPS: Group[] = [
       },
       {
         q: "When and where?",
-        text: "Our first cohort launches June 2027. Exact dates and location are not set yet. People on the interest list will hear first.",
+        text: "Our first cohort launches June 2027 in Baltimore. Site details and exact dates are shared with registered families. People on the interest list will hear first when enrollment opens.",
         answer: (
           <>
-            Our first cohort launches June 2027. Exact dates and location are not set yet. People on the{" "}
+            Our first cohort launches June 2027 in Baltimore. Site details and exact dates are
+            shared with registered families. People on the{" "}
             <Link to="/programs" hash="enroll" className={linkCls}>
               interest list
             </Link>{" "}
-            will hear first.
+            will hear first when enrollment opens.
           </>
         ),
       },
@@ -91,7 +101,7 @@ const GROUPS: Group[] = [
         q: "How do families join the interest list?",
         text: ENROLLMENT_OPEN
           ? "Enrollment is open. Space is limited to 60 and based on funded capacity. Add your name on the Programs page. We email you when enrollment details are announced."
-          : "Enrollment is not open. Add your name on the Programs page. We email you when dates, location, and enrollment details are announced.",
+          : "Enrollment is not open. Add your name on the Programs page. We email you when enrollment details are announced.",
         answer: ENROLLMENT_OPEN ? (
           <>
             Enrollment is open. Space is limited to 60 and based on funded capacity. Add your name
@@ -107,15 +117,15 @@ const GROUPS: Group[] = [
             <Link to="/programs" hash="enroll" className={linkCls}>
               Programs
             </Link>{" "}
-            page. We email you when dates, location, and enrollment details are announced.
+            page. We email you when enrollment details are announced.
           </>
         ),
       },
       {
         q: "Will sessions be virtual or in person?",
-        text: "The location has not been announced, so the meeting format is not set. We will share it when dates and location are set.",
+        text: "The program runs at a site in Baltimore, and site details are shared with registered families. The School-Year Program also includes a monthly virtual check-in.",
         answer:
-          "The location has not been announced, so the meeting format is not set. We will share it when dates and location are set.",
+          "The program runs at a site in Baltimore, and site details are shared with registered families. The School-Year Program also includes a monthly virtual check-in.",
       },
       {
         q: "How do I report a concern?",
@@ -165,9 +175,13 @@ const GROUPS: Group[] = [
     items: [
       {
         q: "Are you a 501(c)(3)?",
-        text: "Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending.",
-        answer:
-          "Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending.",
+        text: `${STATUS_ANSWER} ${ORG_IDS}.`,
+        answer: (
+          <>
+            <p>{STATUS_ANSWER}</p>
+            <p className="mt-2">{ORG_IDS}</p>
+          </>
+        ),
       },
       {
         q: "Can I give a tax-deductible gift?",
@@ -244,12 +258,12 @@ const GROUPS: Group[] = [
       {
         q: "Can we talk about a funding partnership?",
         text: DONATIONS_ENABLED
-          ? `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}.`
-          : `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL}. Giving to the public is not open yet.`,
+          ? `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`
+          : `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}. Giving to the public is not open yet.`,
         answer: (
           <>
             If your organization wants to explore a funding partnership, email{" "}
-            <Contactish value={CONTACT_EMAIL} kind="mail" />
+            <Contactish value={CONTACT_EMAIL} kind="mail" /> or call <PhoneLink />
             {DONATIONS_ENABLED ? "." : ". Giving to the public is not open yet."}
           </>
         ),
@@ -262,15 +276,15 @@ const GROUPS: Group[] = [
       },
       {
         q: "How do we start a partnership?",
-        text: `Use the partner inquiry on the Partner page, or email ${CONTACT_EMAIL}. Tell us the commitment you can offer.`,
+        text: `Send a short introduction with the form on the Partner page, email ${CONTACT_EMAIL}, or call ${CONTACT_PHONE}. We reply within two business days.`,
         answer: (
           <>
-            Use the partner inquiry on the{" "}
+            Send a short introduction with the form on the{" "}
             <Link to="/partner" className={linkCls}>
               Partner
             </Link>{" "}
-            page, or email <Contactish value={CONTACT_EMAIL} kind="mail" />. Tell us the commitment
-            you can offer.
+            page, email <Contactish value={CONTACT_EMAIL} kind="mail" />, or call <PhoneLink />. We
+            reply within two business days.
           </>
         ),
       },

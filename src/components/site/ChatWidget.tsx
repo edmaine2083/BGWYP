@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { CHAT_ENABLED, CONTACT_EMAIL, LOGO_SRC } from "@/config";
+import { CHAT_ENABLED, CONTACT_EMAIL, CONTACT_PHONE, LOGO_SRC } from "@/config";
 import { cn } from "@/lib/utils";
 
-const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} for immediate assistance.`;
+const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
 
 const WELCOME =
   "Hi there! Welcome to BGWYP. How can I help you with our programs or the Summer Accelerator today?";

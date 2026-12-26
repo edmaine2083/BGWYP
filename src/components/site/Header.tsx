@@ -7,16 +7,21 @@ export const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/programs", label: "Programs" },
-  { to: "/workshops", label: "Upcoming Workshops" },
+  { to: "/workshops", label: "Upcoming Workshops", short: "Workshops" },
   { to: "/get-involved", label: "Get Involved" },
+  { to: "/partner", label: "Partner With Us" },
   { to: "/surveys", label: "Surveys" },
   { to: "/safety", label: "Safety" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
-/** Kept in the footer. Partner is also linked from Get Involved. */
-export const MORE_LINKS = [{ to: "/partner", label: "Partner" }] as const;
+/** Kept in the footer. */
+export const MORE_LINKS = [
+  { to: "/partner", hash: "funders", label: "For Funders" },
+  { to: "/about", hash: "financials", label: "Financials" },
+  { to: "/news", label: "News" },
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -98,11 +103,11 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
+              className="whitespace-nowrap rounded-md px-1.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: true }}
             >
-              {n.label}
+              {"short" in n ? n.short : n.label}
             </Link>
           ))}
           <a href={SUPPORT_HREF} className="btn btn-gold ml-2 whitespace-nowrap text-sm">
