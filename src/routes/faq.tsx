@@ -218,9 +218,9 @@ const GROUPS: Group[] = [
       },
       {
         q: "How long does a partnership last?",
-        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
+        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
         answer:
-          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
+          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
       },
       {
         q: "What does a sponsorship fund?",
