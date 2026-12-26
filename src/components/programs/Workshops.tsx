@@ -3,8 +3,10 @@ import { WorkshopForm } from "@/components/site/site-forms";
 import {
   WORKSHOPS,
   WORKSHOP_AGES,
+  WORKSHOP_DATES,
   WORKSHOP_LOCATION,
   WORKSHOP_MAPS_URL,
+  WORKSHOP_SEATS,
   WORKSHOP_SNOW_DATE,
   WORKSHOP_TIME,
 } from "@/content/workshops";
@@ -29,6 +31,10 @@ export function Workshops() {
       <p className="mt-4 max-w-3xl text-lg">
         Three free Saturday workshops for Baltimore teens ages {WORKSHOP_AGES}. Come to one or all
         three. They are separate from the Summer Accelerator and School-Year Program.
+      </p>
+      <p className="mt-4 max-w-3xl text-lg">
+        Saturday workshops, {WORKSHOP_DATES}, {WORKSHOP_TIME}, at <WorkshopLocationLink />.{" "}
+        {WORKSHOP_SEATS} seats each.
       </p>
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {WORKSHOPS.map((w) => (

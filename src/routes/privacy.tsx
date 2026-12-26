@@ -1,11 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL } from "@/config";
+import { CONTACT_EMAIL, RETENTION_REVIEWED } from "@/config";
+import { PhoneLink } from "@/components/site/Contactish";
 import { seo } from "@/lib/seo";
-import { PageHero, Section } from "@/components/site/ui";
+import { PageHero, Section, T } from "@/components/site/ui";
 
 const heading = "text-xl text-gold-deep normal-case tracking-normal";
 const link = "font-semibold text-gold-deep underline";
 const list = "list-disc space-y-2 pl-6";
+
+// Approved by the owner on December 26, 2026. Legal review is still to come.
+const RETENTION = [
+  ["Contact messages", "2 years after last contact."],
+  ["Safety and safeguarding reports", "7 years, or longer if law or the insurer requires."],
+  ["Interest and notification lists", "Until unsubscribe, or after 2 years of inactivity."],
+  ["Volunteer applications", "2 years."],
+  ["Partner inquiries", "3 years."],
+  ["Giving-notification list", "Until giving opens plus 1 year, or until unsubscribe."],
+  ["Survey responses", "Raw responses deleted after 2 years; de-identified summaries kept."],
+  ["Chat transcripts", "Not saved in BGWYP’s database."],
+  ["Server logs", "12 months."],
+] as const;
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
@@ -24,7 +38,7 @@ function Privacy() {
       <Section>
         <div className="mx-auto max-w-3xl space-y-6">
           <p className="text-sm text-muted-foreground">
-            Effective date: October 21, 2026. Last updated: November 13, 2026.
+            Effective date: October 21, 2026. Last updated: December 26, 2026.
           </p>
           <p>
             Building Generational Wealth Youth Program, Inc. (“BGWYP,” “we,” “us”) is a Maryland
@@ -188,26 +202,19 @@ function Privacy() {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  "Contact messages",
-                  "Safety concern reports",
-                  "Interest list",
-                  "Volunteer applications",
-                  "Partner inquiries",
-                  "Giving notification list",
-                  "Survey responses",
-                  "Chat messages",
-                  "Technical logs",
-                ].map((kind) => (
+                {RETENTION.map(([kind, period]) => (
                   <tr key={kind}>
-                    <td className="border-b py-2 pr-4">{kind}</td>
-                    {/* TODO(BGWYP): retention period */}
-                    <td className="border-b py-2">To be announced.</td>
+                    <td className="border-b py-2 pr-4 align-top">{kind}</td>
+                    <td className="border-b py-2 align-top">{period}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-muted-foreground">
+            These periods will be reviewed with legal counsel.{" "}
+            <T>{`Retention periods last reviewed ${RETENTION_REVIEWED}.`}</T>
+          </p>
 
           <h2 className={heading}>Your choices</h2>
           <p>You may:</p>
@@ -247,6 +254,8 @@ function Privacy() {
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}
             </a>
+            <br />
+            Phone: <PhoneLink className={link} />
           </p>
         </div>
       </Section>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SURVEY_MINUTES } from "@/config";
 import { seo } from "@/lib/seo";
 import { H2, PageHero, Section } from "@/components/site/ui";
 
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/surveys")({
 const SURVEYS = [
   {
     id: "student-survey",
+    minutes: SURVEY_MINUTES.student,
     title: "Student Survey",
     body: "Tell us what you want to learn about money, careers, and business, and what would make you want to show up every week.",
     href: "https://form.jotform.com/262925013835053?skipPreview=1",
@@ -23,6 +25,7 @@ const SURVEYS = [
   },
   {
     id: "parent-survey",
+    minutes: SURVEY_MINUTES.parent,
     title: "Parent & Guardian Survey",
     body: "Tell us what you hope your child gains, when they could attend, and what support would help your family take part.",
     href: "https://form.jotform.com/262924395518063?skipPreview=1",
@@ -31,6 +34,7 @@ const SURVEYS = [
   },
   {
     id: "business-partner-survey",
+    minutes: SURVEY_MINUTES.business,
     title: "Business Partner Survey",
     body: "Tell us what skills you look for in young workers and how your business might partner with us.",
     href: "https://form.jotform.com/262924402405047?skipPreview=1",
@@ -39,6 +43,7 @@ const SURVEYS = [
   },
   {
     id: "community-survey",
+    minutes: SURVEY_MINUTES.community,
     title: "Community Survey",
     body: "Tell us what young people in your neighborhood need most and how you or your organization might get involved.",
     href: "https://form.jotform.com/262925070037050?skipPreview=1",
@@ -70,10 +75,7 @@ function Surveys() {
           <div className="mx-auto max-w-3xl text-center">
             <H2 id={`${survey.id}-h`}>{survey.title}</H2>
             <p className="mt-4 text-lg">{survey.body}</p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {/* TODO(BGWYP): N */}
-              About To be announced minutes
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">About {survey.minutes} minutes</p>
             <a
               href={survey.href}
               target="_blank"
