@@ -32,11 +32,11 @@ describe("form email", () => {
     const mail = buildNotification("safety_reports", "Send us a message", {
       name: "Test Parent",
       email: "parent@example.com",
-      phone: "410-555-0100",
+      phone: "240-248-7658",
       message: "Private details",
     });
     expect(mail["subject"]).toContain("[SAFETY – PRIORITY]");
-    expect(JSON.stringify(mail)).not.toMatch(/Test Parent|parent@example|555-0100|Private details/);
+    expect(JSON.stringify(mail)).not.toMatch(/Test Parent|parent@example|248-7658|Private details/);
   });
 
   it("skips sending until a real key is set", () => {
