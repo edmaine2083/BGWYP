@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { DONATIONS_ENABLED, DONATION_URL, isPlaceholder } from "@/config";
+import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, isPlaceholder } from "@/config";
+import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { money } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { Card, GoldNotice, PageHero, Section } from "@/components/site/ui";
@@ -10,6 +12,8 @@ export const Route = createFileRoute("/donate")({
   head: () => seo("/donate", "Donate", "Help launch BGWYP's first full year for 60 Baltimore young people."),
   component: Donate,
 });
+
+const GOAL_TEXT = `Our Year 1 goal of ${money(FUNDING.goal)} covers a ${money(FUNDING.operating)} operating budget for ${ORG.cohortSize} young people plus a ${money(FUNDING.reserve)} operating reserve (10%).`;
 
 const GIFTS = [
   ["$165", "A participant's workbook and materials"],
@@ -25,13 +29,13 @@ function Donate() {
         title="Help us launch."
         intro={
           DONATIONS_ENABLED
-            ? "Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%)."
+            ? GOAL_TEXT
             : "Giving is not open yet. No payment is collected on this page."
         }
       />
       <Section>
         <p className="mx-auto max-w-xl text-lg">
-          Our Year 1 goal of $437,608 covers a $397,808 operating budget for 60 young people plus a $39,800 operating reserve (10%). About $6,630 per young person.
+          {GOAL_TEXT} About {money(FUNDING.perYouth)} per young person.
         </p>
         {!DONATIONS_ENABLED ? (
           <div id="notify" className="mx-auto mt-8 max-w-xl scroll-mt-32">
@@ -75,6 +79,9 @@ function Donate() {
             </Card>
           </div>
         )}
+      </Section>
+      <Section tone="dark" id="in-kind" labelledBy="in-kind-h" className="scroll-mt-26">
+        <InKindThermometer />
       </Section>
     </>
   );

@@ -6,6 +6,7 @@ import { seo } from "@/lib/seo";
 import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
+import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { Skyline } from "@/components/site/Skyline";
 import { WORKSHOPS, WORKSHOP_AGES, WORKSHOP_TIME } from "@/content/workshops";
 import { WorkshopLocationLink } from "@/components/programs/Workshops";
@@ -99,7 +100,10 @@ function Home() {
             <p className="mt-6 max-w-xl text-lg text-ink-muted">
               Building Generational Wealth Youth Program teaches young people ages 11 to 24 how money, work, and ownership really work, and stays with them for years.
             </p>
-            <p className="mt-4 max-w-xl text-gold">Our first cohort launches June 2027. Location coming soon.</p>
+            <p className="mt-4 max-w-xl text-gold">
+              Our first cohort launches June 2027 in Baltimore. Site details are shared with
+              registered families.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/programs" className="btn btn-gold">See our programs</Link>
               <a href={SUPPORT_HREF} className="btn btn-outline-gold">Get Notified</a>
@@ -248,6 +252,9 @@ function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/get-involved" className="btn btn-gold">Get involved</Link>
             <Link to="/partner" className="btn btn-outline-deep">Partner with us</Link>
+          </div>
+          <div className="mx-auto mt-10 max-w-2xl">
+            <InKindThermometer variant="compact" />
           </div>
         </div>
       </Section>

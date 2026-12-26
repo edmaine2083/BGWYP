@@ -1,11 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Scale, TrendingUp, ShieldCheck, Home, Sprout, Landmark } from "lucide-react";
+import { ORG, ORG_IDS, POLICY_DOCS } from "@/config";
+import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
+import { Milestones } from "@/components/funders/Results";
+import { docHref } from "@/lib/public-docs";
 import { seo } from "@/lib/seo";
-import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
+import { Card, H2, PageHero, Photo, Section, T } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
 
 export const Route = createFileRoute("/about")({
-  head: () => seo("/about", "About Us", "Our mission, story, values, and leadership at Building Generational Wealth Youth Program in Baltimore."),
+  head: () =>
+    seo(
+      "/about",
+      "About Our Baltimore Youth Financial Literacy Nonprofit",
+      "The mission, story, leadership, and finances of BGWYP, a Baltimore youth financial literacy nonprofit for ages 11 to 24.",
+    ),
   component: About,
 });
 
@@ -181,29 +190,64 @@ function About() {
           <div>
             <H2 id="run" onDark>How we are run</H2>
             <p className="mt-4 max-w-3xl text-ink-muted">An independent Board with committees for finance, education, grants, governance, and risk and safeguarding. Written policies on conflicts of interest and related parties. Executive Director pay set by disinterested directors.</p>
+            <p className="mt-4 text-ink-muted">{ORG_IDS}</p>
+            <h3 className="mt-6 text-lg text-gold">Governance documents</h3>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-ink-muted">
+              {POLICY_DOCS.map(({ label, file }) => {
+                const href = docHref(file);
+                return (
+                  <li key={file}>
+                    {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-gold underline"
+                      >
+                        {label} (PDF)
+                      </a>
+                    ) : (
+                      label
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to="/partner" hash="funders" className="btn btn-outline-gold mt-6">
+              For Funders
+            </Link>
           </div>
         </div>
       </Section>
+      <FinancialTransparency />
       <Section labelledBy="where">
         <H2 id="where">Where we are</H2>
-        {/* TODO(BGWYP): confirm date July 9, 2026 */}
+        <Milestones />
         <ol className="mx-auto mt-8 max-w-2xl border-l-2 border-gold">
           {[
-            ["Incorporated as a Maryland nonprofit", "Done", "Date to be announced."],
-            ["Board of Directors seated", "Done", ""],
-            ["Website and bgwyp.org email live", "Done", ""],
-            ["Community surveys open", "Done", ""],
-            ["Federal 501(c)(3) application", "Pending", ""],
-            ["Maryland charitable solicitation registration", "In progress", ""],
-            ["Partners and program sites", "In progress", ""],
-            ["First cohort of 60 announced", "Coming", ""],
+            ["Incorporated as a Maryland nonprofit", "Done", ORG.incorporated],
+            ["Board of Directors seated", "Done", "[DATE BOARD SEATED]"],
+            ["Website and bgwyp.org email live", "Done", "[DATE WEBSITE LIVE]"],
+            ["Community surveys open", "Done", "[DATE SURVEYS OPENED]"],
+            ["Federal 501(c)(3) application", "Pending", `Filed ${ORG.form1023Filed}`],
+            [
+              "Maryland charitable solicitation registration",
+              "In progress",
+              "[EXPECTED REGISTRATION DATE]",
+            ],
+            ["Partners and program sites", "In progress", "[EXPECTED SITE DATE]"],
+            ["First cohort of 60 launches", "Coming", ORG.cohortLaunch],
           ].map(([label, state, note]) => (
             <li key={label} className="relative py-4 pl-8">
               <span aria-hidden className="absolute top-6 -left-[7px] h-3 w-3 rounded-full border-2 border-gold bg-background" />
               <p className="font-semibold">{label}</p>
               <p className="text-sm font-semibold text-gold-deep">
                 {state}
-                {note ? <span className="font-normal text-foreground">. {note}</span> : null}
+                {note ? (
+                  <span className="font-normal text-foreground">
+                    . <T>{note}</T>
+                  </span>
+                ) : null}
               </p>
             </li>
           ))}
