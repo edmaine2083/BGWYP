@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GetInvolvedRouteImport } from './routes/get-involved'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgramsRouteImport } from './routes/programs'
@@ -55,6 +56,11 @@ const FaqRoute = FaqRouteImport.update({
 const GetInvolvedRoute = GetInvolvedRouteImport.update({
   id: '/get-involved',
   path: '/get-involved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerRoute = PartnerRouteImport.update({
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/donate': typeof DonateRoute
   '/faq': typeof FaqRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/news': typeof NewsRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/donate': typeof DonateRoute
   '/faq': typeof FaqRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/news': typeof NewsRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/donate': typeof DonateRoute
   '/faq': typeof FaqRoute
   '/get-involved': typeof GetInvolvedRoute
+  '/news': typeof NewsRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/faq'
     | '/get-involved'
+    | '/news'
     | '/partner'
     | '/privacy'
     | '/programs'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/faq'
     | '/get-involved'
+    | '/news'
     | '/partner'
     | '/privacy'
     | '/programs'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/faq'
     | '/get-involved'
+    | '/news'
     | '/partner'
     | '/privacy'
     | '/programs'
@@ -238,6 +250,7 @@ export interface RootRouteChildren {
   DonateRoute: typeof DonateRoute
   FaqRoute: typeof FaqRoute
   GetInvolvedRoute: typeof GetInvolvedRoute
+  NewsRoute: typeof NewsRoute
   PartnerRoute: typeof PartnerRoute
   PrivacyRoute: typeof PrivacyRoute
   ProgramsRoute: typeof ProgramsRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/get-involved'
       fullPath: '/get-involved'
       preLoaderRoute: typeof GetInvolvedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner': {
@@ -382,6 +402,7 @@ const rootRouteChildren: RootRouteChildren = {
   DonateRoute: DonateRoute,
   FaqRoute: FaqRoute,
   GetInvolvedRoute: GetInvolvedRoute,
+  NewsRoute: NewsRoute,
   PartnerRoute: PartnerRoute,
   PrivacyRoute: PrivacyRoute,
   ProgramsRoute: ProgramsRoute,
