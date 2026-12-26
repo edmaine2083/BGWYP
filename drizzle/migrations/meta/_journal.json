@@ -29,6 +29,13 @@
       "when": 1794867402000,
       "tag": "0003_sponsor_interest",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794867404000,
+      "tag": "0005_retention_cleanup",
+      "breakpoints": true
     }
   ]
 }

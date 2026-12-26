@@ -9,16 +9,23 @@ const link = "font-semibold text-gold-deep underline";
 const list = "list-disc space-y-2 pl-6";
 
 // Approved by the owner on December 26, 2026. Legal review is still to come.
+// The automatic deletions are in drizzle/migrations/0005_retention_cleanup.sql. Change both together.
 const RETENTION = [
-  ["Contact messages", "2 years after last contact."],
+  ["Contact messages", "Deleted automatically 2 years after they're received."],
+  [
+    "Interest list",
+    "Deleted automatically 2 years after sign-up, or sooner if you ask to be removed.",
+  ],
+  ["Volunteer applications", "Deleted automatically after 2 years."],
+  ["Partner inquiries", "Deleted automatically after 3 years."],
+  [
+    "Giving-notification list",
+    "Kept until giving opens plus 1 year, and deleted automatically no later than 3 years after sign-up.",
+  ],
   [
     "Safety and safeguarding reports",
     "Kept at least 7 years, or longer if law or our insurer requires; reviewed by hand before deletion.",
   ],
-  ["Interest and notification lists", "Until unsubscribe, or after 2 years of inactivity."],
-  ["Volunteer applications", "2 years."],
-  ["Partner inquiries", "3 years."],
-  ["Giving-notification list", "Until giving opens plus 1 year, or until unsubscribe."],
   [
     "Survey responses (Jotform)",
     "Raw responses deleted after 2 years; de-identified summaries kept (reviewed each July).",
