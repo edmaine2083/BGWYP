@@ -235,8 +235,17 @@ function Home() {
           />
           <div>
             <H2 id="founder">Why I started this</H2>
-            <blockquote className="mt-6 text-lg">
-              "I learned business going door to door, and nobody handed me a roadmap. Baltimore's young people shouldn't have to find theirs alone."
+            <blockquote className="mt-6 space-y-4 text-lg">
+              <p>
+                "I started out knocking on doors, and nobody taught me the business. I learned it
+                one mistake at a time, and a lot of those mistakes I never would have made if
+                somebody had just sat down with me.
+              </p>
+              <p>
+                Today I can see the opportunities in Baltimore, but I also see how far away they are
+                for the city's youth. We ask them to be better without helping them be better.
+              </p>
+              <p>So I'm sitting down with them. I want to be the person I needed back then."</p>
             </blockquote>
             <p className="mt-4 font-semibold">Edward J. Shepard, MBA, Founder &amp; Executive Director</p>
             <p className="mt-4">
