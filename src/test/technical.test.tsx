@@ -17,15 +17,28 @@ const pages = (Object.values(routeTree.children ?? {}) as unknown as PageRoute[]
   (route) => route.options.component,
 );
 
+const noindex = (route: PageRoute) =>
+  (route.options.head?.().meta ?? []).some(
+    (tag) => tag.name === "robots" && tag.content === "noindex",
+  );
+
+describe("noindex", () => {
+  it("applies only to the thank-you page", () => {
+    expect(pages.filter(noindex).map((route) => route.options.path)).toEqual(["/thank-you"]);
+  });
+});
+
 describe("canonical links", () => {
-  it("covers every page in the sitemap", () => {
+  it("lists every page in the sitemap except those search engines should skip", () => {
     const sitemap = readFileSync(path.resolve("public/sitemap.xml"), "utf8");
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    const canonicals = pages.flatMap((route) =>
-      (route.options.head?.().links ?? [])
-        .filter((link) => link.rel === "canonical")
-        .map((link) => link.href),
-    );
+    const canonicals = pages
+      .filter((route) => !noindex(route))
+      .flatMap((route) =>
+        (route.options.head?.().links ?? [])
+          .filter((link) => link.rel === "canonical")
+          .map((link) => link.href),
+      );
     expect(canonicals.sort()).toEqual(listed.sort());
   });
 

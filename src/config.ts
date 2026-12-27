@@ -9,6 +9,14 @@ export const CONTACT_EMAIL = "info@bgwyp.org";
 /** The one public phone number. Links and structured data are built from it. */
 export const CONTACT_PHONE = "240-248-7658";
 export const CONTACT_PHONE_HREF = `tel:+1${CONTACT_PHONE.replace(/\D/g, "")}`;
+/** Where mail is sent. Workshops meet somewhere else: see src/content/workshops.ts. */
+export const MAILING_ADDRESS = {
+  street: "306 W Redwood St, #4192",
+  city: "Baltimore",
+  state: "MD",
+  zip: "21201",
+} as const;
+export const MAILING_ADDRESS_LINE = `${MAILING_ADDRESS.street}, ${MAILING_ADDRESS.city}, ${MAILING_ADDRESS.state} ${MAILING_ADDRESS.zip}`;
 /** Web3Forms access key for info@bgwyp.org. Public by design: it only routes form emails to that inbox. */
 export const WEB3FORMS_ACCESS_KEY = "91eb5252-5ae9-41eb-98c3-d87d642c86c9";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596519171305";

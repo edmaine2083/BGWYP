@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { ORG_IDS } from "@/config";
 import { Card, H2, Section } from "@/components/site/ui";
 
@@ -139,43 +139,53 @@ function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
   const dark = level.featured;
   return (
     <Card className={dark ? "border-gold bg-ink text-ink-foreground" : "border-gold/30"}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className={`font-display text-2xl ${dark ? "text-gold" : "text-gold-deep"}`}>
-            {level.amount} {level.name}
-          </p>
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+          <span>
+            <span
+              className={`block font-display text-2xl ${dark ? "text-gold" : "text-gold-deep"}`}
+            >
+              {level.amount} {level.name}
+            </span>
+            <span className={`mt-2 block ${dark ? "text-ink-muted" : ""}`}>{level.bestFor}</span>
+          </span>
+          <ChevronDown
+            aria-hidden
+            className={`size-6 shrink-0 transition-transform group-open:rotate-180 ${dark ? "text-gold" : "text-gold-deep"}`}
+          />
+        </summary>
+        <p className="mt-4">
+          <span
+            className={`inline-block rounded-full border border-gold px-3 py-1 text-xs font-semibold uppercase tracking-wide ${dark ? "text-gold" : "text-gold-deep"}`}
+          >
+            {level.badge}
+          </span>
+        </p>
+        {level.choose ? (
+          <div className="mt-4">
+            <p className={`font-semibold ${dark ? "text-gold" : "text-gold-deep"}`}>Choose one:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              {level.choose.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div>
+            <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Visibility</h3>
+            <BenefitList items={level.brand} dark={dark} />
+          </div>
+          <div>
+            <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Engagement</h3>
+            <BenefitList items={level.engage} dark={dark} />
+          </div>
+          <div>
+            <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Impact</h3>
+            <BenefitList items={level.impact} dark={dark} />
+          </div>
         </div>
-        <span
-          className={`rounded-full border border-gold px-3 py-1 text-xs font-semibold uppercase tracking-wide ${dark ? "text-gold" : "text-gold-deep"}`}
-        >
-          {level.badge}
-        </span>
-      </div>
-      <p className={`mt-4 ${dark ? "text-ink-muted" : ""}`}>{level.bestFor}</p>
-      {level.choose ? (
-        <div className="mt-4">
-          <p className={`font-semibold ${dark ? "text-gold" : "text-gold-deep"}`}>Choose one:</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-            {level.choose.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Visibility</h3>
-          <BenefitList items={level.brand} dark={dark} />
-        </div>
-        <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Engagement</h3>
-          <BenefitList items={level.engage} dark={dark} />
-        </div>
-        <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Impact</h3>
-          <BenefitList items={level.impact} dark={dark} />
-        </div>
-      </div>
+      </details>
     </Card>
   );
 }

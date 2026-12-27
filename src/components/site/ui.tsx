@@ -75,14 +75,14 @@ export function Section({
   );
 }
 
-export function PageHero({ title, intro, lead }: { title: string; intro: string; lead?: string }) {
+export function PageHero({ title, intro, lead }: { title: string; intro?: string; lead?: string }) {
   return (
     <header className="band-dark relative overflow-hidden px-5 py-20 md:py-28">
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-4xl text-center">
         <h1 className="text-3xl text-gold md:text-5xl">{title}</h1>
         <div className="gold-rule mx-auto my-6 w-40" />
-        <p className="text-lg text-ink-muted md:text-xl">{intro}</p>
+        {intro && <p className="text-lg text-ink-muted md:text-xl">{intro}</p>}
         {lead && <p className="mt-6 font-display text-2xl text-ink-foreground md:text-3xl">{lead}</p>}
       </div>
     </header>

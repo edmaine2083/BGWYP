@@ -4,7 +4,10 @@ import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 
 export const Route = createFileRoute("/thank-you")({
-  head: () => seo("/thank-you", "Thank You", "We received your BGWYP form submission."),
+  head: () => {
+    const { meta, links } = seo("/thank-you", "Thank You", "We received your BGWYP form submission.");
+    return { meta: [...meta, { name: "robots", content: "noindex" }], links };
+  },
   component: ThankYou,
 });
 
