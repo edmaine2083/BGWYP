@@ -254,6 +254,10 @@ function Privacy() {
             </table>
           </div>
           <p>
+            Automatic deletion covers the copy saved in our database. Form submissions are also
+            emailed to us, and those emails are not deleted automatically.
+          </p>
+          <p>
             To be removed from any list sooner, email{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
               {CONTACT_EMAIL}

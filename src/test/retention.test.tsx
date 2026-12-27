@@ -45,4 +45,10 @@ describe("form retention", () => {
       expect(deletes[table]).toBe(period);
     }
   });
+
+  it("says the emailed copies are not deleted automatically", () => {
+    const Privacy = Route.options.component!;
+    render(<Privacy />);
+    expect(screen.getByText(/those emails are not deleted automatically/)).toBeInTheDocument();
+  });
 });
