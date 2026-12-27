@@ -38,7 +38,7 @@ function weekAnswer(q: string): string | null {
 
 function programOverview(): string {
   const stages = summerStages.map((s) => `${s.name} (${s.audience})`).join(", ");
-  return `BGWYP teaches Baltimore young people ages 11 to 24 how money, work, and ownership work. Everyone enters the stage that fits their grade or age: ${stages}. The year starts with an eight-week Summer Accelerator, then monthly school-year sessions from September to May. Start on ${PROGRAMS}.`;
+  return `BGWYP teaches Baltimore young people ages 11 to 24 how money, work, and ownership work. Everyone enters the stage that fits their grade or age: ${stages}. The year starts with an eight-week Summer Accelerator, then school-year sessions three times a month from September to May. Start on ${PROGRAMS}.`;
 }
 
 function stageAnswer(id: StageId): string {
