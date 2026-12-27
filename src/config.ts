@@ -19,7 +19,7 @@ export const MAILING_ADDRESS = {
 export const MAILING_ADDRESS_LINE = `${MAILING_ADDRESS.street}, ${MAILING_ADDRESS.city}, ${MAILING_ADDRESS.state} ${MAILING_ADDRESS.zip}`;
 /** Web3Forms access key for info@bgwyp.org. Public by design: it only routes form emails to that inbox. */
 export const WEB3FORMS_ACCESS_KEY = "91eb5252-5ae9-41eb-98c3-d87d642c86c9";
-export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596519171305";
+export const FACEBOOK_URL = "https://www.facebook.com/bgwyp";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/bgwyp/";
 export const SITE_URL = "https://www.bgwyp.org";
 
