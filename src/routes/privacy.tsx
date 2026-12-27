@@ -76,6 +76,11 @@ function Privacy() {
               to 24 may sign up for themselves.
             </li>
             <li>
+              <span className="font-semibold">Get updates form:</span> email and which option
+              describes you: parent or guardian, young adult 18 or older, or school or community
+              group. We use this to send program updates.
+            </li>
+            <li>
               <span className="font-semibold">Volunteer application:</span> name, email, optional
               phone, ZIP code, how you would like to help, availability, and why you want to
               volunteer.
