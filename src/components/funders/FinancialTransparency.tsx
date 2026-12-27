@@ -1,8 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { DOWNLOADS, FUNDING, ORG, isPlaceholder } from "@/config";
 import { money, share } from "@/lib/format";
 import { docHref } from "@/lib/public-docs";
-import { H2, Section, T } from "@/components/site/ui";
+import { H2, Section } from "@/components/site/ui";
 
 const cell = "py-3 text-right align-top";
 const budgetSummary = DOWNLOADS[2];
@@ -49,8 +48,7 @@ export function FinancialTransparency() {
             </tr>
             <tr>
               <th scope="row" className="py-3 pr-3 font-normal">
-                Operating reserve ({Math.round(share(FUNDING.reserve, FUNDING.operating))}%, held,
-                not spent)
+                Operating reserve ({Math.round(share(FUNDING.reserve, FUNDING.operating))}%)
               </th>
               <td className={`${cell} pr-3`}>{money(FUNDING.reserve)}</td>
               <td className={cell}>
@@ -61,7 +59,7 @@ export function FinancialTransparency() {
           </tbody>
         </table>
         <p className="mt-4 text-sm text-muted-foreground">
-          The reserve is held and not spent unless the Board votes to use it.
+          The reserve is spent only if the Board votes to use it.
         </p>
         {budgetHref ? (
           <p className="mt-4">
@@ -81,24 +79,18 @@ export function FinancialTransparency() {
           About {money(FUNDING.perYouth)} per young person for the full program year.
         </p>
         <p>
-          <T>{`BGWYP's fiscal year is ${ORG.fiscalYear}. As a new organization (incorporated ${ORG.incorporated}), we have not filed a Form 990 yet. Once filed, our Form 990 and an annual financial summary will be posted here.`}</T>
+          Our fiscal year is {ORG.fiscalYear}. We are new and have not filed a Form 990 yet. Once
+          filed, it will be posted here with an annual financial summary.
         </p>
         <p>
           {isPlaceholder(ORG.fiscalSponsor)
-            ? "We do not currently have a fiscal sponsor. Funders who require 501(c)(3) status today are welcome to talk with us about timing and structure."
+            ? "We do not currently have a fiscal sponsor. If you require 501(c)(3) status today, talk with us about timing and structure."
             : `Fiscal sponsor: ${ORG.fiscalSponsor}.`}
         </p>
-        <p>
-          Our first annual report will be published after our first full program year (2027–2028).
-        </p>
+        <p>Our first annual report will follow our first full program year (2027–2028).</p>
         <p>
           The Finance Committee, chaired by our Treasurer, reviews financial reports at each Board
           meeting.
-        </p>
-        <p>
-          <Link to="/partner" hash="funders" className="font-semibold underline">
-            For Funders
-          </Link>
         </p>
       </div>
     </Section>

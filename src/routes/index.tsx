@@ -102,6 +102,8 @@ function Home() {
             alt="Money and Careers: free Saturday workshops for Baltimore teens."
             width={1200}
             height={600}
+            widths={[560, 800, 1200]}
+            sizes="(min-width: 1192px) 560px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
             className="rounded-xl"
           />
           <div>
@@ -168,7 +170,10 @@ function Home() {
           {STATEMENTS.map(({ icon: Icon, t, d, photo }) => (
             <Reveal key={t}>
               <Card className="h-full overflow-hidden p-0 text-center">
-                <Photo src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />
+                <Photo
+                  {...photo}
+                  sizes="(min-width: 1192px) 366px, (min-width: 768px) calc((100vw - 94px) / 3), calc(100vw - 42px)"
+                />
                 <div className="p-6">
                   <span className="icon-ring">
                     <Icon aria-hidden />
@@ -235,8 +240,17 @@ function Home() {
           />
           <div>
             <H2 id="founder">Why I started this</H2>
-            <blockquote className="mt-6 text-lg">
-              "I learned business going door to door, and nobody handed me a roadmap. Baltimore's young people shouldn't have to find theirs alone."
+            <blockquote className="mt-6 space-y-4 text-lg">
+              <p>
+                "I started out knocking on doors, and nobody taught me the business. I learned it
+                one mistake at a time, and a lot of those mistakes I never would have made if
+                somebody had just sat down with me.
+              </p>
+              <p>
+                Today I can see the opportunities in Baltimore, but I also see how far away they are
+                for the city's youth. We ask them to be better without helping them be better.
+              </p>
+              <p>So I'm sitting down with them. I want to be the person I needed back then."</p>
             </blockquote>
             <p className="mt-4 font-semibold">Edward J. Shepard, MBA, Founder &amp; Executive Director</p>
             <p className="mt-4">

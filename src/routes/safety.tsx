@@ -16,14 +16,14 @@ export const Route = createFileRoute("/safety")({
 });
 
 const ITEMS = [
-  "Every adult is screened with fingerprint, FBI, and sex-offender registry checks before they have any contact with a young person.",
-  "Every adult is trained on boundaries, warning signs, and reporting before they start, and every year after.",
+  "We screen every adult before they have any contact with a young person. Screening means fingerprint, FBI, and sex-offender registry checks.",
+  "Every adult is trained before they start, and every year after. They learn about boundaries, warning signs, and reporting.",
   "No adult is ever alone with a young person. In person or online.",
-  "Ratios keep programs safe. One adult for every ten young people in Grades 6 to 8, and one for every fifteen in older groups.",
+  "We keep enough adults with each group. There is one adult for every ten young people in Grades 6 to 8, and one for every fifteen in older groups.",
   "Clear reporting. Suspected abuse or neglect is reported immediately to the right authorities, as Maryland law requires.",
-  "Safe pickup. Young people go home only with adults listed by their family, with photo ID.",
+  "Safe pickup. Young people go home only with adults their family has listed. Those adults must show photo ID.",
   "Online safety. Adults use only BGWYP channels, with a parent copied. No private messages.",
-  "Insurance and a signed site agreement before we open. No young person is on site until both are in place.",
+  "We will have insurance and a signed site agreement before we open. No young person is on site until both are in place.",
   "Independent oversight. A Board committee reviews safety, screening, incidents, and insurance.",
 ];
 
@@ -39,12 +39,11 @@ function Safety() {
         <div className="rounded-xl border-2 border-gold bg-card p-8">
           <H2 id="report">Report a concern</H2>
           <ul className="mt-4 space-y-3 text-lg">
+            <li>If someone is in immediate danger, call 911.</li>
             <li>
-              Immediate danger: call 911.
-            </li>
-            <li>
-              Suspected child abuse or neglect in Maryland: 1-800-91-PREVENT (1-800-917-7383),
-              Maryland Department of Human Services.{" "}
+              If you suspect child abuse or neglect in Maryland, call 1-800-91-PREVENT
+              (1-800-917-7383). This is the Maryland Department of Human Services line. Read more
+              about{" "}
               <a
                 href="https://dhs.maryland.gov/child-protective-services/"
                 className="font-semibold text-gold-deep underline"
@@ -53,22 +52,24 @@ function Safety() {
               </a>
               .
             </li>
+            <li>In a mental health crisis, call or text 988 (Suicide &amp; Crisis Lifeline).</li>
             <li>
-              Mental health crisis: call or text 988 (Suicide &amp; Crisis Lifeline).
-            </li>
-            <li>
-              Concerns about BGWYP staff or volunteers:{" "}
+              If you have a concern about BGWYP staff or volunteers, email{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="font-semibold text-gold-deep underline"
               >
                 {CONTACT_EMAIL}
-              </a>
-              , or the{" "}
-              <Link to="/contact" search={{ topic: "safety" }} className="font-semibold text-gold-deep underline">
+              </a>{" "}
+              or use the{" "}
+              <Link
+                to="/contact"
+                search={{ topic: "safety" }}
+                className="font-semibold text-gold-deep underline"
+              >
                 Contact form
               </Link>{" "}
-              (&quot;Safety concern&quot;).
+              and choose &quot;Safety concern.&quot;
             </li>
           </ul>
         </div>

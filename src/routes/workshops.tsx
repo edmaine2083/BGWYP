@@ -2,14 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
 import { PageHero } from "@/components/site/ui";
 import { Workshops } from "@/components/programs/Workshops";
+import { WORKSHOP_EVENTS } from "@/content/workshops";
 
 export const Route = createFileRoute("/workshops")({
-  head: () =>
-    seo(
+  head: () => ({
+    ...seo(
       "/workshops",
-      "Upcoming Workshops",
+      "Free Financial Literacy Workshops for Baltimore Teens",
       "Three free Saturday Money and Careers workshops for Baltimore teens ages 14 to 18.",
     ),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(WORKSHOP_EVENTS) }],
+  }),
   component: WorkshopsPage,
 });
 
@@ -17,7 +20,7 @@ function WorkshopsPage() {
   return (
     <>
       <PageHero
-        title="Upcoming Workshops"
+        title="Free Money & Careers Workshops for Baltimore Teens"
         intro="Three free Saturday workshops for Baltimore teens ages 14 to 18."
       />
       <Workshops />

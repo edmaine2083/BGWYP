@@ -5,6 +5,7 @@ export const PHOTOS = {
     alt: "A teacher speaks to students in red shirts seated around a classroom.",
     width: 738,
     height: 414,
+    widths: [369, 738],
   },
   practice: {
     src: "/photos/classroom-laptops.jpg",
@@ -17,6 +18,7 @@ export const PHOTOS = {
     alt: "A mentor and a young person high-five over worksheets.",
     width: 547,
     height: 365,
+    widths: [370, 547],
   },
   conversation: {
     src: "/photos/mentor-conversation.jpg",

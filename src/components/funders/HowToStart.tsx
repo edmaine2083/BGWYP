@@ -1,11 +1,9 @@
-import { CONTACT_EMAIL, ORG } from "@/config";
-import { Contactish, PhoneLink } from "@/components/site/Contactish";
 import { Card, H2, Section } from "@/components/site/ui";
 
 const STEPS = [
-  "Send a short introduction (organization, focus area, timeline) with the form or by email. No proposal or letter of inquiry is needed yet.",
+  "Send your organization, focus area and timeline with the form or by email. No proposal or letter of inquiry needed yet.",
   "We reply within two business days.",
-  "We schedule a call about fit, timing and structure, including fiscal-sponsorship options if your rules require a 501(c)(3) today.",
+  "We talk about fit, timing and structure, including fiscal sponsorship if you require a 501(c)(3) today.",
 ];
 
 export function HowToStart() {
@@ -27,15 +25,9 @@ export function HowToStart() {
           </li>
         ))}
       </ol>
-      <Card className="mt-8 border-2 border-gold">
-        <p className="text-lg">
-          <span className="font-semibold">For grant and partnership inquiries:</span>{" "}
-          {ORG.grantsContact} · <Contactish value={CONTACT_EMAIL} /> · <PhoneLink />
-        </p>
-        <a href="#inquiry" className="btn btn-gold mt-5">
-          Introduce yourself
-        </a>
-      </Card>
+      <a href="#inquiry" className="btn btn-gold mt-8">
+        Introduce yourself
+      </a>
     </Section>
   );
 }

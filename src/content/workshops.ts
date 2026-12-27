@@ -1,3 +1,5 @@
+import { ORG, SITE_URL } from "@/config";
+
 /** Winter workshop details. */
 export const WORKSHOP_HOST = "Govans-Boundary United Methodist Church";
 export const WORKSHOP_ADDRESS = "5210 York Road, Baltimore";
@@ -16,6 +18,7 @@ export const WORKSHOPS = [
   {
     title: "What Careers Really Pay",
     date: "Saturday, February 20, 2027",
+    day: "2027-02-20",
     short: "Feb. 20",
     text: "Compare college, the trades, and going straight to work by what each one costs and pays.",
     image: "/workshops/careers.jpg",
@@ -24,6 +27,7 @@ export const WORKSHOPS = [
   {
     title: "Budgeting and Setting Goals",
     date: "Saturday, March 6, 2027",
+    day: "2027-03-06",
     short: "March 6",
     text: "Build a simple budget, put savings first, and set a money goal.",
     image: "/workshops/budgeting.jpg",
@@ -32,11 +36,49 @@ export const WORKSHOPS = [
   {
     title: "Your First Paycheck",
     date: "Saturday, March 13, 2027",
+    day: "2027-03-13",
     short: "March 13",
     text: "Read a pay stub line by line and see why take-home pay is less than gross pay.",
     image: "/workshops/first-paycheck.jpg",
     alt: "Workshop flyer with a sample pay stub.",
   },
 ] as const;
+
+/** All three dates fall before daylight saving time starts on March 14, 2027, so Eastern is UTC-5. */
+const UTC_OFFSET = "-05:00";
+
+/** Search-engine event data. Holds only what the Workshops page itself says. */
+export const WORKSHOP_EVENTS = WORKSHOPS.map((w) => ({
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: w.title,
+  description: w.text,
+  startDate: `${w.day}T10:00:00${UTC_OFFSET}`,
+  endDate: `${w.day}T12:30:00${UTC_OFFSET}`,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: WORKSHOP_HOST,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "5210 York Road",
+      addressLocality: "Baltimore",
+      addressRegion: "MD",
+    },
+  },
+  image: `${SITE_URL}${w.image}`,
+  url: `${SITE_URL}/workshops`,
+  isAccessibleForFree: true,
+  offers: {
+    "@type": "Offer",
+    price: 0,
+    priceCurrency: "USD",
+    url: `${SITE_URL}/workshops`,
+  },
+  typicalAgeRange: "14-18",
+  maximumAttendeeCapacity: WORKSHOP_SEATS,
+  organizer: { "@type": "Organization", name: ORG.legalName, url: SITE_URL },
+}));
 
 export const WORKSHOP_OPTIONS = WORKSHOPS.map((w) => `${w.short}: ${w.title}`);

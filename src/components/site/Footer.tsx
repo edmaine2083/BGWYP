@@ -3,6 +3,7 @@ import { Facebook, Linkedin } from "lucide-react";
 import { CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL, LOGO_SRC, ORG_IDS } from "@/config";
 import { PhoneLink } from "./Contactish";
 import { MORE_LINKS } from "./Header";
+import { Picture } from "./Picture";
 
 const SOCIAL = [
   { href: FACEBOOK_URL, label: "BGWYP on Facebook", icon: Facebook },
@@ -28,7 +29,16 @@ export function Footer() {
     <footer className="band-dark border-t border-gold/30 px-5 pt-14 pb-8">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 xl:grid-cols-3">
         <div>
-          <img src={LOGO_SRC} alt="BGWYP logo" width={160} height={160} loading="lazy" className="h-40 w-40" />
+          <Picture
+            src={LOGO_SRC}
+            widths={[160, 320, 480]}
+            sizes="160px"
+            alt="BGWYP logo"
+            width={160}
+            height={160}
+            loading="lazy"
+            className="h-40 w-40"
+          />
           <p className="mt-4 font-display text-gold">Educate. Empower. Elevate. Build Legacies.</p>
           <ul className="mt-4 flex gap-3">
             {SOCIAL.map(({ href, label, icon: Icon }) => (

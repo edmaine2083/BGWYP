@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { CHAT_ENABLED, CONTACT_EMAIL, CONTACT_PHONE, LOGO_SRC } from "@/config";
 import { CRISIS_NUMBERS } from "@/lib/chat-copy";
 import { cn } from "@/lib/utils";
+import { Picture } from "./Picture";
 
 const CHAT_ERROR_REPLY = `Sorry, I am having trouble connecting right now. Please email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`;
 
@@ -209,7 +210,15 @@ export function ChatWidget() {
             <button id="chat-close-btn" type="button" onClick={close} aria-label="Close chat">
               &times;
             </button>
-            <img className="chat-header-logo" src={LOGO_SRC} alt="" width={52} height={52} />
+            <Picture
+              className="chat-header-logo"
+              src={LOGO_SRC}
+              widths={[80, 160]}
+              sizes="52px"
+              alt=""
+              width={52}
+              height={52}
+            />
           </div>
         </div>
         {age === "13-plus" ? (

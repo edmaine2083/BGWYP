@@ -2,10 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Scale, TrendingUp, ShieldCheck, Home, Sprout, Landmark } from "lucide-react";
 import { ORG, ORG_IDS, POLICY_DOCS } from "@/config";
 import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
-import { Milestones } from "@/components/funders/Results";
 import { docHref } from "@/lib/public-docs";
 import { seo } from "@/lib/seo";
-import { Card, H2, PageHero, Photo, Section, T } from "@/components/site/ui";
+import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
 
 export const Route = createFileRoute("/about")({
@@ -119,13 +118,11 @@ function About() {
           <div>
             <H2>Our story</H2>
             <div className="mt-6 space-y-4">
-              <p>Baltimore’s young people have never lacked talent, drive or people in their corner. Parents and grandparents, teachers, coaches, pastors, block captains and community organizations have been investing in this city’s youth for generations, often with too few resources and too little recognition. Building Generational Wealth Youth Program joins that work. We are not the answer; we are one more asset for a generation that has been disinvested for far too long.</p>
-              <p>The need is real. In Baltimore, about 1 in 4 children grow up in poverty, more than twice the rate across Maryland.<sup>1</sup> One in six young adults is out of school, out of work, and without education beyond high school.<sup>2</sup> And nationwide, Gen Z answers only 38% of basic personal finance questions correctly, lower than any other generation.<sup>3</sup></p>
-              <p>Ownership is uneven too. In 2022, the typical Black family nationwide held about $16 in wealth for every $100 held by the typical white family.<sup>4</sup> Here in Baltimore, the city is committing $3 billion over 15 years to bring vacant rowhouses back into use.<sup>5</sup> Our young people should be ready to own a share of that future.</p>
-              <p>We tell young people to save, to stay out of debt, and to plan for the future. But Maryland does not require a standalone personal finance course to graduate high school, and a 2026 effort to change that stalled in committee. When we expect young people to manage money they were never taught to manage, the gap isn’t theirs. It’s ours to help close.</p>
+              <p>Baltimore’s young people have never lacked talent, drive or people in their corner. Families, teachers, coaches, pastors and community groups have invested in them for generations, often with too few resources. BGWYP joins that work.</p>
+              <p>In Baltimore, about 1 in 4 children grow up in poverty, more than twice the rate across Maryland.<sup>1</sup> One in six young adults is out of school, out of work, and without education beyond high school.<sup>2</sup> Nationwide, Gen Z answers only 38% of basic personal finance questions correctly, lower than any other generation.<sup>3</sup></p>
+              <p>Maryland does not require a standalone personal finance course to graduate high school, and a 2026 effort to change that stalled in committee. When young people must manage money they were never taught to manage, the gap isn’t theirs. It’s ours to help close.</p>
               <p>Edward J. Shepard, MBA, founded BGWYP in 2026 on that belief. Over 20 years in government, entertainment and corporate business, he learned that success is built on three things: knowledge, discipline, and the right people around you. BGWYP exists to add to what Baltimore’s families and communities already give their young people, not to replace it.</p>
-              <p>BGWYP teaches young people ages 11 to 24 how money, work and ownership really function. They build real budgets, resumes and plans for their future, guided by mentors who stay with them every step of the way. We work alongside schools, families and community partners, because no single program can do this alone.</p>
-              <p>We don’t just expect more from our young people. We invest in them, together with everyone who already does.</p>
+              <p>BGWYP teaches young people ages 11 to 24 how money, work and ownership work. With mentors beside them, they build real budgets, resumes and plans.</p>
               <p className="pt-2 font-display text-gold-deep">
                 <span className="block sm:inline">Educate. Empower. Elevate.</span>{" "}
                 <span className="block sm:inline">Build Legacies.</span>
@@ -137,11 +134,7 @@ function About() {
               <sup>2</sup>{" "}
               <a href="https://aecf.org/blog/a-profile-of-youth-and-young-adults-in-baltimore" className="underline" target="_blank" rel="noopener noreferrer">Annie E. Casey Foundation, A Profile of Youth and Young Adults in Baltimore (2024).</a>{" "}
               <sup>3</sup>{" "}
-              <a href="https://gflec.org/initiatives/personal-finance-index/" className="underline" target="_blank" rel="noopener noreferrer">TIAA Institute and Global Financial Literacy Excellence Center, Personal Finance Index (2026).</a>{" "}
-              <sup>4</sup>{" "}
-              <a href="https://www.federalreserve.gov/econres/notes/feds-notes/greater-wealth-greater-uncertainty-changes-in-racial-inequality-in-the-survey-of-consumer-finances-20231018.html" className="underline" target="_blank" rel="noopener noreferrer">Aladangady, Chang and Krimmel, Federal Reserve FEDS Notes (2023).</a>{" "}
-              <sup>5</sup>{" "}
-              <a href="https://baltimorecity.gov/vacants" className="underline" target="_blank" rel="noopener noreferrer">City of Baltimore, vacant properties plan.</a>
+              <a href="https://gflec.org/initiatives/personal-finance-index/" className="underline" target="_blank" rel="noopener noreferrer">TIAA Institute and Global Financial Literacy Excellence Center, Personal Finance Index (2026).</a>
             </p>
           </div>
           <Photo src={PHOTOS.conversation.src} alt={PHOTOS.conversation.alt} width={PHOTOS.conversation.width} height={PHOTOS.conversation.height} className="rounded-xl" />
@@ -222,20 +215,15 @@ function About() {
       <FinancialTransparency />
       <Section labelledBy="where">
         <H2 id="where">Where we are</H2>
-        <Milestones />
         <ol className="mx-auto mt-8 max-w-2xl border-l-2 border-gold">
           {[
             ["Incorporated as a Maryland nonprofit", "Done", ORG.incorporated],
-            ["Board of Directors seated", "Done", "[DATE BOARD SEATED]"],
-            ["Website and bgwyp.org email live", "Done", "[DATE WEBSITE LIVE]"],
-            ["Community surveys open", "Done", "[DATE SURVEYS OPENED]"],
+            ["Board of Directors seated", "Done", ""],
+            ["Website and bgwyp.org email live", "Done", ""],
+            ["Community surveys open", "Done", ""],
             ["Federal 501(c)(3) application", "Pending", ""],
-            [
-              "Maryland charitable solicitation registration",
-              "In progress",
-              "[EXPECTED REGISTRATION DATE]",
-            ],
-            ["Partners and program sites", "In progress", "[EXPECTED SITE DATE]"],
+            ["Maryland charitable solicitation registration", "In progress", ""],
+            ["Partners and program sites", "In progress", ""],
             ["First cohort of 60 launches", "Coming", ORG.cohortLaunch],
           ].map(([label, state, note]) => (
             <li key={label} className="relative py-4 pl-8">
@@ -244,9 +232,7 @@ function About() {
               <p className="text-sm font-semibold text-gold-deep">
                 {state}
                 {note ? (
-                  <span className="font-normal text-foreground">
-                    . <T>{note}</T>
-                  </span>
+                  <span className="font-normal text-foreground">. {note}</span>
                 ) : null}
               </p>
             </li>

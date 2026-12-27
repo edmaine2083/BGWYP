@@ -1,8 +1,6 @@
 import { Check } from "lucide-react";
-import { DOWNLOADS, FUNDING, ORG_IDS } from "@/config";
+import { ORG_IDS } from "@/config";
 import { Card, H2, Section } from "@/components/site/ui";
-import { money } from "@/lib/format";
-import { docHref } from "@/lib/public-docs";
 
 const LEVELS = [
   {
@@ -10,24 +8,22 @@ const LEVELS = [
     name: "Presenting Partner",
     badge: "Only one available",
     featured: true,
-    bestFor:
-      "Best for: Banks, health systems, and major employers that want to lead BGWYP's first full year.",
+    bestFor: "Best for: Banks, health systems, and major employers.",
     choose: null as string[] | null,
     brand: [
       "“BGWYP, presented by [your company]” on all program materials for the year",
-      "Top logo placement on our website, social media, emails, and printed materials",
-      "Press release announcing your partnership",
-      "Video spotlight on our website and social media",
+      "Top logo on our website, social media, emails, and print",
+      "Press release, plus video spotlight on our website and social media",
     ],
     engage: [
-      "Your team leads money-skills sessions during the program year (screened and trained)",
-      "Welcome remarks at cohort orientation and graduation",
-      "A site visit to see the program in action",
+      "Your screened, trained team leads money-skills sessions",
+      "Remarks at orientation and graduation",
+      "A site visit",
     ],
     impact: [
       "Your name on every participant's workbook and certificate",
-      "Quarterly impact updates and a year-end impact report",
-      "Recognized as a Founding Partner",
+      "Quarterly updates and a year-end report",
+      "Founding Partner recognition",
     ],
   },
   {
@@ -35,113 +31,86 @@ const LEVELS = [
     name: "Pillar Partner",
     badge: "Three available: one per pillar",
     featured: false,
-    bestFor: "Best for: Organizations that want to own one part of the program all year.",
-    choose: [
-      "Financial Literacy: budgeting, credit, saving, investing",
-      "Career and Mentorship: college, skilled trades, careers, mentors",
-      "Summer Accelerator: eight-week summer launch",
-    ],
+    bestFor: "Best for: Organizations that want one area of focus.",
+    choose: ["Financial Literacy", "Career and Mentorship", "Summer Accelerator"],
     brand: [
       "Your name on your pillar for the year: “Financial Literacy, supported by [Your Company]”",
       "Logo on our website, social media, emails, and program materials",
       "Named in our press releases",
     ],
     engage: [
-      "Your employees lead career or money sessions in your pillar (screened and trained)",
-      "Annual partner briefing with BGWYP leadership",
-      "A site visit to see your pillar at work",
+      "Your screened, trained team leads career or money sessions",
+      "Annual briefing with our leadership",
+      "A site visit",
     ],
-    impact: [
-      "Pillar impact report: attendance, milestones, and photos",
-      "Quarterly impact updates",
-    ],
+    impact: ["Pillar report: attendance, milestones, and photos", "Quarterly updates"],
   },
   {
     amount: "$7,500",
     name: "Stage Partner",
     badge: "Four available: one per age stage",
     featured: false,
-    bestFor:
-      "Best for: Businesses that want to back one group of young people from summer through spring.",
+    bestFor: "Best for: Businesses backing one group, summer through spring.",
     choose: [
-      "Foundations (grades 6–8): first budgets and money habits",
-      "Exploration (grades 9–10): resumes and career exposure",
-      "Mastery (grades 11–12): college, FAFSA, and job plans",
-      "Transition-Age (ages 18–24): independent budgets, wages, credit",
+      "Foundations (grades 6–8)",
+      "Exploration (grades 9–10)",
+      "Mastery (grades 11–12)",
+      "Transition-Age (ages 18–24)",
     ],
     brand: [
       "Your name on your stage's materials for the year",
       "Logo on our website and social media",
     ],
-    engage: [
-      "Host a sector shadow day for your stage at your workplace (supervised)",
-      "Progress updates on your stage through the year",
-    ],
-    impact: ["Stage impact summary: what your group completed", "Year-end impact report"],
+    engage: ["Host a supervised sector shadow day at your workplace", "Progress updates all year"],
+    impact: ["Summary of what your group completed", "Year-end report"],
   },
   {
     amount: "$5,000",
     name: "Mentor Circle Partner",
-    badge: "open to any number of partners",
+    badge: "No limit",
     featured: false,
-    bestFor:
-      "Best for: Professional firms (law, accounting, real estate, finance) whose people want to mentor.",
+    bestFor: "Best for: Law, accounting, real estate, and finance firms.",
     choose: null,
-    brand: ["Your name on our mentor training materials", "Logo on our website and social media"],
-    engage: [
-      "Your employees join the BGWYP mentor corps (screened and trained)",
-      "Invitation to cohort graduation",
-    ],
-    impact: [
-      "Helps fund mentor recruitment, screening, and training for the year",
-      "Mentoring impact summary",
-    ],
+    brand: ["Your name on mentor training materials", "Logo on our website and social media"],
+    engage: ["Your screened, trained employees become mentors", "Graduation invitation"],
+    impact: ["Helps fund mentor recruitment, screening, and training", "Mentoring summary"],
   },
   {
     amount: "$2,500",
     name: "Program Supporter",
-    badge: "open to any number of partners",
+    badge: "No limit",
     featured: false,
-    bestFor: "Best for: Businesses that want to help cover the basics students need all year.",
+    bestFor: "Best for: Businesses helping cover the basics.",
     choose: null,
-    brand: [
-      "Your name on our website sponsor page and in our emails",
-      "Thank-you post on our social media",
-    ],
-    engage: [
-      "Volunteer opportunities for your team (screened and trained)",
-      "Invitation to cohort graduation",
-    ],
-    impact: ["Helps cover workbooks and materials for about 15 students", "Year-end impact report"],
+    brand: ["Your name on our sponsor page and in emails", "Social media thank-you post"],
+    engage: ["Volunteer roles for your screened, trained team", "Graduation invitation"],
+    impact: ["Helps cover workbooks and materials for about 15 students", "Year-end report"],
   },
   {
     amount: "$1,000",
     name: "Neighborhood Partner",
-    badge: "open to any number of partners",
+    badge: "No limit",
     featured: false,
     bestFor: "Best for: Local shops, restaurants, and neighborhood businesses.",
     choose: null,
     brand: [
-      "Your name on our website sponsor page",
-      "Thank-you post on our social media",
-      "“Proud Partner” window sign for your business",
+      "Your name on our sponsor page",
+      "Social media thank-you post",
+      "“Proud Partner” window sign",
     ],
-    engage: ["Invitation to cohort graduation"],
-    impact: [
-      "Helps cover meals and transportation for about 4 students",
-      "Year-end impact summary",
-    ],
+    engage: ["Graduation invitation"],
+    impact: ["Helps cover meals and transportation for about 4 students", "Year-end summary"],
   },
 ] as const;
 
 const INFO = [
   {
     title: "Multi-year partners",
-    text: "Commit for two years at any level to earn Founding Partner recognition and lock in your rate for year two.",
+    text: "Commit for two years at any level to earn Founding Partner recognition and lock in your year-two rate.",
   },
   {
     title: "Working with our students",
-    text: "Employees who mentor, lead sessions, or host shadow days first complete fingerprint, FBI, and sex-offender registry checks and orientation, which can take a few weeks. Please sign agreements well ahead of planned sessions or shadow days.",
+    text: "Employees who mentor, lead sessions, or host shadow days first complete fingerprint, FBI, and sex-offender registry checks and orientation. This can take a few weeks.",
   },
   {
     title: "What we'll report back",
@@ -152,14 +121,6 @@ const INFO = [
     text: "Personal and monthly gifts, employer matching, foundation grants, in-kind support (space, printing, catering, technology, services), and endowment gifts.",
   },
 ] as const;
-
-const OUTCOMES = [
-  `${money(FUNDING.perYouth)} covers one young person for the full program year.`,
-  "$2,500 helps cover workbooks and materials for about 15 students.",
-  "$1,000 helps cover meals and transportation for about 4 students.",
-];
-
-const levelsPdf = docHref(DOWNLOADS[0].file);
 
 function BenefitList({ items, dark }: { items: readonly string[]; dark?: boolean }) {
   return (
@@ -177,9 +138,7 @@ function BenefitList({ items, dark }: { items: readonly string[]; dark?: boolean
 function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
   const dark = level.featured;
   return (
-    <Card
-      className={dark ? "border-gold bg-ink text-ink-foreground" : "border-gold/30"}
-    >
+    <Card className={dark ? "border-gold bg-ink text-ink-foreground" : "border-gold/30"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className={`font-display text-2xl ${dark ? "text-gold" : "text-gold-deep"}`}>
@@ -205,19 +164,15 @@ function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
       ) : null}
       <div className="mt-6 grid gap-6 md:grid-cols-3">
         <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Brand visibility</h3>
+          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Visibility</h3>
           <BenefitList items={level.brand} dark={dark} />
         </div>
         <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>
-            Engagement and access
-          </h3>
+          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Engagement</h3>
           <BenefitList items={level.engage} dark={dark} />
         </div>
         <div>
-          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>
-            Impact and recognition
-          </h3>
+          <h3 className={`text-base ${dark ? "text-gold" : "text-gold-deep"}`}>Impact</h3>
           <BenefitList items={level.impact} dark={dark} />
         </div>
       </div>
@@ -230,33 +185,17 @@ export function Partnerships() {
     <Section labelledBy="partnerships">
       <H2 id="partnerships">Year-Round Program Partnerships</H2>
       <p className="mt-4 max-w-4xl text-lg">
-        A BGWYP partnership is year-round operating support for the whole program, not sponsorship of
-        a single event. It keeps the program running from summer through spring: staff and mentors,
-        curriculum and materials, meals, and transportation for our first cohort of 60 Baltimore young
-        people, ages 11 to 24. Partnerships work alongside grants, personal gifts, and our future
-        endowment to keep BGWYP steady for years to come.
+        Partnerships support the whole program year-round, not a single event. They work alongside
+        grants, personal gifts, and our future endowment.
       </p>
 
       <Card className="mt-10 border-2 border-gold">
         <p className="font-display text-2xl text-gold-deep">$6,630, Sponsor a Student.</p>
         <p className="mt-4 text-lg">
           Covers one young person for the full program year: summer and school-year sessions,
-          mentoring, materials, meals, and transportation. Our Year 1 operating budget is $397,808
-          for 60 students, about $6,630 each. Student sponsorships, partnerships, grants, personal
-          gifts, and our future endowment together fund the full cohort.
+          mentoring, materials, meals, and transportation.
         </p>
       </Card>
-
-      <div className="mt-10">
-        <p className="text-lg font-semibold">
-          Founding campaign goal for partnerships: {money(FUNDING.partnershipsGoal)}.
-        </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5">
-          {OUTCOMES.map((outcome) => (
-            <li key={outcome}>{outcome}</li>
-          ))}
-        </ul>
-      </div>
 
       <div className="mt-8 space-y-6">
         {LEVELS.map((level) => (
@@ -277,8 +216,7 @@ export function Partnerships() {
 
       <div className="mt-10 rounded-xl bg-gold px-6 py-8 text-ink">
         <p className="text-lg font-semibold">
-          Next step: email us to set up a 15-minute call, or ask us to build a custom or multi-year
-          package.
+          Email us for a 15-minute call or a custom or multi-year package.
         </p>
         <a
           href="mailto:ejshepard@bgwyp.org?subject=BGWYP%20Partnership"
@@ -289,18 +227,6 @@ export function Partnerships() {
         <p className="mt-4">
           Edward J. Shepard, Founder &amp; Executive Director · ejshepard@bgwyp.org
         </p>
-        {levelsPdf ? (
-          <p className="mt-4">
-            <a
-              href={levelsPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline"
-            >
-              Download the partnership sheet (PDF)
-            </a>
-          </p>
-        ) : null}
       </div>
 
       <div className="mt-6 space-y-3 text-sm text-muted-foreground">

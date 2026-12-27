@@ -70,14 +70,15 @@ function Tube() {
   const top = yFor(pledged);
   const marker = yFor(received);
   return (
+    // The dollar total is in the text beside this, so the bar gives only the percentage.
     <div
       ref={ref}
       role="progressbar"
-      aria-label={TOTAL_LABEL}
+      aria-label="In-kind support pledged"
       aria-valuemin={0}
-      aria-valuemax={goal}
-      aria-valuenow={Math.min(pledged, goal)}
-      aria-valuetext={TOTAL_LABEL}
+      aria-valuemax={100}
+      aria-valuenow={Math.min(percent, 100)}
+      aria-valuetext={`${percent} percent of goal`}
       className="mx-auto w-52 shrink-0"
     >
       <svg viewBox="0 0 200 368" className="block h-auto w-full" aria-hidden>

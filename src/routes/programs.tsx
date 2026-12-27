@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { ENROLLMENT_OPEN } from "@/config";
 import { seo } from "@/lib/seo";
-import { Card, H2, PageHero, Photo, Section, T } from "@/components/site/ui";
+import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { InterestForm } from "@/components/site/site-forms";
 import { CohortTargets, HowWeMeasure } from "@/components/funders/Results";
 import { SummerAccelerator } from "@/components/programs/SummerAccelerator";
@@ -36,12 +36,12 @@ const STAGES: {
     who: "Grades 6–8",
     question: "How does money work, and where do I fit?",
     summary:
-      "Young people build healthy money habits early and discover the people and places in their own neighborhood that can help them grow.",
+      "Young people build healthy money habits early. They also find the people and places in their own neighborhood that can help them grow.",
     learn: [
       "Needs vs. wants, and how to make a simple spending plan",
       "Saving for a goal and why starting early matters",
       "How banks work and how to keep money safe",
-      "How everyday businesses in their community make money",
+      "How the businesses in their community make money",
     ],
     build: [
       "A budget starter",
@@ -58,17 +58,17 @@ const STAGES: {
     who: "Grades 9–10",
     question: "What could my future look like, and what will it pay?",
     summary:
-      "Teens explore careers, meet professionals, and learn how a paycheck really works before their first job.",
+      "Teens explore careers and meet professionals. They learn how a paycheck really works before their first job.",
     learn: [
-      "Career pathways, and the education and income each one leads to",
+      "Career paths, and the schooling and pay that go with each one",
       "Reading a paystub: taxes, deductions, and take-home pay",
       "How credit works and how to protect it",
-      "Professional skills: introductions, interviews, and networking",
+      "Work skills: how to introduce yourself, interview, and network",
     ],
     build: [
       "A first resume",
       "A mentor connection",
-      "A side-by-side comparison of career pathways",
+      "A side-by-side look at career paths",
       "A clear understanding of their paystub",
     ],
     readyLabel: "Ready for next:",
@@ -81,18 +81,18 @@ const STAGES: {
     who: "Grades 11–12",
     question: "What’s my plan after high school, and is it worth the cost?",
     summary:
-      "Juniors and seniors turn exploration into a real plan and compare college, careers, and training by what each will truly cost and return.",
+      "Juniors and seniors turn what they explored into a real plan. They compare college, careers, and training by what each will truly cost and pay back.",
     also: "Also covered: how credit works and what it takes to buy a first home.",
     learn: [
-      "Comparing college, trade, and career options by cost and long-term return",
-      "Scholarships, financial aid, and avoiding unnecessary debt",
-      "Understanding job offers, benefits, and negotiating pay",
+      "Comparing college, trades, and careers by what they cost and pay back over time",
+      "Scholarships, financial aid, and staying out of debt they don’t need",
+      "Reading job offers and benefits, and asking for better pay",
       "Investing basics and the power of compound growth",
     ],
     build: [
       "A scholarship or job application packet",
-      "A benefits analysis of a real job offer",
-      "A return-on-investment comparison of their postsecondary options",
+      "A close look at the benefits in a real job offer",
+      "A side-by-side look at what each path after high school costs and pays back",
       "A 5- or 10-year personal roadmap",
     ],
     readyLabel: "Ready for next:",
@@ -105,18 +105,18 @@ const STAGES: {
     who: "Ages 18–24",
     question: "How do I stand on my own and help others rise?",
     summary:
-      "Young adults put their plans into action as they move toward independence, with support that doesn’t end at graduation.",
+      "Young adults put their plans into action as they move toward living on their own. Our support doesn’t end at graduation.",
     also: "Also covered: building credit, saving for a down payment, and getting ready to buy a home.",
     learn: [
-      "Living independently: rent, bills, and emergency savings",
+      "Living on their own: rent, bills, and emergency savings",
       "Building and repairing credit",
       "Growing income through raises, promotions, or a business",
-      "Owning assets: homeownership, business ownership, and building wealth",
+      "Owning assets: a home, a business, and other ways to build wealth",
     ],
     build: [
-      "An independent living budget",
+      "A budget for living on their own",
       "30-, 60-, and 90-day check-ins with their mentor on goals and progress",
-      "Leadership experience as a near-peer mentor to younger participants",
+      "Practice as a leader, by mentoring younger participants",
     ],
     readyLabel: "The goal:",
     ready: "Financial independence, and a legacy to pass on.",
@@ -137,25 +137,25 @@ const PROGRAM_LABELS = {
 const COMPARE = [
   [
     "Role in the pathway",
-    "Launch: the immersive start of the journey",
-    "Continue: the year-long momentum that follows",
+    "Launch: the hands-on start of the journey",
+    "Continue: steady progress all year",
   ],
   [
     "When",
     "Phase 1 · Begins June 2027",
     "Phase 2 · September through May, beginning September 2027",
   ],
-  ["Pace", "Intensive and immersive", "Steady and ongoing"],
+  ["Pace", "Fast and focused", "Steady and ongoing"],
   ["Time", `${summerAccelerator.schedule} (32 days, 192 hours)`, "3 touchpoints a month"],
   [
     "What happens",
-    "Each participant's stage curriculum, week by week, ending in a Showcase",
-    "Saturday workshops, hands-on labs and exposure visits, and monthly virtual check-ins with mentors",
+    "Lessons for each participant's stage, week by week, ending in a Showcase",
+    "Saturday workshops, hands-on labs and exposure visits, and a virtual check-in with mentors each month",
   ],
   [
     "What it builds",
     "Skills, confidence, and a personal plan",
-    "Practice, deeper skills, and lasting relationships with mentors and peers",
+    "Practice, deeper skills, and lasting ties with mentors and peers",
   ],
 ] as const;
 
@@ -173,7 +173,7 @@ const SCHOOL_YEAR = [
   {
     icon: Video,
     title: "Monthly Virtual Check-In",
-    text: "A short online checkpoint with mentors to track goals and keep momentum.",
+    text: "A short online check-in with mentors to track goals and keep going.",
   },
 ];
 
@@ -198,7 +198,7 @@ export const Route = createFileRoute("/programs")({
   head: () =>
     seo(
       "/programs",
-      "Programs",
+      "Youth Money & Career Programs in Baltimore, Ages 11–24",
       "One connected pathway for Baltimore youth ages 11 to 24: an eight-week Summer Accelerator launch, followed by year-long School-Year Program sessions, across four age-matched stages.",
     ),
   component: Programs,
@@ -236,7 +236,7 @@ function Programs() {
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">Location</dt>
             <dd className="mt-2">
-              Our first cohort launches June 2027 in Baltimore. Site details are shared with
+              Our first cohort launches June 2027 in Baltimore. We share site details with
               registered families.
             </dd>
           </div>
@@ -247,7 +247,8 @@ function Programs() {
           <div className="rounded-xl border bg-card p-6 shadow-card">
             <dt className="font-display text-gold-deep">How spots are filled</dt>
             <dd className="mt-2">
-              <T>Space is limited to 60 and based on funded capacity. [SELECTION PROCESS]</T>
+              Space is limited to 60 and depends on funding. We will share how seats are filled
+              before enrollment opens.
             </dd>
           </div>
         </dl>
@@ -369,10 +370,10 @@ function Programs() {
       <Section tone="paper" labelledBy="two-ways">
         <H2 id="two-ways">One connected path. Two phases.</H2>
         <p className="mt-4 max-w-3xl text-lg">
-          Every young person’s journey includes both phases. It begins with the eight-week Summer
-          Accelerator, an immersive launchpad where they build skills fast and set a plan. It
-          continues through the School-Year Program, with three touchpoints a month from September
-          through May, so their growth doesn’t stop when summer ends.
+          Every young person’s journey has both phases. It starts with the eight-week Summer
+          Accelerator, where they build skills fast and set a plan. Next comes the School-Year
+          Program, with three touchpoints a month from September through May. That way their growth
+          doesn’t stop when summer ends.
         </p>
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center" role="list">
           <div role="listitem" className="flex items-center gap-4">
@@ -504,9 +505,9 @@ function Programs() {
               The journey continues, all year long.
             </p>
             <p className="mt-4 text-lg">
-              After the Summer Accelerator, the journey continues. From September through May, young
-              people put their plans into practice, deepen their skills, and stay connected to
-              mentors and peers with three touchpoints every month.
+              After the Summer Accelerator, the journey goes on. From September through May, young
+              people put their plans to work and build on their skills. Three touchpoints every
+              month keep them close to mentors and peers.
             </p>
           </div>
         </div>
@@ -560,8 +561,8 @@ function Programs() {
               Level-Up Mentors
             </h2>
             <p className="mt-2">
-              Older youth and alumni can earn Level-Up Mentor Certification and mentor younger
-              participants, always with an adult present.
+              Older youth and alumni can earn Level-Up Mentor Certification. Then they can mentor
+              younger participants, always with an adult present.
             </p>
           </div>
         </Card>
@@ -578,10 +579,10 @@ function Programs() {
           <div>
             <H2 id="enroll">{ENROLLMENT_OPEN ? "Enrollment is open" : "Join the interest list"}</H2>
             <p className="mt-4 text-lg">
-              Space is limited to 60 and based on funded capacity. BGWYP is one connected journey:
-              the Summer Accelerator launches it, and the School-Year Program carries it forward.
-              Join the interest list and we’ll share dates, times, and attendance expectations for
-              both phases before enrollment opens.
+              Space is limited to 60 and depends on funding. BGWYP is one connected journey. The
+              Summer Accelerator starts it, and the School-Year Program carries it forward. Join the
+              interest list. Before enrollment opens, we’ll share dates, times, and what we expect
+              for attendance in both phases.
             </p>
           </div>
           <div>
