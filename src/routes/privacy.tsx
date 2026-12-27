@@ -50,7 +50,7 @@ function Privacy() {
       <Section>
         <div className="mx-auto max-w-3xl space-y-6">
           <p className="text-sm text-muted-foreground">
-            Effective date: October 21, 2026. Last updated: December 26, 2026.
+            Effective date: October 21, 2026. Last updated: December 27, 2026.
           </p>
           <p>
             Building Generational Wealth Youth Program, Inc. (“BGWYP,” “we,” “us”) is a Maryland
@@ -71,14 +71,18 @@ function Privacy() {
             </li>
             <li>
               <span className="font-semibold">Interest list:</span> parent or guardian name, email,
-              optional phone, ZIP code, the young person’s age range, and how you heard about us. We
-              do not ask for the young person’s name or other personal details. Young adults ages 18
-              to 24 may sign up for themselves.
+              optional phone, ZIP code, the young person’s age range, which program phases they can
+              join, and how you heard about us. We do not ask for the young person’s name or other
+              personal details. Young adults ages 18 to 24 may sign up for themselves.
             </li>
             <li>
               <span className="font-semibold">Get updates form:</span> email and which option
               describes you: parent or guardian, young adult 18 or older, or school or community
               group. We use this to send program updates.
+            </li>
+            <li>
+              <span className="font-semibold">Giving-notification form:</span> email and whether you
+              are interested in sponsoring.
             </li>
             <li>
               <span className="font-semibold">Volunteer application:</span> name, email, optional
@@ -111,9 +115,11 @@ function Privacy() {
             The Site includes a chat assistant that answers questions using the information
             published on bgwyp.org. A message you type is sent to our server so a reply can be
             generated. Your messages are sent to Anthropic, PBC, which provides the AI model, to
-            generate the reply. BGWYP does not save chat transcripts in its database. Do not enter
-            sensitive personal information, including a young person’s name, health details, or a
-            safety report. Use the Contact form for a safety concern.
+            generate the reply. Anthropic deletes these messages within 30 days, unless it needs to
+            keep them longer to enforce its usage rules or follow the law. Messages flagged for
+            breaking those rules may be kept for up to 2 years. BGWYP does not save chat transcripts
+            in its database. Do not enter sensitive personal information, including a young person’s
+            name, health details, or a safety report. Use the Contact form for a safety concern.
           </p>
 
           {/* TODO(BGWYP): legal review */}
