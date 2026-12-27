@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/config";
-import { PhoneLink } from "@/components/site/Contactish";
+import { MailingAddress, PhoneLink } from "@/components/site/Contactish";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 
@@ -128,7 +128,7 @@ function Terms() {
           <p>
             Building Generational Wealth Youth Program, Inc.
             <br />
-            Baltimore, Maryland
+            <MailingAddress />
             <br />
             Email:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className={link}>

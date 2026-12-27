@@ -1,4 +1,4 @@
-import { CONTACT_PHONE, CONTACT_PHONE_HREF, isPlaceholder } from "@/config";
+import { CONTACT_PHONE, CONTACT_PHONE_HREF, MAILING_ADDRESS, isPlaceholder } from "@/config";
 import { cn } from "@/lib/utils";
 import { T } from "./ui";
 
@@ -8,6 +8,17 @@ export function Contactish({ value }: { value: string; kind?: "mail" }) {
     <a className="font-semibold text-gold-deep underline" href={`mailto:${value}`}>
       {value}
     </a>
+  );
+}
+
+/** The mailing address on two lines. */
+export function MailingAddress() {
+  return (
+    <>
+      {MAILING_ADDRESS.street}
+      <br />
+      {MAILING_ADDRESS.city}, {MAILING_ADDRESS.state} {MAILING_ADDRESS.zip}
+    </>
   );
 }
 

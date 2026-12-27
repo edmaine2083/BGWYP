@@ -1,11 +1,14 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ComponentType, ReactNode } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { Footer } from "@/components/site/Footer";
 import { WORKSHOP_EVENTS } from "@/content/workshops";
 import { Route as Root } from "@/routes/__root";
 import { Route as About } from "@/routes/about";
 import { Route as Contact } from "@/routes/contact";
 import { Route as Partner } from "@/routes/partner";
+import { Route as Privacy } from "@/routes/privacy";
+import { Route as Terms } from "@/routes/terms";
 import { Route as Workshops } from "@/routes/workshops";
 
 vi.mock("@tanstack/react-router", async (original) => ({
@@ -104,6 +107,28 @@ it("has no line under the Workshops heading", () => {
 });
 
 describe("mailing address", () => {
+  it.each([
+    ["footer", () => render(<Footer />).container.querySelector("address")!],
+    ["Privacy", () => show(Privacy)],
+    ["Terms", () => show(Terms)],
+  ])("is on two lines in the %s contact block", (_name, block) => {
+    const { innerHTML } = block();
+    expect(innerHTML).toContain("306 W Redwood St, #4192<br>Baltimore, MD 21201");
+    expect(innerHTML).not.toContain("Baltimore, Maryland");
+  });
+
+  it("has its own row in the For Funders box", () => {
+    show(Partner);
+    const box = screen.getByRole("region", { name: "For Funders" });
+    expect(within(box).getByText("Mailing address").nextElementSibling).toHaveTextContent(
+      /^306 W Redwood St, #4192, Baltimore, MD 21201$/,
+    );
+  });
+
+  it("sits apart from the Based in Baltimore line on Contact", () => {
+    expect(show(Contact)).toHaveTextContent("Based in Baltimore, Maryland");
+  });
+
   it("is on Contact and in the organization data, apart from the workshop location", () => {
     expect(show(Contact)).toHaveTextContent(
       "Mailing address: 306 W Redwood St, #4192, Baltimore, MD 21201",

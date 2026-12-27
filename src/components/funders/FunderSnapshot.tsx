@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, FUNDING, ORG } from "@/config";
+import { CONTACT_EMAIL, FUNDING, MAILING_ADDRESS_LINE, ORG } from "@/config";
 import { money } from "@/lib/format";
 import { Contactish, PhoneLink } from "@/components/site/Contactish";
 import { H2, Section, T } from "@/components/site/ui";
@@ -43,6 +43,7 @@ const ROWS: { label: string; value: ReactNode; wide?: boolean }[] = [
     ),
     wide: true,
   },
+  { label: "Mailing address", value: MAILING_ADDRESS_LINE, wide: true },
 ];
 
 export function FunderSnapshot() {

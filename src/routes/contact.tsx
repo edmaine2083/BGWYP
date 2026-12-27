@@ -29,7 +29,7 @@ function Contact() {
           <div>
             <Photo src={PHOTOS.contact.src} alt={PHOTOS.contact.alt} width={PHOTOS.contact.width} height={PHOTOS.contact.height} className="mb-6 rounded-xl" />
             <address className="space-y-5 not-italic">
-            <p className="flex items-center gap-4"><span className="icon-ring"><MapPin aria-hidden /></span>Baltimore, Maryland</p>
+            <p className="flex items-center gap-4"><span className="icon-ring"><MapPin aria-hidden /></span>Based in Baltimore, Maryland</p>
             <p className="flex items-center gap-4"><span className="icon-ring shrink-0"><Mailbox aria-hidden /></span><span>Mailing address: {MAILING_ADDRESS_LINE}</span></p>
             <p className="flex items-center gap-4"><span className="icon-ring"><Mail aria-hidden /></span><a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-deep underline">{CONTACT_EMAIL}</a></p>
               <p className="flex items-center gap-4">

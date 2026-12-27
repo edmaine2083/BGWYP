@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin } from "lucide-react";
 import { CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL, LOGO_SRC, ORG_IDS } from "@/config";
-import { PhoneLink } from "./Contactish";
+import { MailingAddress, PhoneLink } from "./Contactish";
 import { MORE_LINKS } from "./Header";
 import { Picture } from "./Picture";
 
@@ -83,7 +83,9 @@ export function Footer() {
           <p>
             <PhoneLink className="hover:text-gold-light" />
           </p>
-          <p>Baltimore, Maryland</p>
+          <p>
+            <MailingAddress />
+          </p>
         </address>
       </div>
       <div className="gold-rule mx-auto my-8 max-w-6xl" />
