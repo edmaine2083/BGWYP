@@ -24,6 +24,7 @@ import {
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { SHARE_IMAGE_URL } from "@/lib/seo";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -94,9 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#000000" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Building Generational Wealth Youth Program" },
-      { property: "og:image", content: "/bgwyp-logo.jpg" },
+      { property: "og:image", content: SHARE_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/bgwyp-logo.jpg" },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

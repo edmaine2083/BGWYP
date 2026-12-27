@@ -8,7 +8,7 @@ import { PHOTOS } from "@/content/photos";
 import { routeTree } from "@/routeTree.gen";
 
 type Head = {
-  meta?: { property?: string; content?: string }[];
+  meta?: { property?: string; name?: string; content?: string }[];
   links?: { rel: string; href: string }[];
 };
 type PageRoute = { options: { path?: string; component?: unknown; head?: () => Head } };
@@ -40,6 +40,29 @@ describe("canonical links", () => {
       expect(head?.meta?.find((tag) => tag.property === "og:url")?.content).toBe(url);
     },
   );
+});
+
+describe("share images", () => {
+  const root = routeTree as unknown as PageRoute;
+  const routes: [string, PageRoute][] = [
+    ["site-wide defaults", root],
+    ...pages.map((route): [string, PageRoute] => [route.options.path ?? "", route]),
+  ];
+
+  it.each(routes)("gives %s the full logo address", (_name, route) => {
+    const images = (route.options.head?.().meta ?? [])
+      .map((tag) => [tag.property ?? tag.name ?? "", tag.content] as const)
+      .filter(([key]) => /^(og|twitter):image/.test(key));
+    expect(images).toEqual([
+      ["og:image", "https://www.bgwyp.org/bgwyp-logo.jpg"],
+      ["twitter:image", "https://www.bgwyp.org/bgwyp-logo.jpg"],
+    ]);
+  });
+
+  it("points to a JPG that exists", () => {
+    const file = readFileSync(path.resolve("public/bgwyp-logo.jpg"));
+    expect([...file.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+  });
 });
 
 describe("gold text on light backgrounds", () => {
