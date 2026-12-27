@@ -16,7 +16,6 @@ const PATHS = [
   "/contact",
   "/privacy",
   "/terms",
-  "/thank-you",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

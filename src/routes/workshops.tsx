@@ -19,10 +19,7 @@ export const Route = createFileRoute("/workshops")({
 function WorkshopsPage() {
   return (
     <>
-      <PageHero
-        title="Free Money & Careers Workshops for Baltimore Teens"
-        intro="Three free Saturday workshops for Baltimore teens ages 14 to 18."
-      />
+      <PageHero title="Free Money & Careers Workshops for Baltimore Teens" />
       <Workshops />
     </>
   );

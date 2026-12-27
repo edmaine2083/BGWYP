@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Scale, TrendingUp, ShieldCheck, Home, Sprout, Landmark } from "lucide-react";
+import { ChevronDown, Scale, TrendingUp, ShieldCheck, Home, Sprout, Landmark } from "lucide-react";
 import { ORG, ORG_IDS, POLICY_DOCS } from "@/config";
 import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
 import { docHref } from "@/lib/public-docs";
@@ -24,7 +24,7 @@ const VALUES = [
   { i: Home, t: "Community reinvestment" },
   { i: Sprout, t: "Generational vision" },
 ];
-const PEOPLE: { name: string; role: string; bio: string | string[]; photo?: string; focus?: string; frame?: { transform: string; transformOrigin: string } }[] = [
+const PEOPLE: { name: string; role: string; bio: [preview: string, ...rest: string[]]; photo?: string; focus?: string; frame?: { transform: string; transformOrigin: string } }[] = [
   {
     name: "Edward J. Shepard, MBA",
     role: "Founder & Executive Director",
@@ -150,8 +150,8 @@ function About() {
       </Section>
       <Section labelledBy="leaders">
         <H2 id="leaders">Our leadership</H2>
-        <ul className="mt-8 grid gap-6 lg:grid-cols-2">
-          {PEOPLE.map(({ name, role, bio, photo, focus, frame }) => (
+        <ul className="mt-8 grid gap-6 has-[details[open]]:items-start lg:grid-cols-2">
+          {PEOPLE.map(({ name, role, bio: [preview, ...rest], photo, focus, frame }) => (
             <li key={name}>
               <Card className="h-full">
                 <div className="flex items-center gap-4">
@@ -167,11 +167,18 @@ function About() {
                     <p className="text-muted-foreground">{role}</p>
                   </div>
                 </div>
-                <div className="mt-4 space-y-4">
-                  {(Array.isArray(bio) ? bio : [bio]).map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+                <p className="mt-4">{preview}</p>
+                <details className="group mt-4">
+                  <summary className="btn btn-outline-deep cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    Read full bio<span className="sr-only">: {name}</span>
+                    <ChevronDown aria-hidden className="transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="mt-4 space-y-4">
+                    {rest.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
               </Card>
             </li>
           ))}

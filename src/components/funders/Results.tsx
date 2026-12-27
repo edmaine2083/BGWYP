@@ -17,7 +17,7 @@ function Bullets({ items }: { items: readonly string[] }) {
 const WORKSHOP_TARGETS = [
   "25 youth register for the series.",
   "18 attend all three.",
-  "Each leaves with a budget, a resume draft and a business idea on paper.",
+  "Each leaves with a simple budget, a money goal, and a clear comparison of career paths.",
 ];
 
 export function WorkshopTargets() {

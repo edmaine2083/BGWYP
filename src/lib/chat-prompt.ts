@@ -5,6 +5,7 @@ import {
   ENROLLMENT_OPEN,
   FUNDING,
   IN_KIND,
+  MAILING_ADDRESS_LINE,
   ORG,
 } from "@/config";
 import { summerAccelerator, summerStages } from "@/content/summerAccelerator";
@@ -50,7 +51,7 @@ const FACTS = `Site facts
 - Tax status: when asked, use this sentence exactly: ${ORG.legalName} is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Contributions are not currently tax-deductible. EIN: ${ORG.ein}.
 - Surveys for students, parents, businesses and the community are on [Surveys](/surveys). Students under 13 need a parent's or guardian's permission first.
 - Other pages: [About](/about) for the mission, story, board and finances, [Why It Matters](/why-it-matters) for the research, [News](/news), [FAQ](/faq) and [Privacy](/privacy).
-- Contact: ${CONTACT_EMAIL}, ${CONTACT_PHONE} or the form on [Contact](/contact). To raise a concern with BGWYP, choose "Safety concern" on that form. BGWYP does not publish a mailing address or any other phone number.`;
+- Contact: ${CONTACT_EMAIL}, ${CONTACT_PHONE} or the form on [Contact](/contact). To raise a concern with BGWYP, choose "Safety concern" on that form. Mailing address: ${MAILING_ADDRESS_LINE}. BGWYP does not publish any other phone number.`;
 
 export function systemPrompt(now = new Date()) {
   const today = now.toLocaleDateString("en-US", {

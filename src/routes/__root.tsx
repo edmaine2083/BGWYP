@@ -18,6 +18,7 @@ import {
   FACEBOOK_URL,
   LINKEDIN_URL,
   LOGO_SRC,
+  MAILING_ADDRESS,
   ORG,
   SITE_URL,
 } from "@/config";
@@ -35,6 +36,14 @@ const organizationJsonLd = {
   logo: `${SITE_URL}${LOGO_SRC}`,
   email: CONTACT_EMAIL,
   telephone: `+1-${CONTACT_PHONE}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: MAILING_ADDRESS.street,
+    addressLocality: MAILING_ADDRESS.city,
+    addressRegion: MAILING_ADDRESS.state,
+    postalCode: MAILING_ADDRESS.zip,
+    addressCountry: "US",
+  },
   foundingDate: ORG.incorporatedISO,
   sameAs: [FACEBOOK_URL, LINKEDIN_URL],
 };
