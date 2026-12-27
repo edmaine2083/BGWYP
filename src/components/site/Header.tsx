@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LOGO_SRC } from "@/config";
+import { Picture } from "./Picture";
 
 export const NAV = [
   { to: "/about", label: "About" },
@@ -80,8 +81,10 @@ export function Header() {
       </a>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <img
+          <Picture
             src={LOGO_SRC}
+            widths={[80, 160, 240]}
+            sizes="80px"
             alt="BGWYP logo: gold tree and open book above youth silhouettes, Building Generational Wealth Youth Program"
             width={80}
             height={80}

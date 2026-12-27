@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { isPlaceholder } from "@/config";
+import { Picture } from "./Picture";
 
 /** Renders text; any [bracketed] fragment becomes a visible gold-outlined placeholder. */
 export function T({ children }: { children: string }) {
@@ -102,23 +103,30 @@ export function Photo({
   width,
   height,
   className,
+  widths,
+  sizes = "100vw",
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
   className?: string;
+  /** Set both when the photo has AVIF copies. See `Picture`. */
+  widths?: readonly number[];
+  sizes?: string;
 }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      loading="lazy"
-      decoding="async"
-      className={cn("mx-auto block h-auto max-w-full", className)}
-    />
+  const img = {
+    alt,
+    width,
+    height,
+    loading: "lazy",
+    decoding: "async",
+    className: cn("mx-auto block h-auto max-w-full", className),
+  } as const;
+  return widths ? (
+    <Picture {...img} src={src} widths={widths} sizes={sizes} />
+  ) : (
+    <img {...img} src={src} />
   );
 }
 

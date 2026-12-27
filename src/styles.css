@@ -50,7 +50,7 @@
   --radius: 0.75rem;
   --gold: #E3AC3D;
   --gold-light: #F4C958;
-  --gold-deep: oklch(0.56 0.12 82);
+  --gold-deep: oklch(0.53 0.12 82); /* 4.5:1 or better on white, paper and the gold tints */
   --ink: oklch(0 0 0);
   --ink-foreground: oklch(1 0 0);
   --ink-muted: oklch(0.82 0.01 85);

@@ -102,6 +102,8 @@ function Home() {
             alt="Money and Careers: free Saturday workshops for Baltimore teens."
             width={1200}
             height={600}
+            widths={[560, 800, 1200]}
+            sizes="(min-width: 1192px) 560px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
             className="rounded-xl"
           />
           <div>
@@ -168,7 +170,10 @@ function Home() {
           {STATEMENTS.map(({ icon: Icon, t, d, photo }) => (
             <Reveal key={t}>
               <Card className="h-full overflow-hidden p-0 text-center">
-                <Photo src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />
+                <Photo
+                  {...photo}
+                  sizes="(min-width: 1192px) 366px, (min-width: 768px) calc((100vw - 94px) / 3), calc(100vw - 42px)"
+                />
                 <div className="p-6">
                   <span className="icon-ring">
                     <Icon aria-hidden />
