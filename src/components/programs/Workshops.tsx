@@ -29,12 +29,12 @@ export function Workshops() {
     <Section id="workshops" tone="paper" labelledBy="workshops-h">
       <H2 id="workshops-h">Money &amp; Careers Workshops</H2>
       <p className="mt-4 max-w-3xl text-lg">
-        Three free Saturday workshops for Baltimore teens ages {WORKSHOP_AGES}. Come to one or all
-        three. They are separate from the Summer Accelerator and School-Year Program.
+        These workshops are free for Baltimore teens ages {WORKSHOP_AGES}. Come to one or all three.
+        They are separate from the Summer Accelerator and School-Year Program.
       </p>
       <p className="mt-4 max-w-3xl text-lg">
-        Saturday workshops, {WORKSHOP_DATES}, {WORKSHOP_TIME}, at <WorkshopLocationLink />.{" "}
-        {WORKSHOP_SEATS} seats each.
+        We meet on three Saturdays: {WORKSHOP_DATES}. Each workshop runs from {WORKSHOP_TIME} and
+        has {WORKSHOP_SEATS} seats. We meet at <WorkshopLocationLink />.
       </p>
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {WORKSHOPS.map((w) => (

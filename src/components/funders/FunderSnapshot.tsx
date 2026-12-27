@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL, FUNDING, ORG } from "@/config";
 import { money } from "@/lib/format";
 import { Contactish, PhoneLink } from "@/components/site/Contactish";
-import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { H2, Section, T } from "@/components/site/ui";
 import { Downloads } from "./DocLinks";
 
@@ -36,12 +35,6 @@ const ROWS: { label: string; value: ReactNode; wide?: boolean }[] = [
     wide: true,
   },
   {
-    label: "Governance",
-    value:
-      "Board of directors with finance, grants, governance, education, and risk and safeguarding committees",
-    wide: true,
-  },
-  {
     label: "Contact",
     value: (
       <>
@@ -67,9 +60,6 @@ export function FunderSnapshot() {
         ))}
       </dl>
       <Downloads />
-      <div className="mt-8">
-        <InKindThermometer variant="compact" />
-      </div>
     </Section>
   );
 }

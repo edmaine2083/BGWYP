@@ -30,12 +30,9 @@ export const ORG = {
   ages: "11–24",
   cohortSize: 60,
   cohortLaunch: "June 2027",
-  grantsContact: "Edward J. Shepard, Founder & Executive Director",
 } as const;
 
 export const ORG_IDS = `EIN: ${ORG.ein} · SAM.gov UEI: ${ORG.uei}`;
-
-const PARTNERSHIPS_TARGET = 87522;
 
 /** Year 1 money, in dollars. Totals and percentages are worked out from these lines. */
 export const FUNDING = {
@@ -55,12 +52,11 @@ export const FUNDING = {
   /** Targets, not commitments. */
   plan: [
     { name: "Foundation and corporate grants", target: 175043 },
-    { name: "Program partnerships", target: PARTNERSHIPS_TARGET },
+    { name: "Program partnerships", target: 87522 },
     { name: "Individual and board gifts", target: 65641 },
     { name: "Events", target: 65641 },
     { name: "Government", target: 43761 },
   ],
-  partnershipsGoal: PARTNERSHIPS_TARGET,
 } as const;
 
 /** In-kind support. Update from the In-Kind Support Tracker (Summary tab) at least monthly. Values are estimates. */

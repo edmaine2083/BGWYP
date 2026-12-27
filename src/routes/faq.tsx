@@ -43,11 +43,11 @@ const GROUPS: Group[] = [
       },
       {
         q: "When and where?",
-        text: "Our first cohort launches June 2027 in Baltimore. Site details and exact dates are shared with registered families. People on the interest list will hear first when enrollment opens.",
+        text: "Our first cohort launches June 2027 in Baltimore. We share site details and exact dates with registered families. People on the interest list will hear first when enrollment opens.",
         answer: (
           <>
-            Our first cohort launches June 2027 in Baltimore. Site details and exact dates are
-            shared with registered families. People on the{" "}
+            Our first cohort launches June 2027 in Baltimore. We share site details and exact dates
+            with registered families. People on the{" "}
             <Link to="/programs" hash="enroll" className={linkCls}>
               interest list
             </Link>{" "}
@@ -62,13 +62,13 @@ const GROUPS: Group[] = [
       },
       {
         q: "What do young people learn?",
-        text: "Young people enter one of four stages by grade or age: Foundations (grades 6–8), Exploration (grades 9–10), Mastery (grades 11–12), and Transition-Age (ages 18–24). Each stage covers how money, work, and ownership work, and young people leave with a real budget, resume, plan, or other piece of work. See the Programs page for the full list.",
+        text: "There are four stages, based on grade or age: Foundations (grades 6–8), Exploration (grades 9–10), Mastery (grades 11–12), and Transition-Age (ages 18–24). Each stage covers how money, work, and ownership work. Young people leave with something real, like a budget, a resume, or a plan. See the Programs page for the full list.",
         answer: (
           <>
-            Young people enter one of four stages by grade or age: Foundations (grades 6–8),
-            Exploration (grades 9–10), Mastery (grades 11–12), and Transition-Age (ages 18–24). Each
-            stage covers how money, work, and ownership work, and young people leave with a real
-            budget, resume, plan, or other piece of work. See the{" "}
+            There are four stages, based on grade or age: Foundations (grades 6–8), Exploration
+            (grades 9–10), Mastery (grades 11–12), and Transition-Age (ages 18–24). Each stage
+            covers how money, work, and ownership work. Young people leave with something real, like
+            a budget, a resume, or a plan. See the{" "}
             <Link to="/programs" className={linkCls}>
               Programs
             </Link>{" "}
@@ -78,18 +78,18 @@ const GROUPS: Group[] = [
       },
       {
         q: "How many seats are in the first cohort?",
-        text: "The first cohort has 60 seats. Space is based on funded capacity. How spots are filled has not been announced.",
+        text: "The first cohort has 60 seats. Space depends on funding. We will share how seats are filled before enrollment opens.",
         answer:
-          "The first cohort has 60 seats. Space is based on funded capacity. How spots are filled has not been announced.",
+          "The first cohort has 60 seats. Space depends on funding. We will share how seats are filled before enrollment opens.",
       },
       {
         q: "How do you keep young people safe?",
-        text: "Every adult is screened (fingerprint, FBI, and sex-offender registry checks) and trained before any contact, and no adult is ever alone with a young person, in person or online. See our Safety page for the full policy.",
+        text: "We screen and train every adult before any contact with a young person. Screening means fingerprint, FBI, and sex-offender registry checks. No adult is ever alone with a young person, in person or online. See our Safety page for the full policy.",
         answer: (
           <>
-            Every adult is screened (fingerprint, FBI, and sex-offender registry checks) and trained
-            before any contact, and no adult is ever alone with a young person, in person or online.
-            See our{" "}
+            We screen and train every adult before any contact with a young person. Screening means
+            fingerprint, FBI, and sex-offender registry checks. No adult is ever alone with a young
+            person, in person or online. See our{" "}
             <Link to="/safety" className={linkCls}>
               Safety
             </Link>{" "}
@@ -100,12 +100,11 @@ const GROUPS: Group[] = [
       {
         q: "How do families join the interest list?",
         text: ENROLLMENT_OPEN
-          ? "Enrollment is open. Space is limited to 60 and based on funded capacity. Add your name on the Programs page. We email you when enrollment details are announced."
+          ? "Enrollment is open. Space is limited to 60 and depends on funding. Add your name on the Programs page. We email you when enrollment details are announced."
           : "Enrollment is not open. Add your name on the Programs page. We email you when enrollment details are announced.",
         answer: ENROLLMENT_OPEN ? (
           <>
-            Enrollment is open. Space is limited to 60 and based on funded capacity. Add your name
-            on the{" "}
+            Enrollment is open. Space is limited to 60 and depends on funding. Add your name on the{" "}
             <Link to="/programs" hash="enroll" className={linkCls}>
               Programs
             </Link>{" "}
@@ -123,9 +122,9 @@ const GROUPS: Group[] = [
       },
       {
         q: "Will sessions be virtual or in person?",
-        text: "The program runs at a site in Baltimore, and site details are shared with registered families. The School-Year Program also includes a monthly virtual check-in.",
+        text: "The program runs at a site in Baltimore. We share site details with registered families. The School-Year Program also has a virtual check-in each month.",
         answer:
-          "The program runs at a site in Baltimore, and site details are shared with registered families. The School-Year Program also includes a monthly virtual check-in.",
+          "The program runs at a site in Baltimore. We share site details with registered families. The School-Year Program also has a virtual check-in each month.",
       },
       {
         q: "How do I report a concern?",
@@ -171,7 +170,7 @@ const GROUPS: Group[] = [
   {
     id: "partners",
     title: "For partners and supporters",
-    intro: "Schools, businesses, community groups, and people who want to give or collaborate.",
+    intro: "Schools, businesses, community groups, and people who want to give or work with us.",
     items: [
       {
         q: "Are you a 501(c)(3)?",
@@ -199,28 +198,28 @@ const GROUPS: Group[] = [
       },
       {
         q: "How can my business or organization help?",
-        text: "Visit our Partner page to talk with us about sector shadows, guest sessions, and meeting space.",
+        text: "You can host a sector shadow, lead a guest session, or share meeting space. Visit our Partner page to talk with us.",
         answer: (
           <>
-            Visit our{" "}
+            You can host a sector shadow, lead a guest session, or share meeting space. Visit our{" "}
             <Link to="/partner" className={linkCls}>
               Partner
             </Link>{" "}
-            page to talk with us about sector shadows, guest sessions, and meeting space.
+            page to talk with us.
           </>
         ),
       },
       {
         q: "What kinds of organizations work with BGWYP?",
-        text: "Schools, employers, banks, colleges, and community groups. A useful start is a specific commitment, such as sector shadows, a meeting room, or a guest session.",
+        text: "Schools, employers, banks, colleges, and community groups. It helps to offer something specific, such as sector shadows, a meeting room, or a guest session.",
         answer:
-          "Schools, employers, banks, colleges, and community groups. A useful start is a specific commitment, such as sector shadows, a meeting room, or a guest session.",
+          "Schools, employers, banks, colleges, and community groups. It helps to offer something specific, such as sector shadows, a meeting room, or a guest session.",
       },
       {
         q: "How long does a partnership last?",
-        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
+        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
         answer:
-          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and monthly sessions from September through May. The first cohort launches June 2027.",
+          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
       },
       {
         q: "What does a sponsorship fund?",
@@ -243,43 +242,42 @@ const GROUPS: Group[] = [
       },
       {
         q: "Can a school or community group partner?",
-        text: "Yes. Schools and community groups can host, share space, or lead a guest session. You can also take the community survey so we hear what young people in your neighborhood need.",
+        text: "Yes. Schools and community groups can host, share space, or lead a guest session. You can also take the community survey. It tells us what young people in your neighborhood need.",
         answer: (
           <>
             Yes. Schools and community groups can host, share space, or lead a guest session. You
             can also take the{" "}
             <Link to="/surveys" className={linkCls}>
               community survey
-            </Link>{" "}
-            so we hear what young people in your neighborhood need.
+            </Link>
+            . It tells us what young people in your neighborhood need.
           </>
         ),
       },
       {
         q: "Can we talk about a funding partnership?",
         text: DONATIONS_ENABLED
-          ? `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`
-          : `If your organization wants to explore a funding partnership, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}. Giving to the public is not open yet.`,
+          ? `Yes. Email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}.`
+          : `Yes. Email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}. Public giving is not open yet.`,
         answer: (
           <>
-            If your organization wants to explore a funding partnership, email{" "}
-            <Contactish value={CONTACT_EMAIL} kind="mail" /> or call <PhoneLink />
-            {DONATIONS_ENABLED ? "." : ". Giving to the public is not open yet."}
+            Yes. Email <Contactish value={CONTACT_EMAIL} kind="mail" /> or call <PhoneLink />
+            {DONATIONS_ENABLED ? "." : ". Public giving is not open yet."}
           </>
         ),
       },
       {
         q: "How is BGWYP governed?",
-        text: "An independent Board with committees for finance, education, grants, governance, and risk and safeguarding. Written policies on conflicts of interest and related parties. Executive Director pay set by disinterested directors.",
+        text: "We have an independent Board. It has committees for finance, education, grants, governance, and risk and safeguarding. We have written policies on conflicts of interest and related parties. The Executive Director’s pay is set by disinterested directors, who have no personal stake in it.",
         answer:
-          "An independent Board with committees for finance, education, grants, governance, and risk and safeguarding. Written policies on conflicts of interest and related parties. Executive Director pay set by disinterested directors.",
+          "We have an independent Board. It has committees for finance, education, grants, governance, and risk and safeguarding. We have written policies on conflicts of interest and related parties. The Executive Director’s pay is set by disinterested directors, who have no personal stake in it.",
       },
       {
         q: "How do we start a partnership?",
-        text: `Send a short introduction with the form on the Partner page, email ${CONTACT_EMAIL}, or call ${CONTACT_PHONE}. We reply within two business days.`,
+        text: `Tell us a little about your group. Use the form on the Partner page, email ${CONTACT_EMAIL}, or call ${CONTACT_PHONE}. We reply within two business days.`,
         answer: (
           <>
-            Send a short introduction with the form on the{" "}
+            Tell us a little about your group. Use the form on the{" "}
             <Link to="/partner" className={linkCls}>
               Partner
             </Link>{" "}
@@ -290,13 +288,16 @@ const GROUPS: Group[] = [
       },
       {
         q: "What should we have ready before we reach out?",
-        text: "Families: the young person's age or grade, and that they are in Baltimore. Partners: the commitment you can make, such as sector shadows, a meeting room, a guest session, or a seat sponsorship, and the name of the person we should contact.",
+        text: "Families: tell us the young person's age or grade, and that they are in Baltimore. Partners: tell us what you can offer, such as sector shadows, a meeting room, a guest session, or a seat sponsorship. Also tell us who we should contact.",
         answer: (
           <>
-            <p>Families: the young person&apos;s age or grade, and that they are in Baltimore.</p>
+            <p>
+              Families: tell us the young person&apos;s age or grade, and that they are in
+              Baltimore.
+            </p>
             <p className="mt-2">
-              Partners: the commitment you can make, such as sector shadows, a meeting room, a guest
-              session, or a seat sponsorship, and the name of the person we should contact.
+              Partners: tell us what you can offer, such as sector shadows, a meeting room, a guest
+              session, or a seat sponsorship. Also tell us who we should contact.
             </p>
           </>
         ),
@@ -319,7 +320,7 @@ export const Route = createFileRoute("/faq")({
   head: () => {
     const head = seo(
       "/faq",
-      "Frequently Asked Questions",
+      "Baltimore Youth Program Questions for Families",
       "Answers for families, volunteers, and partners about joining BGWYP, safety, and getting started.",
     );
     return {

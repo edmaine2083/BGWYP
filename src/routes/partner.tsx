@@ -1,24 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AudienceChoice } from "@/components/site/AudienceChoice";
-import {
-  ClipboardList,
-  ShieldCheck,
-  Mail,
-  BarChart3,
-  School,
-  Building2,
-  Landmark,
-  PiggyBank,
-  GraduationCap,
-  Home,
-  Users,
-} from "lucide-react";
-import { CONTACT_EMAIL } from "@/config";
+import { School, Building2, Landmark, PiggyBank, GraduationCap, Home, Users } from "lucide-react";
 import { FunderSnapshot } from "@/components/funders/FunderSnapshot";
 import { FundingPlan } from "@/components/funders/FundingPlan";
 import { HowToStart } from "@/components/funders/HowToStart";
-import { HowWeMeasure, Milestones, WorkshopTargets } from "@/components/funders/Results";
-import { PhoneLink } from "@/components/site/Contactish";
+import { WorkshopTargets } from "@/components/funders/Results";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { seo } from "@/lib/seo";
 import { Card, GoldNotice, H2, PageHero, Photo, Section } from "@/components/site/ui";
@@ -38,19 +23,17 @@ export const Route = createFileRoute("/partner")({
   component: Partner,
 });
 
-const OFFER = [
-  { i: ClipboardList, t: "A clear program" },
-  { i: ShieldCheck, t: "Safeguards you can rely on" },
-  { i: Mail, t: "Regular updates" },
-  { i: BarChart3, t: "Results you can share" },
-];
 const TYPES = [
   { i: School, t: "Schools" },
   { i: Building2, t: "Employers" },
   { i: Landmark, t: "Banks" },
-  { i: PiggyBank, t: "Credit Unions", d: "Youth savings accounts and financial coaching give young people real accounts, not just lessons." },
+  { i: PiggyBank, t: "Credit Unions" },
   { i: GraduationCap, t: "Colleges" },
-  { i: Home, t: "Housing Organizations", d: "Community development corporations, land trusts, and housing counselors can help families and young adults get ready to buy, keep, and pass on a home." },
+  {
+    i: Home,
+    t: "Housing Organizations",
+    d: "Community development corporations, land trusts, and housing counselors",
+  },
   { i: Users, t: "Community Groups" },
 ];
 
@@ -58,17 +41,12 @@ function Partner() {
   const { offer } = Route.useSearch();
   return (
     <>
-      <PageHero
-        title="Partner With Us"
-        intro="We build with schools, employers, banks, credit unions, colleges, housing organizations, and community groups."
-      />
+      <PageHero title="Partner With Us" intro="Fund or partner with a Baltimore youth nonprofit." />
       <Section className="py-10 md:py-12">
         <GoldNotice>
           <p className="text-lg">
             Partnerships and sponsorships open once our Maryland charitable-solicitation
-            registration is complete. Until then, we welcome conversations with funders and partners
-            planning ahead. Introduce yourself below and we&apos;ll follow up within two business
-            days.
+            registration is complete. Until then, introduce yourself below.
           </p>
         </GoldNotice>
       </Section>
@@ -78,23 +56,14 @@ function Partner() {
       <FunderSnapshot />
       <HowToStart />
       <Section labelledBy="where-h">
-        <H2 id="where-h">Where we are</H2>
-        <Milestones />
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          <WorkshopTargets />
-          <HowWeMeasure />
-        </div>
+        <H2 id="where-h">Workshop targets</H2>
+        <WorkshopTargets />
       </Section>
-      <AudienceChoice />
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <p className="text-lg">
-            A specific commitment, like six sector shadows, a meeting room, or a guest session,
-            helps most. If you can offer one, write to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-deep underline">
-              {CONTACT_EMAIL}
-            </a>{" "}
-            or call <PhoneLink />. We can send a template letter of commitment.
+            Specific offers help most, like six sector shadows, a meeting room, or a guest session.
+            We can send a template commitment letter.
           </p>
           <Photo
             src={PHOTOS.planning.src}
@@ -104,22 +73,6 @@ function Partner() {
             className="rounded-xl"
           />
         </div>
-        <h2 className="mt-14 text-center text-2xl text-gold-deep">What we offer partners</h2>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {OFFER.map(({ i: I, t }) => (
-            <li key={t}>
-              <Card className="h-full text-center">
-                <span className="icon-ring">
-                  <I aria-hidden />
-                </span>
-                <p className="mt-3 font-semibold">{t}</p>
-                {t === "Results you can share" ? (
-                  <>{/* TODO(BGWYP): list 2–3 specific outcomes to be tracked */}</>
-                ) : null}
-              </Card>
-            </li>
-          ))}
-        </ul>
       </Section>
       <section className="band-dark px-5 py-12" aria-label="Partner types">
         <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8">

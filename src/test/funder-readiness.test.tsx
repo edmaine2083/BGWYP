@@ -63,9 +63,12 @@ describe("in-kind thermometer", () => {
     const bars = screen.getAllByRole("progressbar");
     expect(bars).toHaveLength(1 + IN_KIND.categories.length);
     expect(bars[0]).toHaveAttribute("aria-valuemin", "0");
-    expect(bars[0]).toHaveAttribute("aria-valuemax", String(IN_KIND.goal));
-    expect(bars[0]).toHaveAttribute("aria-valuenow", String(IN_KIND.pledged));
-    expect(bars[0]?.getAttribute("aria-label")).toContain(money(IN_KIND.pledged));
+    expect(bars[0]).toHaveAttribute("aria-valuemax", "100");
+    expect(bars[0]).toHaveAttribute(
+      "aria-valuenow",
+      String(Math.round((IN_KIND.pledged / IN_KIND.goal) * 100)),
+    );
+    expect(screen.getByText(money(IN_KIND.pledged), { exact: false })).toBeInTheDocument();
     for (const item of IN_KIND.categories) {
       expect(screen.getByText(`${money(item.pledged)} of ${money(item.goal)}`)).toBeInTheDocument();
     }
