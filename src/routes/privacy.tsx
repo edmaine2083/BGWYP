@@ -118,8 +118,11 @@ function Privacy() {
             generate the reply. Anthropic deletes these messages within 30 days, unless it needs to
             keep them longer to enforce its usage rules or follow the law. Messages flagged for
             breaking those rules may be kept for up to 2 years. BGWYP does not save chat transcripts
-            in its database. Do not enter sensitive personal information, including a young person’s
-            name, health details, or a safety report. Use the Contact form for a safety concern.
+            in its database. We count how many chat messages get a safety or blocked reply each day.
+            We save only the date, the type and the total, not the message, IP address or anything
+            that identifies a visitor. Do not enter sensitive personal information, including a
+            young person’s name, health details, or a safety report. Use the Contact form for a
+            safety concern.
           </p>
 
           {/* TODO(BGWYP): legal review */}
