@@ -117,6 +117,8 @@ export function FormShell({
   doneTitle = "Thanks — we'll be in touch.",
   extraAboveSubmit,
   heading = true,
+  id,
+  formClassName,
 }: {
   table: Table;
   title?: string;
@@ -127,6 +129,8 @@ export function FormShell({
   doneTitle?: string;
   extraAboveSubmit?: ReactNode;
   heading?: boolean;
+  id?: string;
+  formClassName?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState(
@@ -208,7 +212,13 @@ export function FormShell({
           </div>
         </div>
       ) : (
-        <form onSubmit={submit} noValidate className="space-y-5" aria-label={title}>
+        <form
+          id={id}
+          onSubmit={submit}
+          noValidate
+          className={formClassName ? `space-y-5 ${formClassName}` : "space-y-5"}
+          aria-label={title}
+        >
           {title && heading ? <h3 className="text-xl text-gold-deep">{title}</h3> : null}
           <p className="text-sm text-muted-foreground">Fields marked * are required.</p>
           {children}

@@ -191,6 +191,8 @@ export function WorkshopForm() {
     <FormShell
       table="contact_messages"
       title="Workshop sign-up"
+      id="signup"
+      formClassName="scroll-mt-32"
       onValid={() => {
         const data = f.validate();
         if (!data) return null;
