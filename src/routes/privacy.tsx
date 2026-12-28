@@ -273,7 +273,7 @@ function Privacy() {
           <p>You may:</p>
           <ul className={list}>
             <li>Ask to see, correct, or delete the information we hold about you</li>
-            <li>Unsubscribe from our emails by emailing info@bgwyp.org</li>
+            <li>Unsubscribe from our emails by emailing {CONTACT_EMAIL}</li>
             <li>Choose not to submit a form or survey</li>
           </ul>
           <p>
