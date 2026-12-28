@@ -16,6 +16,7 @@ export const WORKSHOP_TOPIC = "Workshop sign-up";
 
 export const WORKSHOPS = [
   {
+    id: "careers",
     title: "What Careers Really Pay",
     date: "Saturday, February 20, 2027",
     day: "2027-02-20",
@@ -25,6 +26,7 @@ export const WORKSHOPS = [
     alt: "Workshop flyer with a map of three paths: college, trades, and work.",
   },
   {
+    id: "budgeting",
     title: "Budgeting and Setting Goals",
     date: "Saturday, March 6, 2027",
     day: "2027-03-06",
@@ -34,6 +36,7 @@ export const WORKSHOPS = [
     alt: "Workshop flyer with a sample handwritten budget.",
   },
   {
+    id: "first-paycheck",
     title: "Your First Paycheck",
     date: "Saturday, March 13, 2027",
     day: "2027-03-13",
