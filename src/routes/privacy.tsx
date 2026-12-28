@@ -61,7 +61,7 @@ function Privacy() {
       <Section>
         <div className="mx-auto max-w-3xl space-y-6">
           <p className="text-sm text-muted-foreground">
-            Effective date: October 21, 2026. Last updated: December 27, 2026.
+            Effective date: October 21, 2026. Last updated: December 28, 2026.
           </p>
           <p>
             Building Generational Wealth Youth Program, Inc. (“BGWYP,” “we,” “us”) is a Maryland
@@ -273,7 +273,7 @@ function Privacy() {
           <p>You may:</p>
           <ul className={list}>
             <li>Ask to see, correct, or delete the information we hold about you</li>
-            <li>Unsubscribe from our emails using the link in any message, or by contacting us</li>
+            <li>Unsubscribe from our emails by emailing info@bgwyp.org</li>
             <li>Choose not to submit a form or survey</li>
           </ul>
           <p>
