@@ -1,4 +1,5 @@
 import { Card, H2, Photo, Section } from "@/components/site/ui";
+import { ShareButton } from "@/components/site/ShareButton";
 import { WorkshopForm } from "@/components/site/site-forms";
 import {
   WORKSHOPS,
@@ -9,6 +10,8 @@ import {
   WORKSHOP_SEATS,
   WORKSHOP_SNOW_DATE,
   WORKSHOP_TIME,
+  workshopPageUrl,
+  workshopShareText,
 } from "@/content/workshops";
 
 export function WorkshopLocationLink({ className }: { className?: string }) {
@@ -39,9 +42,9 @@ export function Workshops() {
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {WORKSHOPS.map((w) => (
           <li key={w.title}>
-            <Card className="h-full overflow-hidden p-0">
+            <Card className="flex h-full flex-col overflow-hidden p-0">
               <Photo src={w.image} alt={w.alt} width={1200} height={600} />
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl text-gold-deep">{w.title}</h3>
                 <p className="mt-2 font-semibold">{w.date}</p>
                 <p>{WORKSHOP_TIME}</p>
@@ -49,6 +52,13 @@ export function Workshops() {
                   Location: <WorkshopLocationLink />
                 </p>
                 <p className="mt-3">{w.text}</p>
+                <div className="mt-auto pt-4">
+                  <ShareButton
+                    title={w.title}
+                    text={workshopShareText(w)}
+                    url={workshopPageUrl(w)}
+                  />
+                </div>
               </div>
             </Card>
           </li>

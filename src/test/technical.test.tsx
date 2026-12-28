@@ -62,13 +62,20 @@ describe("share images", () => {
     ...pages.map((route): [string, PageRoute] => [route.options.path ?? "", route]),
   ];
 
-  it.each(routes)("gives %s the full logo address", (_name, route) => {
+  it.each(routes)("gives %s a full share-image address", (name, route) => {
     const images = (route.options.head?.().meta ?? [])
       .map((tag) => [tag.property ?? tag.name ?? "", tag.content] as const)
-      .filter(([key]) => /^(og|twitter):image/.test(key));
+      .filter(([key]) => key === "og:image" || key === "twitter:image");
+    const workshopImages: Record<string, string> = {
+      "/workshops": "https://www.bgwyp.org/workshops/careers.jpg",
+      "/workshops/careers": "https://www.bgwyp.org/workshops/careers.jpg",
+      "/workshops/budgeting": "https://www.bgwyp.org/workshops/budgeting.jpg",
+      "/workshops/first-paycheck": "https://www.bgwyp.org/workshops/first-paycheck.jpg",
+    };
+    const expected = workshopImages[name] ?? "https://www.bgwyp.org/bgwyp-logo.jpg";
     expect(images).toEqual([
-      ["og:image", "https://www.bgwyp.org/bgwyp-logo.jpg"],
-      ["twitter:image", "https://www.bgwyp.org/bgwyp-logo.jpg"],
+      ["og:image", expected],
+      ["twitter:image", expected],
     ]);
   });
 

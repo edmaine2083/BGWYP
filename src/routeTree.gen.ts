@@ -28,6 +28,9 @@ import { Route as WhyItMattersRouteImport } from './routes/why-it-matters'
 import { Route as WorkshopsRouteImport } from './routes/workshops'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiFormsRouteImport } from './routes/api/forms'
+import { Route as WorkshopsBudgetingRouteImport } from './routes/workshops_.budgeting'
+import { Route as WorkshopsCareersRouteImport } from './routes/workshops_.careers'
+import { Route as WorkshopsFirstPaycheckRouteImport } from './routes/workshops_.first-paycheck'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -124,6 +127,21 @@ const ApiFormsRoute = ApiFormsRouteImport.update({
   path: '/api/forms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkshopsBudgetingRoute = WorkshopsBudgetingRouteImport.update({
+  id: '/workshops_/budgeting',
+  path: '/workshops/budgeting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopsCareersRoute = WorkshopsCareersRouteImport.update({
+  id: '/workshops_/careers',
+  path: '/workshops/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopsFirstPaycheckRoute = WorkshopsFirstPaycheckRouteImport.update({
+  id: '/workshops_/first-paycheck',
+  path: '/workshops/first-paycheck',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,6 +163,9 @@ export interface FileRoutesByFullPath {
   '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
+  '/workshops/budgeting': typeof WorkshopsBudgetingRoute
+  '/workshops/careers': typeof WorkshopsCareersRoute
+  '/workshops/first-paycheck': typeof WorkshopsFirstPaycheckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -166,6 +187,9 @@ export interface FileRoutesByTo {
   '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
+  '/workshops/budgeting': typeof WorkshopsBudgetingRoute
+  '/workshops/careers': typeof WorkshopsCareersRoute
+  '/workshops/first-paycheck': typeof WorkshopsFirstPaycheckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +212,9 @@ export interface FileRoutesById {
   '/workshops': typeof WorkshopsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/forms': typeof ApiFormsRoute
+  '/workshops_/budgeting': typeof WorkshopsBudgetingRoute
+  '/workshops_/careers': typeof WorkshopsCareersRoute
+  '/workshops_/first-paycheck': typeof WorkshopsFirstPaycheckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -211,6 +238,9 @@ export interface FileRouteTypes {
     | '/workshops'
     | '/api/chat'
     | '/api/forms'
+    | '/workshops/budgeting'
+    | '/workshops/careers'
+    | '/workshops/first-paycheck'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -232,6 +262,9 @@ export interface FileRouteTypes {
     | '/workshops'
     | '/api/chat'
     | '/api/forms'
+    | '/workshops/budgeting'
+    | '/workshops/careers'
+    | '/workshops/first-paycheck'
   id:
     | '__root__'
     | '/'
@@ -253,6 +286,9 @@ export interface FileRouteTypes {
     | '/workshops'
     | '/api/chat'
     | '/api/forms'
+    | '/workshops_/budgeting'
+    | '/workshops_/careers'
+    | '/workshops_/first-paycheck'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -275,6 +311,9 @@ export interface RootRouteChildren {
   WorkshopsRoute: typeof WorkshopsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiFormsRoute: typeof ApiFormsRoute
+  WorkshopsBudgetingRoute: typeof WorkshopsBudgetingRoute
+  WorkshopsCareersRoute: typeof WorkshopsCareersRoute
+  WorkshopsFirstPaycheckRoute: typeof WorkshopsFirstPaycheckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -412,6 +451,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFormsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workshops_/budgeting': {
+      id: '/workshops_/budgeting'
+      path: '/workshops/budgeting'
+      fullPath: '/workshops/budgeting'
+      preLoaderRoute: typeof WorkshopsBudgetingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshops_/careers': {
+      id: '/workshops_/careers'
+      path: '/workshops/careers'
+      fullPath: '/workshops/careers'
+      preLoaderRoute: typeof WorkshopsCareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshops_/first-paycheck': {
+      id: '/workshops_/first-paycheck'
+      path: '/workshops/first-paycheck'
+      fullPath: '/workshops/first-paycheck'
+      preLoaderRoute: typeof WorkshopsFirstPaycheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -435,6 +495,9 @@ const rootRouteChildren: RootRouteChildren = {
   WorkshopsRoute: WorkshopsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiFormsRoute: ApiFormsRoute,
+  WorkshopsBudgetingRoute: WorkshopsBudgetingRoute,
+  WorkshopsCareersRoute: WorkshopsCareersRoute,
+  WorkshopsFirstPaycheckRoute: WorkshopsFirstPaycheckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
