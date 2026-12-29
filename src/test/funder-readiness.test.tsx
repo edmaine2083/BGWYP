@@ -4,7 +4,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Downloads } from "@/components/funders/DocLinks";
-import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
+import { FunderSnapshot } from "@/components/funders/FunderSnapshot";
+import { MORE_LINKS } from "@/components/site/Header";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { IN_KIND_OFFER, PartnerForm } from "@/components/site/site-forms";
 import { CONTACT_PHONE_HREF, FUNDING, IN_KIND } from "@/config";
@@ -141,15 +142,13 @@ describe("downloads", () => {
 
   it("links only the PDFs that have been added", () => {
     render(<Downloads />);
-    expect(hrefs()).toEqual([
-      "/docs/BGWYP_Partnership_Levels.pdf",
-      "/docs/BGWYP_Year1_Budget_Summary.pdf",
-    ]);
+    expect(hrefs()).toEqual([]);
   });
 
-  it("links the budget summary under the budget table", () => {
-    render(<FinancialTransparency />);
-    expect(hrefs()).toContain("/docs/BGWYP_Year1_Budget_Summary.pdf");
+  it("keeps the budget off the funder snapshot and footer while financials are hidden", () => {
+    const { container } = render(<FunderSnapshot />);
+    expect(container.textContent).not.toMatch(/460,097|418,197|41,900|6,970/);
+    expect(MORE_LINKS.map((link) => link.label)).not.toContain("Financials");
   });
 });
 

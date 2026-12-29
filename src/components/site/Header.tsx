@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LOGO_SRC } from "@/config";
+import { LOGO_SRC, SHOW_FINANCIALS } from "@/config";
 import { Picture } from "./Picture";
 
 export const NAV = [
@@ -16,7 +16,7 @@ export const NAV = [
 /** Kept in the footer. */
 export const MORE_LINKS = [
   { to: "/partner", hash: "funders", label: "For Funders" },
-  { to: "/about", hash: "financials", label: "Financials" },
+  ...(SHOW_FINANCIALS ? [{ to: "/about", hash: "financials", label: "Financials" } as const] : []),
   { to: "/news", label: "News" },
 ] as const;
 

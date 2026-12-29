@@ -1,11 +1,29 @@
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, FUNDING, MAILING_ADDRESS_LINE, ORG } from "@/config";
+import { CONTACT_EMAIL, FUNDING, MAILING_ADDRESS_LINE, ORG, SHOW_FINANCIALS } from "@/config";
 import { money } from "@/lib/format";
 import { Contactish, PhoneLink } from "@/components/site/Contactish";
 import { H2, Section, T } from "@/components/site/ui";
 import { Downloads } from "./DocLinks";
 
-const ROWS: { label: string; value: ReactNode; wide?: boolean }[] = [
+type Row = { label: string; value: ReactNode; wide?: boolean };
+
+const MONEY_ROWS: Row[] = [
+  { label: "Cost per young person", value: `About ${money(FUNDING.perYouth)}` },
+  {
+    label: "Year 1 goal",
+    value: (
+      <>
+        {money(FUNDING.goal)}
+        <span className="block text-sm font-normal text-muted-foreground">
+          {money(FUNDING.operating)} operating budget + {money(FUNDING.reserve)} operating reserve
+        </span>
+      </>
+    ),
+    wide: true,
+  },
+];
+
+const ROWS: Row[] = [
   { label: "Legal name", value: ORG.legalName, wide: true },
   { label: "Status", value: ORG.status, wide: true },
   { label: "Incorporated", value: `${ORG.incorporated} (Maryland)` },
@@ -21,19 +39,7 @@ const ROWS: { label: string; value: ReactNode; wide?: boolean }[] = [
   },
   { label: "Ages served", value: ORG.ages },
   { label: "First cohort", value: `${ORG.cohortSize} young people, ${ORG.cohortLaunch}` },
-  { label: "Cost per young person", value: `About ${money(FUNDING.perYouth)}` },
-  {
-    label: "Year 1 goal",
-    value: (
-      <>
-        {money(FUNDING.goal)}
-        <span className="block text-sm font-normal text-muted-foreground">
-          {money(FUNDING.operating)} operating budget + {money(FUNDING.reserve)} operating reserve
-        </span>
-      </>
-    ),
-    wide: true,
-  },
+  ...(SHOW_FINANCIALS ? MONEY_ROWS : []),
   {
     label: "Contact",
     value: (

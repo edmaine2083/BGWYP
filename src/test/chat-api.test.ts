@@ -357,9 +357,6 @@ describe("chat system prompt", () => {
       "beginning September 2027",
       "Saturday, February 20, 2027",
       "25 seats each",
-      "$460,097",
-      "$418,197",
-      "$41,900",
       "$6,970",
       "$40,417 toward a $100,000 2027 goal",
       "EIN: 42-3832933",
@@ -367,6 +364,7 @@ describe("chat system prompt", () => {
     ]) {
       expect(prompt).toContain(fact);
     }
+    for (const hidden of ["$460,097", "$418,197", "$41,900"]) expect(prompt).not.toContain(hidden);
     expect(prompt).not.toMatch(/undefined|NaN|\[[A-Z ]+\](?!\()/);
   });
 });

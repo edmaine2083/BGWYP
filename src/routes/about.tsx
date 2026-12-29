@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, Scale, TrendingUp, ShieldCheck, Home, Sprout, Landmark } from "lucide-react";
-import { ORG, ORG_IDS, POLICY_DOCS } from "@/config";
+import { ORG, ORG_IDS, POLICY_DOCS, SHOW_FINANCIALS } from "@/config";
 import { FinancialTransparency } from "@/components/funders/FinancialTransparency";
 import { docHref } from "@/lib/public-docs";
 import { seo } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/about")({
     seo(
       "/about",
       "About Our Baltimore Youth Financial Literacy Nonprofit",
-      "The mission, story, leadership, and finances of BGWYP, a Baltimore youth financial literacy nonprofit for ages 11 to 24.",
+      "The mission, story, and leadership of BGWYP, a Baltimore youth financial literacy nonprofit for ages 11 to 24.",
     ),
   component: About,
 });
@@ -219,7 +219,7 @@ function About() {
           </div>
         </div>
       </Section>
-      <FinancialTransparency />
+      {SHOW_FINANCIALS ? <FinancialTransparency /> : null}
       <Section labelledBy="where">
         <H2 id="where">Where we are</H2>
         <ol className="mx-auto mt-8 max-w-2xl border-l-2 border-gold">

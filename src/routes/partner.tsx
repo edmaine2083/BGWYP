@@ -5,6 +5,7 @@ import { FundingPlan } from "@/components/funders/FundingPlan";
 import { HowToStart } from "@/components/funders/HowToStart";
 import { WorkshopTargets } from "@/components/funders/Results";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { SHOW_FINANCIALS } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, GoldNotice, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { IN_KIND_OFFER, PartnerForm } from "@/components/site/site-forms";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/partner")({
     seo(
       "/partner",
       "Partner With a Baltimore Youth Financial Literacy Nonprofit",
-      "Fund or partner with BGWYP, a Baltimore youth financial literacy nonprofit: funder snapshot, Year 1 goal, partnership levels, and in-kind needs.",
+      "Fund or partner with BGWYP, a Baltimore youth financial literacy nonprofit: funder snapshot, partnership levels, and in-kind needs.",
     ),
   component: Partner,
 });
@@ -87,7 +88,7 @@ function Partner() {
           ))}
         </ul>
       </section>
-      <FundingPlan />
+      {SHOW_FINANCIALS ? <FundingPlan /> : null}
       <Partnerships />
       <Section tone="paper" id="inquiry" labelledBy="inquiry-h" className="scroll-mt-26">
         <div className="mx-auto max-w-3xl">

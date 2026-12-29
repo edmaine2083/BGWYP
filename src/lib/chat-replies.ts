@@ -1,4 +1,5 @@
-import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN } from "@/config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, SHOW_FINANCIALS } from "@/config";
+import { money } from "@/lib/format";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
 const PROGRAMS = "[Programs](/programs)";
@@ -107,7 +108,10 @@ export function answerChat(raw: string): string {
     const giving = DONATIONS_ENABLED
       ? `You can give on the ${DONATE} page.`
       : `Online giving is not open yet. Join the notification list on the ${DONATE} page.`;
-    return `${giving} The Year 1 goal is $460,097, a $418,197 operating budget for 60 young people plus a $41,900 operating reserve. That is about $6,970 per young person. Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
+    const goal = SHOW_FINANCIALS
+      ? ` The Year 1 goal is ${money(FUNDING.goal)}, a ${money(FUNDING.operating)} operating budget for 60 young people plus a ${money(FUNDING.reserve)} operating reserve. That is about ${money(FUNDING.perYouth)} per young person.`
+      : "";
+    return `${giving}${goal} Building Generational Wealth Youth Program, Inc. is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Gifts are not being accepted yet, and they are not described as tax-deductible. More ways to help are on ${INVOLVED}.`;
   }
 
   if (/partner|business|employer|shadow|school|host/.test(q)) {

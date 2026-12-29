@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, isPlaceholder } from "@/config";
+import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, SHOW_FINANCIALS, isPlaceholder } from "@/config";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { FundVideo } from "@/components/site/FundVideo";
 import { money } from "@/lib/format";
@@ -30,7 +30,9 @@ function Donate() {
         title="Help us launch."
         intro={
           DONATIONS_ENABLED
-            ? GOAL_TEXT
+            ? SHOW_FINANCIALS
+              ? GOAL_TEXT
+              : `Help launch our first full year for ${ORG.cohortSize} Baltimore young people.`
             : "Giving is not open yet. No payment is collected on this page."
         }
       />
@@ -38,9 +40,11 @@ function Donate() {
         <div className="mb-12">
           <FundVideo />
         </div>
-        <p className="mx-auto max-w-xl text-lg">
-          {GOAL_TEXT} About {money(FUNDING.perYouth)} per young person.
-        </p>
+        {SHOW_FINANCIALS ? (
+          <p className="mx-auto max-w-xl text-lg">
+            {GOAL_TEXT} About {money(FUNDING.perYouth)} per young person.
+          </p>
+        ) : null}
         {!DONATIONS_ENABLED ? (
           <div id="notify" className="mx-auto mt-8 max-w-xl scroll-mt-32">
             <GoldNotice>

@@ -1,6 +1,11 @@
 // All editable site settings live here.
 export const DONATIONS_ENABLED = false;
 export const ENROLLMENT_OPEN = false;
+/**
+ * Budget, Year 1 goal and funding targets across the site, including the chat. Set to true to show them again,
+ * and first fill in FUNDING below and add the current PDFs to public/docs/.
+ */
+export const SHOW_FINANCIALS: boolean = false;
 /** Floating site assistant. It also stays hidden until the server has an AI key. */
 export const CHAT_ENABLED = true;
 export const DONATION_URL = "";
@@ -51,30 +56,17 @@ export const FUND_VIDEO = {
   poster: "/video/fund-the-pathway-poster.avif",
 } as const;
 
-/** Year 1 money, in dollars. Totals and percentages are worked out from these lines. */
+/** Year 1 money, in dollars. Left at zero while SHOW_FINANCIALS is false, since this file ships to the browser. */
 export const FUNDING = {
-  goal: 460097,
-  operating: 418197,
-  reserve: 41900,
+  goal: 0,
+  operating: 0,
+  reserve: 0,
+  /** Price of the Sponsor a Student partnership. */
   perYouth: 6970,
-  budget: [
-    { name: "Staff and seasonal facilitators", amount: 364457 },
-    {
-      name: "Participant support, materials and mentor support (meals, transportation, workbooks)",
-      amount: 35430,
-    },
-    { name: "Data, technology and administration", amount: 13110 },
-    { name: "Legal, compliance and insurance", amount: 5200 },
-  ],
+  budget: [] as { name: string; amount: number }[],
   /** Targets, not commitments. */
-  plan: [
-    { name: "Foundation and corporate grants", target: 184039 },
-    { name: "Program partnerships", target: 92019 },
-    { name: "Individual and board gifts", target: 69015 },
-    { name: "Events", target: 69014 },
-    { name: "Government", target: 46010 },
-  ],
-} as const;
+  plan: [] as { name: string; target: number }[],
+};
 
 /** In-kind support. Update from the In-Kind Support Tracker (Summary tab) at least monthly. Values are estimates. */
 export const IN_KIND = {
