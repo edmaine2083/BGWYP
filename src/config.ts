@@ -29,6 +29,8 @@ export const WEB3FORMS_ACCESS_KEY = "91eb5252-5ae9-41eb-98c3-d87d642c86c9";
 export const FACEBOOK_URL = "https://www.facebook.com/bgwyp";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/bgwyp/";
 export const SITE_URL = "https://www.bgwyp.org";
+/** BGWYP Money, the free learning app. Leave empty to take its links off the site. */
+export const APP_URL: string = "https://app.bgwyp.org";
 
 /** Organization facts shown to funders. Values in [BRACKETS] show as placeholders until replaced. */
 export const ORG = {

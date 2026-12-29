@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Hammer, Users } from "lucide-react";
+import { APP_URL } from "@/config";
 import { seo } from "@/lib/seo";
 import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
@@ -163,6 +164,23 @@ function Home() {
           </li>
         </ul>
       </Section>
+
+      {APP_URL && (
+        <Section labelledBy="money-app" tone="dark">
+          <div className="mx-auto max-w-3xl text-center">
+            <H2 id="money-app" onDark>
+              Practice with BGWYP Money
+            </H2>
+            <p className="mt-4 text-lg text-ink-muted">
+              Our free app has short lessons, quizzes, a savings tracker and a place to build a
+              business pitch. Pick your stage, from grade 6 to age 24, and start.
+            </p>
+            <a href={APP_URL} className="btn btn-gold mt-8">
+              Open the app
+            </a>
+          </div>
+        </Section>
+      )}
 
       <Section labelledBy="pillars" tone="paper">
         <H2 id="pillars">What young people do</H2>

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin } from "lucide-react";
-import { CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL, LOGO_SRC, ORG_IDS } from "@/config";
+import { APP_URL, CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL, LOGO_SRC, ORG_IDS } from "@/config";
 import { MailingAddress, PhoneLink } from "./Contactish";
 import { MORE_LINKS } from "./Header";
 import { Picture } from "./Picture";
@@ -75,6 +75,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {APP_URL && (
+              <li>
+                <a href={APP_URL} className="hover:text-gold-light">Money App</a>
+              </li>
+            )}
           </ul>
         </nav>
         <address className="not-italic text-ink-muted">

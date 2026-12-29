@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LOGO_SRC, SHOW_FINANCIALS } from "@/config";
+import { APP_URL, LOGO_SRC, SHOW_FINANCIALS } from "@/config";
 import { Picture } from "./Picture";
 
 export const NAV = [
@@ -109,6 +109,14 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          {APP_URL && (
+            <a
+              href={APP_URL}
+              className="whitespace-nowrap rounded-md px-1.5 py-2 text-sm text-ink-foreground hover:text-gold-light"
+            >
+              Money App
+            </a>
+          )}
           <Link
             to="/get-involved"
             hash="updates"
@@ -150,6 +158,17 @@ export function Header() {
               </Link>
             </li>
           ))}
+          {APP_URL && (
+            <li>
+              <a
+                href={APP_URL}
+                onClick={() => setOpen(false)}
+                className="block py-3 text-lg text-ink-foreground hover:text-gold-light"
+              >
+                Money App
+              </a>
+            </li>
+          )}
         </ul>
         <Link
           to="/get-involved"
