@@ -8,6 +8,7 @@ import {
   Handshake,
   type LucideIcon,
 } from "lucide-react";
+import { SHOW_DONATE } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, H2, PageHero, Photo, Section } from "@/components/site/ui";
 import { AudienceChoice } from "@/components/site/AudienceChoice";
@@ -42,15 +43,15 @@ function GetInvolved() {
     d: string;
     label: string;
     interest?: string;
-    to?: "/donate" | "/partner";
-    hash?: "notify";
+    to?: "/donate" | "/get-involved" | "/partner";
+    hash?: "notify" | "updates";
   }[] = [
     {
       i: Gift,
       t: "Give",
       d: "Giving isn't open yet. Join the list and we'll tell you when it opens.",
-      to: "/donate",
-      hash: "notify",
+      to: SHOW_DONATE ? "/donate" : "/get-involved",
+      hash: SHOW_DONATE ? "notify" : "updates",
       label: "Notify me when giving opens →",
     },
     {

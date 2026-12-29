@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState } from "react";
-import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, SHOW_FINANCIALS, isPlaceholder } from "@/config";
+import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, SHOW_DONATE, SHOW_FINANCIALS, isPlaceholder } from "@/config";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
 import { FundVideo } from "@/components/site/FundVideo";
 import { money } from "@/lib/format";
@@ -10,6 +10,9 @@ import { Card, GoldNotice, PageHero, Section } from "@/components/site/ui";
 import { NotifyForm } from "@/components/site/site-forms";
 
 export const Route = createFileRoute("/donate")({
+  beforeLoad: () => {
+    if (!SHOW_DONATE) throw redirect({ to: "/get-involved", hash: "updates", statusCode: 307 });
+  },
   head: () => seo("/donate", "Donate", "Help launch BGWYP's first full year for 60 Baltimore young people."),
   component: Donate,
 });

@@ -3,7 +3,7 @@ import path from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Picture } from "@/components/site/Picture";
-import { LOGO_SRC } from "@/config";
+import { LOGO_SRC, SHOW_DONATE } from "@/config";
 import { PHOTOS } from "@/content/photos";
 import { routeTree } from "@/routeTree.gen";
 
@@ -39,7 +39,8 @@ describe("canonical links", () => {
           .filter((link) => link.rel === "canonical")
           .map((link) => link.href),
       );
-    expect(canonicals.sort()).toEqual(listed.sort());
+    const visible = canonicals.filter((url) => SHOW_DONATE || !url.endsWith("/donate"));
+    expect(visible.sort()).toEqual(listed.sort());
   });
 
   it.each(pages.map((route) => [route.options.path ?? "", route] as const))(

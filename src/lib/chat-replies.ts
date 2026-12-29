@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, SHOW_FINANCIALS } from "@/config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, SHOW_DONATE, SHOW_FINANCIALS } from "@/config";
 import { money } from "@/lib/format";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
@@ -107,7 +107,7 @@ export function answerChat(raw: string): string {
   if (/donat|give|gift|501|tax|deduct|nonprofit|sponsor/.test(q)) {
     const giving = DONATIONS_ENABLED
       ? `You can give on the ${DONATE} page.`
-      : `Online giving is not open yet. Join the notification list on the ${DONATE} page.`;
+      : `Online giving is not open yet. Sign up for updates on the ${SHOW_DONATE ? DONATE : INVOLVED} page.`;
     const goal = SHOW_FINANCIALS
       ? ` The Year 1 goal is ${money(FUNDING.goal)}, a ${money(FUNDING.operating)} operating budget for 60 young people plus a ${money(FUNDING.reserve)} operating reserve. That is about ${money(FUNDING.perYouth)} per young person.`
       : "";

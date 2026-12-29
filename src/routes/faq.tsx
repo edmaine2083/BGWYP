@@ -1,14 +1,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import {
-  CONTACT_EMAIL,
+import { CONTACT_EMAIL,
   CONTACT_PHONE,
   DONATIONS_ENABLED,
   ENROLLMENT_OPEN,
   ORG,
-  ORG_IDS,
-} from "@/config";
+  ORG_IDS, SHOW_DONATE } from "@/config";
 import { seo } from "@/lib/seo";
 import { PageHero, Section } from "@/components/site/ui";
 import { Contactish, PhoneLink } from "@/components/site/Contactish";
@@ -189,8 +187,12 @@ const GROUPS: Group[] = [
           <>
             We are not accepting gifts yet. Whether gifts will be deductible depends on IRS approval
             of our application. Leave your email and we'll tell you when giving opens on the{" "}
-            <Link to="/donate" hash="notify" className={linkCls}>
-              notify list
+            <Link
+              to={SHOW_DONATE ? "/donate" : "/get-involved"}
+              hash={SHOW_DONATE ? "notify" : "updates"}
+              className={linkCls}
+            >
+              {SHOW_DONATE ? "notify list" : "updates list"}
             </Link>
             .
           </>

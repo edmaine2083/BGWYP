@@ -1,6 +1,8 @@
 // All editable site settings live here.
 export const DONATIONS_ENABLED = false;
 export const ENROLLMENT_OPEN = false;
+/** While false, /donate forwards to the updates sign-up on Get Involved and nothing links to it. */
+export const SHOW_DONATE: boolean = false;
 /**
  * Budget, Year 1 goal and funding targets across the site, including the chat. Set to true to show them again,
  * and first fill in FUNDING below and add the current PDFs to public/docs/.
@@ -47,9 +49,9 @@ export const ORG = {
 
 export const ORG_IDS = `EIN: ${ORG.ein} · SAM.gov UEI: ${ORG.uei}`;
 
-/** "Fund the Pathway" appeal video on the Donate page. Set show to false to hide it. */
+/** "Fund the Pathway" appeal video on the Donate page. To show it again, put its three files back in public/video/. */
 export const FUND_VIDEO = {
-  show: true,
+  show: false,
   title: "Fund the Pathway",
   src: "/video/fund-the-pathway-720.mp4",
   captions: "/video/fund-the-pathway.en.vtt",
@@ -111,6 +113,10 @@ export const POLICY_DOCS = [
 ] as const;
 
 /** Header and hero notify button. Giving is not open, so this opens the email list. */
-export const SUPPORT_HREF = DONATIONS_ENABLED ? "/donate" : "/donate#notify";
+export const SUPPORT_HREF = !SHOW_DONATE
+  ? "/get-involved#updates"
+  : DONATIONS_ENABLED
+    ? "/donate"
+    : "/donate#notify";
 
 export const isPlaceholder = (v: string) => v.startsWith("[") && v.endsWith("]");

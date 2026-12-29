@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SHOW_DONATE } from "@/config";
 
 const PATHS = [
   "/",
@@ -11,7 +12,7 @@ const PATHS = [
   "/surveys",
   "/partner",
   "/news",
-  "/donate",
+  ...(SHOW_DONATE ? ["/donate"] : []),
   "/faq",
   "/contact",
   "/privacy",
