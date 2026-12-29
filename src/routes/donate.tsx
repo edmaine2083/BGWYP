@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, isPlaceholder } from "@/config";
 import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { FundVideo } from "@/components/site/FundVideo";
 import { money } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,9 @@ function Donate() {
         }
       />
       <Section>
+        <div className="mb-12">
+          <FundVideo />
+        </div>
         <p className="mx-auto max-w-xl text-lg">
           {GOAL_TEXT} About {money(FUNDING.perYouth)} per young person.
         </p>

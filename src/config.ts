@@ -42,6 +42,15 @@ export const ORG = {
 
 export const ORG_IDS = `EIN: ${ORG.ein} · SAM.gov UEI: ${ORG.uei}`;
 
+/** "Fund the Pathway" appeal video on the Donate page. Set show to false to hide it. */
+export const FUND_VIDEO = {
+  show: true,
+  title: "Fund the Pathway",
+  src: "/video/fund-the-pathway-720.mp4",
+  captions: "/video/fund-the-pathway.en.vtt",
+  poster: "/video/fund-the-pathway-poster.avif",
+} as const;
+
 /** Year 1 money, in dollars. Totals and percentages are worked out from these lines. */
 export const FUNDING = {
   goal: 437608,
