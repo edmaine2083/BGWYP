@@ -226,7 +226,7 @@ export function Partnerships() {
 
       <div className="mt-10 rounded-xl bg-gold px-6 py-8 text-ink">
         <p className="text-lg font-semibold">
-          Email us for a 15-minute call or a custom or multi-year package.
+          Email us to set up a 15-minute call, or to talk about a two-year partnership.
         </p>
         <a
           href="mailto:ejshepard@bgwyp.org?subject=BGWYP%20Partnership"
