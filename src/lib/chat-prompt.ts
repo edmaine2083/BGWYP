@@ -7,6 +7,7 @@ import {
   IN_KIND,
   MAILING_ADDRESS_LINE,
   ORG,
+  PARTNERSHIP_CAP,
   SHOW_DONATE,
   SHOW_FINANCIALS,
 } from "@/config";
@@ -52,7 +53,7 @@ const FACTS = `Site facts
 - Separate from the program: ${WORKSHOPS.length} free Money & Careers Workshops for Baltimore teens ages ${WORKSHOP_AGES}, ${WORKSHOP_TIME}, at ${WORKSHOP_LOCATION}. ${WORKSHOPS.map((w) => `${w.title}: ${w.date}. ${w.text}`).join(" ")} Come to one or all. ${WORKSHOP_SEATS} seats each. Snow date: ${WORKSHOP_SNOW_DATE}. Sign up on [Workshops](/workshops). If the teen is under 18, a parent or guardian signs up.
 - Safety: every adult is screened with fingerprint, FBI and sex-offender registry checks and trained before any contact with young people. No adult is ever alone with a young person, in person or online. There is one adult for every ten young people in grades 6–8 and one for every fifteen in older groups. Young people go home only with adults their family listed, with photo ID. More on [How We Protect Young People](/safety).
 - Volunteers and mentors: apply on [Get Involved](/get-involved). Everyone completes a background check and safeguarding training and signs the Code of Conduct. Applying does not guarantee a role. Older youth and alumni can earn Level-Up Mentor Certification.
-- Partners: schools, employers, banks, colleges and community groups can host a sector shadow, lead a guest session, share space or offer in-kind support on [Partner](/partner). Year-round levels: Presenting Partner $25,000, Pillar Partner $15,000, Stage Partner $7,500, Mentor Circle Partner $5,000, Program Supporter $2,500, Neighborhood Partner $1,000. Sponsoring a student is ${usd(FUNDING.perYouth)}. Partnerships open once Maryland charitable registration is complete. Do not accept commitments or payments.
+- Partners: schools, employers, banks, colleges and community groups can host a sector shadow, lead a guest session, share space or offer in-kind support on [Partner](/partner). Year-round levels: Presenting Partner $25,000, Pillar Partner $15,000, Stage Partner $7,500, Mentor Circle Partner $5,000, Program Supporter $2,500, Neighborhood Partner $1,000. BGWYP will accept no more than ${usd(PARTNERSHIP_CAP)} in partnerships for the year, all levels combined. There is no option to sponsor an individual student. Partnerships open once Maryland charitable registration is complete. Do not accept commitments or payments.
 - Giving: ${DONATIONS_ENABLED ? "open on [Donate](/donate)." : `not open yet. People can sign up for updates on ${SHOW_DONATE ? "[Donate](/donate)" : "[Get Involved](/get-involved)"}.`}${GOAL_FACT} In-kind support pledged so far is ${usd(IN_KIND.pledged)} toward a ${usd(IN_KIND.goal)} 2027 goal.
 - Tax status: when asked, use this sentence exactly: ${ORG.legalName} is a Maryland nonprofit corporation. Its application for federal 501(c)(3) tax-exempt status is pending. Contributions are not currently tax-deductible. EIN: ${ORG.ein}.
 - Surveys for students, parents, businesses and the community are on [Surveys](/surveys). Students under 13 need a parent's or guardian's permission first.

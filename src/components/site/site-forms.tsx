@@ -252,7 +252,6 @@ const OFFERS = [
   "Sector shadow",
   "Meeting room or space",
   "Guest session",
-  "Sponsor a Student ($6,970)",
   "Year-round partnership (any level)",
   IN_KIND_OFFER,
   "Other",

@@ -63,12 +63,14 @@ export const FUNDING = {
   goal: 0,
   operating: 0,
   reserve: 0,
-  /** Price of the Sponsor a Student partnership. */
-  perYouth: 6970,
+  perYouth: 0,
   budget: [] as { name: string; amount: number }[],
   /** Targets, not commitments. */
   plan: [] as { name: string; target: number }[],
 };
+
+/** Most BGWYP will take in partnership payments for the year, all levels combined, in dollars. */
+export const PARTNERSHIP_CAP = 50000;
 
 /** In-kind support. Update from the In-Kind Support Tracker (Summary tab) at least monthly. Values are estimates. */
 export const IN_KIND = {

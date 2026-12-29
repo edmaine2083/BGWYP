@@ -1,5 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
-import { ORG_IDS } from "@/config";
+import { ORG_IDS, PARTNERSHIP_CAP } from "@/config";
+import { money } from "@/lib/format";
 import { Card, H2, Section } from "@/components/site/ui";
 
 const LEVELS = [
@@ -29,7 +30,7 @@ const LEVELS = [
   {
     amount: "$15,000",
     name: "Pillar Partner",
-    badge: "Three available: one per pillar",
+    badge: "Up to three: one per pillar",
     featured: false,
     bestFor: "Best for: Organizations that want one area of focus.",
     choose: ["Financial Literacy", "Career and Mentorship", "Summer Accelerator"],
@@ -48,7 +49,7 @@ const LEVELS = [
   {
     amount: "$7,500",
     name: "Stage Partner",
-    badge: "Four available: one per age stage",
+    badge: "Up to four: one per age stage",
     featured: false,
     bestFor: "Best for: Businesses backing one group, summer through spring.",
     choose: [
@@ -67,7 +68,7 @@ const LEVELS = [
   {
     amount: "$5,000",
     name: "Mentor Circle Partner",
-    badge: "No limit",
+    badge: "Open until the yearly limit is reached",
     featured: false,
     bestFor: "Best for: Law, accounting, real estate, and finance firms.",
     choose: null,
@@ -78,7 +79,7 @@ const LEVELS = [
   {
     amount: "$2,500",
     name: "Program Supporter",
-    badge: "No limit",
+    badge: "Open until the yearly limit is reached",
     featured: false,
     bestFor: "Best for: Businesses helping cover the basics.",
     choose: null,
@@ -89,7 +90,7 @@ const LEVELS = [
   {
     amount: "$1,000",
     name: "Neighborhood Partner",
-    badge: "No limit",
+    badge: "Open until the yearly limit is reached",
     featured: false,
     bestFor: "Best for: Local shops, restaurants, and neighborhood businesses.",
     choose: null,
@@ -199,13 +200,10 @@ export function Partnerships() {
         grants, personal gifts, and our future endowment.
       </p>
 
-      <Card className="mt-10 border-2 border-gold">
-        <p className="font-display text-2xl text-gold-deep">$6,970, Sponsor a Student.</p>
-        <p className="mt-4 text-lg">
-          Covers one young person for the full program year: summer and school-year sessions,
-          mentoring, materials, meals, and transportation.
-        </p>
-      </Card>
+      <p className="mt-4 max-w-4xl text-lg font-semibold">
+        We will accept no more than {money(PARTNERSHIP_CAP)} in partnerships for the year, all
+        levels combined. Once we reach that amount, partnerships close.
+      </p>
 
       <div className="mt-8 space-y-6">
         {LEVELS.map((level) => (

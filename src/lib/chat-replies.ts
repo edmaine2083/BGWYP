@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, SHOW_DONATE, SHOW_FINANCIALS } from "@/config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, PARTNERSHIP_CAP, SHOW_DONATE, SHOW_FINANCIALS } from "@/config";
 import { money } from "@/lib/format";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
@@ -94,7 +94,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/how much|cost|tuition|fee|free|price|meals|transport/.test(q)) {
-    return `${summerAccelerator.included.text} The program is free for families. Sponsoring a student is $6,970 for the full program year. Year-round partnership levels are on ${PARTNER}. Partnerships are not open yet. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
+    return `${summerAccelerator.included.text} The program is free for families. Year-round partnership levels are on ${PARTNER}. Partnerships are not open yet. Questions about cost can go to ${CONTACT_EMAIL}, or see ${PROGRAMS} and ${INVOLVED}.`;
   }
 
   if (/enroll|sign ?up|register|\bapply\b|interest list|how do i (get in|start|join)|join the|cohort|\b60\b/.test(q)) {
@@ -115,7 +115,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/partner|business|employer|shadow|school|host/.test(q)) {
-    return `Year-round program partnerships and student sponsorships are listed on ${PARTNER}. Partnerships open once Maryland charitable registration is complete. Businesses can also host a sector shadow, offer a guest session, or sponsor a student for $6,970. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
+    return `Year-round program partnerships are listed on ${PARTNER}. They are limited to ${money(PARTNERSHIP_CAP)} in total for the year. Partnerships open once Maryland charitable registration is complete. Businesses can also host a sector shadow or offer a guest session. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
   }
 
   if (/volunteer|mentor|background check/.test(q)) {

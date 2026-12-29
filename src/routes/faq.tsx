@@ -219,18 +219,18 @@ const GROUPS: Group[] = [
       },
       {
         q: "How long does a partnership last?",
-        text: "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
+        text: "A partnership runs for the full program year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
         answer:
-          "A seat sponsorship covers one young person's full year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
+          "A partnership runs for the full program year: an eight-week Summer Accelerator and sessions three times a month from September through May. The first cohort launches June 2027.",
       },
       {
         q: "What does a sponsorship fund?",
         text: DONATIONS_ENABLED
-          ? "A sponsorship can fund a young person's full year or a summer facilitator."
-          : "A sponsorship can fund a young person's full year or a summer facilitator. Giving is not open yet.",
+          ? "Sponsorships are operating support for the whole program, such as staff, mentors and materials."
+          : "Sponsorships are operating support for the whole program, such as staff, mentors and materials. Giving is not open yet.",
         answer: DONATIONS_ENABLED
-          ? "A sponsorship can fund a young person's full year or a summer facilitator."
-          : "A sponsorship can fund a young person's full year or a summer facilitator. Giving is not open yet.",
+          ? "Sponsorships are operating support for the whole program, such as staff, mentors and materials."
+          : "Sponsorships are operating support for the whole program, such as staff, mentors and materials. Giving is not open yet.",
       },
       {
         q: "Is there a written commitment?",
@@ -290,7 +290,7 @@ const GROUPS: Group[] = [
       },
       {
         q: "What should we have ready before we reach out?",
-        text: "Families: tell us the young person's age or grade, and that they are in Baltimore. Partners: tell us what you can offer, such as sector shadows, a meeting room, a guest session, or a seat sponsorship. Also tell us who we should contact.",
+        text: "Families: tell us the young person's age or grade, and that they are in Baltimore. Partners: tell us what you can offer, such as sector shadows, a meeting room, or a guest session. Also tell us who we should contact.",
         answer: (
           <>
             <p>
@@ -298,8 +298,8 @@ const GROUPS: Group[] = [
               Baltimore.
             </p>
             <p className="mt-2">
-              Partners: tell us what you can offer, such as sector shadows, a meeting room, a guest
-              session, or a seat sponsorship. Also tell us who we should contact.
+              Partners: tell us what you can offer, such as sector shadows, a meeting room, or a guest
+              session. Also tell us who we should contact.
             </p>
           </>
         ),

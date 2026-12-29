@@ -31,7 +31,7 @@ export const Route = createFileRoute("/get-involved")({
     seo(
       "/get-involved",
       "Get Involved",
-      "Give, sponsor a seat, host a sector shadow, mentor, refer a family, or partner with BGWYP in Baltimore.",
+      "Give, host a sector shadow, mentor, refer a family, or partner with BGWYP in Baltimore.",
     ),
   component: GetInvolved,
 });
@@ -56,9 +56,9 @@ function GetInvolved() {
     },
     {
       i: Armchair,
-      t: "Sponsor a seat or a facilitator",
-      d: "Sponsor a young person's full year or a summer facilitator. Sponsorships open soon.",
-      interest: "Sponsor a seat or a facilitator",
+      t: "Sponsor the program",
+      d: "Sponsorships support the whole program and open soon.",
+      interest: "Sponsor the program",
       label: "Ask about sponsoring",
     },
     {
