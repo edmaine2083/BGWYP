@@ -9,7 +9,7 @@ export const PHOTOS = {
   },
   practice: {
     src: "/photos/classroom-laptops.jpg",
-    alt: "A teacher talks with students working on laptops in a classroom.",
+    alt: "Three students work together at a table with a laptop, a notebook, and a calculator.",
     width: 499,
     height: 400,
   },
@@ -34,7 +34,7 @@ export const PHOTOS = {
   },
   exploration: {
     src: "/photos/stem-workshop.jpg",
-    alt: "An adult and two students work on a small robot at a classroom table.",
+    alt: "A student builds a small robot at a workshop table.",
     width: 275,
     height: 183,
   },
@@ -52,7 +52,7 @@ export const PHOTOS = {
   },
   schoolYear: {
     src: "/photos/desk-tutoring.jpg",
-    alt: "An adult reviews papers with a student who is writing beside a laptop.",
+    alt: "An adult and a student smile while working together on a laptop.",
     width: 678,
     height: 452,
   },
@@ -76,7 +76,7 @@ export const PHOTOS = {
   },
   contact: {
     src: "/photos/contact-us.jpg",
-    alt: "A person touches a screen that reads Contact Us.",
+    alt: "A young man in a green sweater smiles in a classroom.",
     width: 622,
     height: 350,
   },
