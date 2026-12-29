@@ -53,12 +53,12 @@ export const FUND_VIDEO = {
 
 /** Year 1 money, in dollars. Totals and percentages are worked out from these lines. */
 export const FUNDING = {
-  goal: 437608,
-  operating: 397808,
-  reserve: 39800,
-  perYouth: 6630,
+  goal: 460097,
+  operating: 418197,
+  reserve: 41900,
+  perYouth: 6970,
   budget: [
-    { name: "Staff and seasonal facilitators", amount: 344068 },
+    { name: "Staff and seasonal facilitators", amount: 364457 },
     {
       name: "Participant support, materials and mentor support (meals, transportation, workbooks)",
       amount: 35430,
@@ -68,11 +68,11 @@ export const FUNDING = {
   ],
   /** Targets, not commitments. */
   plan: [
-    { name: "Foundation and corporate grants", target: 175043 },
-    { name: "Program partnerships", target: 87522 },
-    { name: "Individual and board gifts", target: 65641 },
-    { name: "Events", target: 65641 },
-    { name: "Government", target: 43761 },
+    { name: "Foundation and corporate grants", target: 184039 },
+    { name: "Program partnerships", target: 92019 },
+    { name: "Individual and board gifts", target: 69015 },
+    { name: "Events", target: 69014 },
+    { name: "Government", target: 46010 },
   ],
 } as const;
 

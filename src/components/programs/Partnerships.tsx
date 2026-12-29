@@ -200,7 +200,7 @@ export function Partnerships() {
       </p>
 
       <Card className="mt-10 border-2 border-gold">
-        <p className="font-display text-2xl text-gold-deep">$6,630, Sponsor a Student.</p>
+        <p className="font-display text-2xl text-gold-deep">$6,970, Sponsor a Student.</p>
         <p className="mt-4 text-lg">
           Covers one young person for the full program year: summer and school-year sessions,
           mentoring, materials, meals, and transportation.
