@@ -4,7 +4,7 @@ import { FunderSnapshot } from "@/components/funders/FunderSnapshot";
 import { FundingPlan } from "@/components/funders/FundingPlan";
 import { HowToStart } from "@/components/funders/HowToStart";
 import { WorkshopTargets } from "@/components/funders/Results";
-import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { InKindSupport } from "@/components/site/InKindSupport";
 import { SHOW_FINANCIALS } from "@/config";
 import { seo } from "@/lib/seo";
 import { Card, GoldNotice, H2, PageHero, Photo, Section } from "@/components/site/ui";
@@ -52,7 +52,7 @@ function Partner() {
         </GoldNotice>
       </Section>
       <Section tone="dark" id="in-kind" labelledBy="in-kind-h" className="scroll-mt-26">
-        <InKindThermometer />
+        <InKindSupport />
       </Section>
       <FunderSnapshot />
       <HowToStart />

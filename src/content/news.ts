@@ -34,7 +34,7 @@ export const NEWS: NewsEntry[] = [
     dateTime: "2026-12",
     headline: "Community in-kind support passes $40,000 in pledges.",
     summary:
-      "Baltimore professionals and organizations have pledged an estimated $40,417 in volunteer time, space and services toward BGWYP's $100,000 2027 in-kind goal. Most pledged support is scheduled for 2027 workshops and programs.",
+      "Baltimore professionals and organizations have pledged an estimated $40,417 in volunteer time, space and services for BGWYP. Most pledged support is scheduled for 2027 workshops and programs.",
     link: { href: "/partner#in-kind", label: "See in-kind support" },
   },
   {

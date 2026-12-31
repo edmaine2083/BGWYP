@@ -6,7 +6,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Downloads } from "@/components/funders/DocLinks";
 import { FunderSnapshot } from "@/components/funders/FunderSnapshot";
 import { MORE_LINKS } from "@/components/site/Header";
-import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { InKindSupport } from "@/components/site/InKindSupport";
 import { IN_KIND_OFFER, PartnerForm } from "@/components/site/site-forms";
 import { CONTACT_PHONE_HREF, FUNDING, IN_KIND } from "@/config";
 import { NEWS, publishedNews } from "@/content/news";
@@ -54,25 +54,19 @@ describe("funding figures", () => {
     expect(FUNDING.operating + FUNDING.reserve).toBe(FUNDING.goal);
     expect(sum(FUNDING.plan.map((line) => line.target))).toBe(FUNDING.goal);
     expect(sum(IN_KIND.categories.map((item) => item.pledged))).toBe(IN_KIND.pledged);
-    expect(sum(IN_KIND.categories.map((item) => item.goal))).toBe(IN_KIND.goal);
   });
 });
 
-describe("in-kind thermometer", () => {
+describe("in-kind support", () => {
   it("shows the config totals, every category, and the needs list", () => {
-    render(<InKindThermometer />);
-    const bars = screen.getAllByRole("progressbar");
-    expect(bars).toHaveLength(1 + IN_KIND.categories.length);
-    expect(bars[0]).toHaveAttribute("aria-valuemin", "0");
-    expect(bars[0]).toHaveAttribute("aria-valuemax", "100");
-    expect(bars[0]).toHaveAttribute(
-      "aria-valuenow",
-      String(Math.round((IN_KIND.pledged / IN_KIND.goal) * 100)),
-    );
-    expect(screen.getByText(money(IN_KIND.pledged), { exact: false })).toBeInTheDocument();
+    render(<InKindSupport />);
+    expect(screen.getByText(`${money(IN_KIND.pledged)} pledged`)).toBeInTheDocument();
     for (const item of IN_KIND.categories) {
-      expect(screen.getByText(`${money(item.pledged)} of ${money(item.goal)}`)).toBeInTheDocument();
+      expect(screen.getByText(item.name).parentElement).toHaveTextContent(
+        `${money(item.pledged)} pledged`,
+      );
     }
+    expect(screen.queryByText(/goal/i)).toBeNull();
     for (const need of IN_KIND.needs) expect(screen.getByText(need)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Offer in-kind support" })).toHaveAttribute(
       "href",
@@ -81,11 +75,8 @@ describe("in-kind thermometer", () => {
   });
 
   it("links the compact version to the full one", () => {
-    render(<InKindThermometer variant="compact" />);
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuenow",
-      String(IN_KIND.pledged),
-    );
+    render(<InKindSupport variant="compact" />);
+    expect(screen.getByText(money(IN_KIND.pledged))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /See how/ })).toHaveAttribute(
       "href",
       "/partner#in-kind",
@@ -147,7 +138,7 @@ describe("downloads", () => {
 
   it("keeps the budget off the funder snapshot and footer while financials are hidden", () => {
     const { container } = render(<FunderSnapshot />);
-    expect(container.textContent).not.toMatch(/460,097|418,197|41,900|6,970/);
+    expect(container.textContent).not.toMatch(/\$\d/);
     expect(MORE_LINKS.map((link) => link.label)).not.toContain("Financials");
   });
 });

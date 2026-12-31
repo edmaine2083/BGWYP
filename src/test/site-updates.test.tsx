@@ -86,7 +86,7 @@ describe("partnership levels", () => {
       "$2,500 Program Supporter",
       "$1,000 Neighborhood Partner",
     ]);
-    expect(section).toHaveTextContent(/no more than \$50,000 in partnerships/);
+    expect(section).toHaveTextContent(/no more than \$50,000 a year/);
     expect(section).not.toHaveTextContent(/Sponsor a Student/);
     for (const level of levels) {
       expect(level.querySelector("summary")).toHaveTextContent(/Best for: /);

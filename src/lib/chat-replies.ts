@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, PARTNERSHIP_CAP, SHOW_DONATE, SHOW_FINANCIALS } from "@/config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DONATIONS_ENABLED, ENROLLMENT_OPEN, FUNDING, ANNUAL_CAP, SHOW_DONATE, SHOW_FINANCIALS } from "@/config";
 import { money } from "@/lib/format";
 import { summerAccelerator, summerStages, type StageId } from "@/content/summerAccelerator";
 
@@ -115,7 +115,7 @@ export function answerChat(raw: string): string {
   }
 
   if (/partner|business|employer|shadow|school|host/.test(q)) {
-    return `Year-round program partnerships are listed on ${PARTNER}. They are limited to ${money(PARTNERSHIP_CAP)} in total for the year. Partnerships open once Maryland charitable registration is complete. Businesses can also host a sector shadow or offer a guest session. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
+    return `Year-round program partnerships are listed on ${PARTNER}. BGWYP will take in no more than ${money(ANNUAL_CAP)} a year from all sources combined, including donated goods. Partnerships open once Maryland charitable registration is complete. Businesses can also host a sector shadow or offer a guest session. Schools, employers, banks, colleges, and community groups can start on ${PARTNER}. A shadow host is never alone with a young person.`;
   }
 
   if (/volunteer|mentor|background check/.test(q)) {

@@ -1,5 +1,5 @@
 import { Check, ChevronDown } from "lucide-react";
-import { ORG_IDS, PARTNERSHIP_CAP } from "@/config";
+import { ORG_IDS, ANNUAL_CAP } from "@/config";
 import { money } from "@/lib/format";
 import { Card, H2, Section } from "@/components/site/ui";
 
@@ -201,8 +201,9 @@ export function Partnerships() {
       </p>
 
       <p className="mt-4 max-w-4xl text-lg font-semibold">
-        We will accept no more than {money(PARTNERSHIP_CAP)} in partnerships for the year, all
-        levels combined. Once we reach that amount, partnerships close.
+        BGWYP will take in no more than {money(ANNUAL_CAP)} a year. That total covers partnerships,
+        grants, personal gifts and the value of donated goods combined. Donated time and use of
+        space are not part of it. Once we reach that amount, partnerships close.
       </p>
 
       <div className="mt-8 space-y-6">

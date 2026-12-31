@@ -71,21 +71,20 @@ export const FUNDING = {
   plan: [] as { name: string; target: number }[],
 };
 
-/** Most BGWYP will take in partnership payments for the year, all levels combined, in dollars. */
-export const PARTNERSHIP_CAP = 50000;
+/** Most BGWYP will take in for a year, in dollars: cash from every source plus the value of donated goods. */
+export const ANNUAL_CAP = 50000;
 
 /** In-kind support. Update from the In-Kind Support Tracker (Summary tab) at least monthly. Values are estimates. */
 export const IN_KIND = {
   asOf: "2026-12-26",
-  goal: 100000, // 2027 in-kind goal ($)
   pledged: 40417, // confirmed or pledged, not declined ($)
   received: 0, // delivered so far ($)
   pledgeCount: 16,
   categories: [
-    { name: "Professional services and volunteer time", pledged: 39469, goal: 70000 },
-    { name: "Space and venues", pledged: 948, goal: 26000 },
-    { name: "Technology and supplies", pledged: 0, goal: 2500 },
-    { name: "Food and transportation", pledged: 0, goal: 1500 },
+    { name: "Professional services and volunteer time", pledged: 39469 },
+    { name: "Space and venues", pledged: 948 },
+    { name: "Technology and supplies", pledged: 0 },
+    { name: "Food and transportation", pledged: 0 },
   ],
   needs: [
     "A Summer Accelerator site for summer 2027 (rec center, school or campus space)",

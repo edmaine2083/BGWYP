@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { PLEDGE_COUNT_TEXT } from "./InKindThermometer";
+import { PLEDGE_COUNT_TEXT } from "./InKindSupport";
 
 const CHOICES = [
   {

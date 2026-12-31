@@ -5,7 +5,7 @@ import { seo } from "@/lib/seo";
 import { AnimatedLogo } from "@/components/site/AnimatedLogo";
 import { Card, H2, Photo, Reveal, Section } from "@/components/site/ui";
 import { PHOTOS } from "@/content/photos";
-import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { InKindSupport } from "@/components/site/InKindSupport";
 import { Skyline } from "@/components/site/Skyline";
 import { WorkshopLocationLink } from "@/components/programs/Workshops";
 
@@ -295,7 +295,7 @@ function Home() {
             </a>
           </p>
           <div className="mx-auto mt-10 max-w-2xl">
-            <InKindThermometer variant="compact" />
+            <InKindSupport variant="compact" />
           </div>
         </div>
       </Section>

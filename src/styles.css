@@ -147,15 +147,6 @@
   }
 }
 
-/* Rises once when scrolled into view. With reduced motion it is full from the start. */
-@utility thermo-fill {
-  transform-box: fill-box; transform-origin: bottom;
-  @media (prefers-reduced-motion: no-preference) {
-    transform: scaleY(0); transition: transform 1.2s ease-out;
-    &[data-filled="true"] { transform: none; }
-  }
-}
-
 /* Core Native BGWYP Chat Container */
 .chat-container {
   position: fixed;

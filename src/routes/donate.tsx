@@ -1,7 +1,7 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { DONATIONS_ENABLED, DONATION_URL, FUNDING, ORG, SHOW_DONATE, SHOW_FINANCIALS, isPlaceholder } from "@/config";
-import { InKindThermometer } from "@/components/site/InKindThermometer";
+import { InKindSupport } from "@/components/site/InKindSupport";
 import { FundVideo } from "@/components/site/FundVideo";
 import { money } from "@/lib/format";
 import { seo } from "@/lib/seo";
@@ -92,7 +92,7 @@ function Donate() {
         )}
       </Section>
       <Section tone="dark" id="in-kind" labelledBy="in-kind-h" className="scroll-mt-26">
-        <InKindThermometer />
+        <InKindSupport />
       </Section>
     </>
   );
